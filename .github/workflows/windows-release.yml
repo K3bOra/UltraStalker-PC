@@ -111,7 +111,7 @@ jobs:
 
       - name: Build the NSIS installer
         run: |
-          npm install --no-audit --no-fund --save-exact electron-builder@26.0.12
+          npm install --no-audit --no-fund --save-dev --save-exact electron-builder@26.0.12
           if ($LASTEXITCODE -ne 0) { throw 'Could not install electron-builder' }
           & .\node_modules\.bin\electron-builder.cmd --config installer.yml --prepackaged windows-app --win nsis --x64 --publish never
           if ($LASTEXITCODE -ne 0) { throw 'Installer build failed' }
