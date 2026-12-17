@@ -4638,3 +4638,50 @@ html.us-app body.ph .series-cinematic .dk-person small {
     min-height: 36px !important;
   }
 }
+
+
+/* =====================================================================
+   v34-FINAL:
+   Portal Card Open Arrow (.dk-src-chev) — Sleek circular frosted-gold
+   medallion docked cleanly beside the stacked Delete/Favorite column!
+   ===================================================================== */
+@layer cinema {
+  html body.ph #dkWelcome:not(#_):not(#__):not(#___):not(#____) .dk-src {
+    padding-inline-end: 84px !important;
+  }
+
+  html body.ph #dkWelcome:not(#_):not(#__):not(#___):not(#____) .dk-src .dk-src-arrow,
+  html body.ph #dkWelcome:not(#_):not(#__):not(#___):not(#____) .dk-src .dk-src-go {
+    display: none !important;
+  }
+
+  html body.ph #dkWelcome:not(#_):not(#__):not(#___):not(#____) .dk-src .dk-src-chev {
+    position: absolute !important;
+    inset-inline-start: auto !important;
+    inset-inline-end: 46px !important;
+    top: 50% !important;
+    bottom: auto !important;
+    transform: translateY(-50%) !important;
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+    min-height: 28px !important;
+    margin: 0 !important;
+    padding: 0 0 1px 1px !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: linear-gradient(180deg, rgba(246, 225, 174, 0.14) 0%, rgba(212, 168, 87, 0.06) 100%) !important;
+    border: 1px solid rgba(246, 225, 174, 0.28) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 250, 232, 0.18), 0 4px 10px -6px rgba(0, 0, 0, 0.72) !important;
+    color: #f6df9e !important;
+    -webkit-text-fill-color: #f6df9e !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    opacity: 1 !important;
+    z-index: 5 !important;
+    pointer-events: none !important;
+  }
+}
