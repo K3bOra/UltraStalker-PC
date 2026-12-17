@@ -1019,3 +1019,167 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootV12);
   else bootV12();
 })();
+
+/* === v13 TRUE FULL-BLEED BACKDROP + STATUS BAR THEME-COLOR SYNC === */
+(function () {
+  const CSS_V13 = `
+/* ============================================================================
+   ULTRASTALKER MOBILE v13 — TRUE EDGE-TO-EDGE NETFLIX FULL-BLEED BACKDROP
+   + CLEAN ADAPTIVE BOTTOM DOCK (.dk-side) + REMOVE UGLY .series-kicker BOX
+   ============================================================================ */
+@layer cinema {
+  /* 1. HIDE UGLY THIN "SERIES · TMDB" / "MOVIE · TMDB" BAR ON MOBILE DETAIL PAGES */
+  html.us-app body.ph .series-cinematic .series-kicker,
+  html body.ph .series-cinematic .series-kicker {
+    display: none !important;
+  }
+
+  /* 2. FIX BOTTOM FLOATING DOCK (.dk-side): ZERO EMERALD LAYER CLASH ON ADAPTIVE DETAIL PAGES */
+  html.us-adaptive-detail body.ph .dk-side,
+  html.us-app.us-adaptive-detail body.ph .dk-side,
+  html.us-adaptive-detail body.ph .dk-side:not(#_):not(#__),
+  html.us-app.us-adaptive-detail body.ph .dk-side:not(#_):not(#__) {
+    background: rgba(var(--us-adapt-scrim-rgb, 12, 22, 32), 0.78) !important;
+    background-color: rgba(var(--us-adapt-scrim-rgb, 12, 22, 32), 0.78) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    backdrop-filter: blur(22px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 14px 36px -8px rgba(0, 0, 0, 0.65) !important;
+  }
+  html.us-adaptive-detail body.ph .dk-side #dkNav,
+  html.us-app.us-adaptive-detail body.ph .dk-side #dkNav {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* 3. TRUE 100% EDGE-TO-EDGE FULL-BLEED BACKDROP (TOP 0, LEFT 0, RIGHT 0, 100vw!) */
+  html body.ph.us-detail-open,
+  html.us-app body.ph.us-detail-open,
+  html body.ph.us-detail-open .wrap,
+  html.us-app body.ph.us-detail-open .wrap,
+  html body.ph.us-detail-open .wrap:has(> .dk-top),
+  html.us-app body.ph.us-detail-open .wrap:has(> .dk-top),
+  html body.ph.us-detail-open .wrap:has(> .dk-top):not(#_),
+  html.us-app body.ph.us-detail-open .wrap:has(> .dk-top):not(#_),
+  html body.ph.us-detail-open main.shell,
+  html.us-app body.ph.us-detail-open main.shell,
+  html body.ph.us-detail-open :is(#movieStage, #seasonsStage),
+  html.us-app body.ph.us-detail-open :is(#movieStage, #seasonsStage) {
+    padding: 0 !important;
+    padding-top: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  html body.ph.us-detail-open .series-cinematic,
+  html.us-app body.ph.us-detail-open .series-cinematic {
+    position: relative !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin: 0 !important;
+    padding: 0 0 120px 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    overflow-x: hidden !important;
+  }
+
+  html body.ph.us-detail-open .series-cinematic .series-backdrop,
+  html.us-app body.ph.us-detail-open .series-cinematic .series-backdrop {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    inset-inline: 0 !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 64vh !important;
+    min-height: 430px !important;
+    max-height: 560px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    object-fit: cover !important;
+    object-position: center top !important;
+    z-index: 0 !important;
+  }
+
+  html body.ph.us-detail-open .series-cinematic .series-backdrop-shade,
+  html.us-app body.ph.us-detail-open .series-cinematic .series-backdrop-shade {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    inset-inline: 0 !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: calc(64vh + 48px) !important;
+    min-height: 478px !important;
+    max-height: 608px !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    z-index: 1 !important;
+    background: linear-gradient(
+      180deg,
+      rgba(var(--us-adapt-scrim-rgb, 10, 28, 22), 0.30) 0%,
+      rgba(var(--us-adapt-scrim-rgb, 10, 28, 22), 0.04) 28%,
+      rgba(var(--us-adapt-scrim-rgb, 10, 28, 22), 0.62) 72%,
+      var(--us-adapt-bg, #0d241d) 94%,
+      var(--us-adapt-bg, #0d241d) 100%
+    ) !important;
+  }
+
+  html body.ph.us-detail-open .series-cinematic .series-cinematic-content,
+  html.us-app body.ph.us-detail-open .series-cinematic .series-cinematic-content {
+    padding: clamp(325px, 46vh, 430px) 16px 0 !important;
+  }
+}
+`;
+  function ensureLastV13() {
+    const head = document.head || document.documentElement;
+    if (!head) return;
+    let el = document.getElementById("usMobFinalV13");
+    if (!el) {
+      el = document.createElement("style");
+      el.id = "usMobFinalV13";
+      el.textContent = CSS_V13;
+    }
+    if (head.lastElementChild !== el) head.appendChild(el);
+  }
+  ensureLastV13();
+  document.addEventListener("DOMContentLoaded", ensureLastV13);
+  window.addEventListener("load", ensureLastV13);
+  setTimeout(ensureLastV13, 500);
+
+  // Keep iPhone status bar (<meta name="theme-color">) synced with adaptive backdrop color
+  function syncStatusBarColor() {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) return;
+    const root = document.documentElement;
+    if (root.classList.contains("us-adaptive-detail")) {
+      const rgb = root.style.getPropertyValue("--us-adapt-scrim-rgb").trim();
+      if (rgb) {
+        const parts = rgb.split(",").map((n) => Math.max(0, Math.min(255, parseInt(n.trim(), 10) || 0)));
+        if (parts.length === 3) {
+          const hex = "#" + parts.map((n) => n.toString(16).padStart(2, "0")).join("");
+          meta.setAttribute("content", hex);
+        }
+      }
+    } else {
+      const t = root.getAttribute("data-us-theme") || "emerald";
+      meta.setAttribute("content", t === "obsidian" ? "#080a0d" : t === "sapphire" ? "#091324" : "#102c24");
+    }
+  }
+  const mo = new MutationObserver(syncStatusBarColor);
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style", "data-us-theme"] });
+})();
