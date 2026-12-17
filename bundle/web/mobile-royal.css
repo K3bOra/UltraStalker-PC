@@ -2192,3 +2192,203 @@ html.us-app body.ph .series-cinematic .dk-person small {
     padding: clamp(325px, 46vh, 430px) 16px 0 !important;
   }
 }
+
+/* ============================================================================
+   ULTRASTALKER MOBILE v14 — ZERO-GAP TRUE FULL-BLEED BACKDROP (KILLS .inner PADDING!)
+   + ZERO RIGHT-EDGE OVERFLOW (100% NOT 100vw!) + CRISP TOP-RIGHT PORTAL SWITCHER
+   ============================================================================ */
+@layer cinema {
+  /* 1. FIX TOP-RIGHT PORTAL SWITCHER (#dkSource): HIDE <select> TEXT OVERLAPPING ↑↓ ICON! */
+  html body.ph .dk-top #dkSource,
+  html.us-app body.ph .dk-top #dkSource {
+    position: relative !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    padding: 0 !important;
+    border-radius: 999px !important;
+    background: rgba(255, 255, 255, 0.11) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    backdrop-filter: blur(18px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 6px 16px -8px rgba(0, 0, 0, 0.48) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+  }
+  html body.ph .dk-top #dkSource .dk-label,
+  html body.ph .dk-top #dkSource .source-field-head,
+  html body.ph .dk-top #dkSource #sourceKindBadge,
+  html.us-app body.ph .dk-top #dkSource .dk-label,
+  html.us-app body.ph .dk-top #dkSource .source-field-head,
+  html.us-app body.ph .dk-top #dkSource #sourceKindBadge {
+    display: none !important;
+  }
+  html body.ph .dk-top #dkSource .source-field,
+  html body.ph .dk-top #dkSource .source-select-wrap,
+  html.us-app body.ph .dk-top #dkSource .source-field,
+  html.us-app body.ph .dk-top #dkSource .source-select-wrap {
+    position: relative !important;
+    width: 40px !important;
+    height: 40px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  html body.ph .dk-top #dkSource select,
+  html body.ph .dk-top #dkSource #browseAccount,
+  html.us-app body.ph .dk-top #dkSource select,
+  html.us-app body.ph .dk-top #dkSource #browseAccount {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    opacity: 0 !important;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    font-size: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    cursor: pointer !important;
+    z-index: 5 !important;
+  }
+  html body.ph .dk-top #dkSource .source-chevron,
+  html.us-app body.ph .dk-top #dkSource .source-chevron {
+    position: relative !important;
+    inset: auto !important;
+    right: auto !important;
+    top: auto !important;
+    transform: none !important;
+    width: 20px !important;
+    height: 20px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    pointer-events: none !important;
+    color: #f3dcab !important;
+  }
+  html body.ph .dk-top #dkSource .source-chevron svg,
+  html.us-app body.ph .dk-top #dkSource .source-chevron svg {
+    width: 18px !important;
+    height: 18px !important;
+    stroke: #f3dcab !important;
+    stroke-width: 2.2 !important;
+    fill: none !important;
+  }
+
+  /* 2. ZERO OUT EVERY ANCESTOR (INCLUDING main.shell > .inner!) SO BACKDROP IS TRUE EDGE-TO-EDGE
+        AND ZERO CONTENT EVER CLIPS OFF THE RIGHT SIDE! */
+  html body.ph.us-detail-open,
+  html.us-app body.ph.us-detail-open,
+  html body.ph.us-detail-open .wrap,
+  html.us-app body.ph.us-detail-open .wrap,
+  html body.ph.us-detail-open main.shell,
+  html.us-app body.ph.us-detail-open main.shell,
+  html body.ph.us-detail-open main.shell > .inner,
+  html.us-app body.ph.us-detail-open main.shell > .inner,
+  html body.ph.us-detail-open :is(#movieStage, #seasonsStage),
+  html.us-app body.ph.us-detail-open :is(#movieStage, #seasonsStage) {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+  }
+
+  html body.ph.us-detail-open .series-cinematic,
+  html.us-app body.ph.us-detail-open .series-cinematic {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 0 120px 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+  }
+
+  /* 3. HERO BACKDROP: TRUE 0px TOP / LEFT / RIGHT FULL-BLEED STAR OF THE PAGE */
+  html body.ph.us-detail-open .series-cinematic .series-backdrop,
+  html.us-app body.ph.us-detail-open .series-cinematic .series-backdrop {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    inset-inline: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 62vh !important;
+    min-height: 430px !important;
+    max-height: 550px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    object-fit: cover !important;
+    object-position: center 15% !important;
+    z-index: 0 !important;
+  }
+
+  html body.ph.us-detail-open .series-cinematic .series-backdrop-shade,
+  html.us-app body.ph.us-detail-open .series-cinematic .series-backdrop-shade {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    inset-inline: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: calc(62vh + 48px) !important;
+    min-height: 478px !important;
+    max-height: 598px !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    z-index: 1 !important;
+    background: linear-gradient(
+      180deg,
+      rgba(var(--us-adapt-scrim-rgb, 10, 28, 22), 0.24) 0%,
+      rgba(var(--us-adapt-scrim-rgb, 10, 28, 22), 0.02) 28%,
+      rgba(var(--us-adapt-scrim-rgb, 10, 28, 22), 0.56) 68%,
+      var(--us-adapt-bg, #0d241d) 93%,
+      var(--us-adapt-bg, #0d241d) 100%
+    ) !important;
+  }
+
+  /* 4. SYMMETRIC 16px CONTENT CONTAINER — ZERO RIGHT-EDGE CLIPPING ON BUTTONS/CARDS! */
+  html body.ph.us-detail-open .series-cinematic .series-cinematic-content,
+  html.us-app body.ph.us-detail-open .series-cinematic .series-cinematic-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: clamp(330px, 46vh, 430px) 16px 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  html body.ph.us-detail-open .series-cinematic .detail-actions,
+  html.us-app body.ph.us-detail-open .series-cinematic .detail-actions {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  html body.ph.us-detail-open .series-cinematic .detail-actions > *,
+  html.us-app body.ph.us-detail-open .series-cinematic .detail-actions > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
