@@ -248,16 +248,19 @@ body.usp-direct #playerSheet{display:none!important}
     if (m === "vlc" && !hasVlc()) return "auto";
     return m;
   }
+  const isIOSDevice = () => /iPhone|iPad|iPod/i.test(navigator.userAgent || "") || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   function planFor(ticket, key) {
     const live = !!ticket.live;
     const mode = engineMode();
     let plan;
     const mem = key ? store.get("us-eng:" + key, "") : "";
+    const ext = streamExt(ticket);
     if (mode === "browser") plan = ["native"];
     else if (mode === "vlc") plan = ["vlc", "native", "engine", "soft"];
     else if (mode === "ultra") plan = ["engine", "soft", "native"];
     else if (hasVlc()) plan = mem ? ["vlc", "native", "engine", "soft"] : ["native", "vlc", "engine", "soft"];
-    else if (mem === "1" || streamExt(ticket) === "mkv") plan = ["engine", "soft", "native"];
+    else if (isIOSDevice() && ext !== "mkv" && !(live && ext === "ts")) plan = ["native", "engine", "soft"];
+    else if (mem === "1" || ext === "mkv") plan = ["engine", "soft", "native"];
     else plan = ["native", "engine", "soft"];
     if (live) plan.push("mute");
     return plan;

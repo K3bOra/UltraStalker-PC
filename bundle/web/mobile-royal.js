@@ -2539,14 +2539,8 @@
   // Sample exact TOP-EDGE color of the active backdrop so Safari's status bar matches the top of the photo!
   let lastTopSrc = "";
   function setMetaColor(hex) {
-    const head = document.head || document.documentElement;
-    if (!head || !hex) return;
+    if (!hex) return;
     document.documentElement.style.setProperty("--us-adapt-top", hex, "important");
-    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.remove());
-    const m = document.createElement("meta");
-    m.name = "theme-color";
-    m.content = hex;
-    head.appendChild(m);
   }
   function sampleTopEdge(url) {
     if (!url || url === lastTopSrc || url.startsWith("data:") || /placeholder|poster-/.test(url)) return;
@@ -2838,24 +2832,32 @@
   }
 
   /* Direct Delete Trash Button on each Portal Card */
-  html body.ph #dkWelcome .dk-src .us-mob-del-btn {
+  html body.ph #dkWelcome .dk-src {
     position: relative !important;
-    z-index: 6 !important;
-    width: 34px !important;
-    height: 34px !important;
-    min-width: 34px !important;
+    padding-inline-end: 74px !important;
+  }
+  html body.ph #dkWelcome .dk-src .dk-src-av {
+    display: none !important;
+  }
+  html body.ph #dkWelcome .dk-src .us-mob-del-btn {
+    position: absolute !important;
+    inset-inline-end: 32px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
     border-radius: 10px !important;
-    border: 1px solid rgba(255, 118, 118, 0.28) !important;
+    border: 1px solid rgba(255, 118, 118, 0.30) !important;
     background: rgba(235, 76, 76, 0.14) !important;
     color: #ff9c9c !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
     cursor: pointer !important;
-    flex-shrink: 0 !important;
-    margin-inline-start: auto !important;
-    margin-inline-end: 6px !important;
+    z-index: 4 !important;
     padding: 0 !important;
+    margin: 0 !important;
     transition: background 0.16s ease, transform 0.14s ease !important;
   }
   html body.ph #dkWelcome .dk-src .us-mob-del-btn:active {
@@ -2901,15 +2903,24 @@
   // --- 1. SINGLE AUTHORITATIVE STATUS-BAR THEME-COLOR CONTROLLER (ZERO GREEN CONFLICTS!) ---
   let activeMetaHex = "";
   function paintSystemChrome(hex) {
-    if (!hex || hex === activeMetaHex) return;
+    if (!hex) return;
+    const root = document.documentElement;
+    root.style.setProperty("background-color", hex, "important");
+    if (document.body) document.body.style.setProperty("background-color", hex, "important");
+    if (hex === activeMetaHex) return;
     activeMetaHex = hex;
-    const head = document.head || document.documentElement;
+    const head = document.head || root;
     if (!head) return;
-    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.remove());
-    const m = document.createElement("meta");
-    m.name = "theme-color";
-    m.content = hex;
-    head.appendChild(m);
+    const metas = head.querySelectorAll('meta[name="theme-color"]');
+    if (metas.length) {
+      metas[0].setAttribute("content", hex);
+      for (let i = 1; i < metas.length; i++) metas[i].remove();
+    } else {
+      const m = document.createElement("meta");
+      m.name = "theme-color";
+      m.content = hex;
+      head.appendChild(m);
+    }
   }
 
   function computeAuthoritativeHex() {
@@ -2934,6 +2945,17 @@
   chromeMo.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style", "data-us-theme"] });
   syncChromeNow();
   setTimeout(syncChromeNow, 250);
+  setTimeout(syncChromeNow, 800);
+  ["movieStage", "seasonsStage"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      new MutationObserver(() => {
+        syncChromeNow();
+        setTimeout(syncChromeNow, 180);
+        setTimeout(syncChromeNow, 650);
+      }).observe(el, { attributes: true, attributeFilter: ["class"] });
+    }
+  });
 
   // --- 2. LUXURY PORTAL ICON + DIRECT DELETE BUTTON + LONG-PRESS DRAG REORDER ---
   const PORTAL_ICON_SVG =
@@ -3043,12 +3065,7 @@
     const box = document.getElementById("dkWelcome");
     if (!box) return;
     box.querySelectorAll(".dk-src").forEach((card) => {
-      // 1) Upgrade portal icon to luxury globe medallion
-      const ic = card.querySelector(".dk-src-ic, .dk-src-av");
-      if (ic && ic.dataset.v21Ic !== "1") {
-        ic.dataset.v21Ic = "1";
-        ic.innerHTML = PORTAL_ICON_SVG;
-      }
+      // 1) Keep original clean single-row portal icon untouched (no duplicate globe)
       // 2) Add direct Delete button beside the chevron
       if (!card.querySelector(".us-mob-del-btn")) {
         const id = card.dataset.v || "";

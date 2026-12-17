@@ -3637,3 +3637,96 @@ html.us-app body.ph .series-cinematic .dk-person small {
     pointer-events: none !important;
   }
 }
+
+/* =====================================================================
+   v23-FINAL:
+   1. Portal Cards (.dk-src) — Clean compact 1-row card, inline trash button next to arrow
+   2. Player Copy Link Capsule — Luxury frosted champagne-gold (matching Windows PC)
+   3. Player Loading Spinner + Ultra engine label — Lifted cleanly above seek bar
+   ===================================================================== */
+@layer cinema {
+  html body.ph #dkWelcome .dk-src:not(#_):not(#__):not(#___) {
+    position: relative !important;
+    padding-inline-end: 74px !important;
+  }
+  html body.ph #dkWelcome .dk-src:not(#_):not(#__):not(#___) .dk-src-av {
+    display: none !important;
+  }
+  html body.ph #dkWelcome .dk-src:not(#_):not(#__):not(#___) .us-mob-del-btn {
+    position: absolute !important;
+    inset-inline-end: 32px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(255, 118, 118, 0.30) !important;
+    background: rgba(235, 76, 76, 0.14) !important;
+    color: #ff9c9c !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 4 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  html body.ph #dkWelcome .dk-src:not(#_):not(#__):not(#___) .us-mob-del-btn:active {
+    transform: translateY(-50%) scale(0.90) !important;
+  }
+
+  /* Player Copy Link Capsule — Luxury Champagne-Gold Frosted Glass (Windows PC Parity) */
+  html body.ph .usp:not(#_):not(#__):not(#___) .usp-head .usp-btn.copy-link,
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___) .usp-head .usp-btn.copy-link {
+    background: linear-gradient(135deg, rgba(246, 225, 174, 0.18) 0%, rgba(216, 174, 94, 0.10) 100%) !important;
+    border: 1px solid rgba(246, 225, 174, 0.42) !important;
+    color: #f6e1ae !important;
+    backdrop-filter: blur(12px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 250, 232, 0.22), 0 6px 16px -8px rgba(0, 0, 0, 0.55) !important;
+    height: 34px !important;
+    padding: 0 12px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    border-radius: 999px !important;
+  }
+  html body.ph .usp:not(#_):not(#__):not(#___) .usp-head .usp-btn.copy-link:active {
+    background: linear-gradient(135deg, #f6e1ae 0%, #d8ae5e 100%) !important;
+    color: #161108 !important;
+  }
+
+  /* Player Loading Spinner + "Ultra engine" Text — Lift above seek bar so zero overlap */
+  html body.ph .usp:not(#_):not(#__):not(#___) .usp-msg,
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___) .usp-msg {
+    padding: 16px 20px 84px 20px !important;
+    gap: 10px !important;
+  }
+}
+
+@layer cinema {
+  /* Live TV Picon Left Alignment + Generous Breathing Room Before Channel Title & EPG */
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) {
+    padding-inline-start: 8px !important;
+    padding-inline-end: 12px !important;
+    gap: 16px !important;
+    column-gap: 16px !important;
+  }
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-picon-frame {
+    width: 58px !important;
+    min-width: 58px !important;
+    max-width: 58px !important;
+    height: 44px !important;
+    flex: 0 0 58px !important;
+    margin-inline-start: 0 !important;
+    margin-inline-end: 6px !important;
+    overflow: hidden !important;
+  }
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-picon-placeholder {
+    background-size: 132px auto !important;
+  }
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-copy,
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .item-copy {
+    padding-inline-start: 6px !important;
+    min-width: 0 !important;
+  }
+}
