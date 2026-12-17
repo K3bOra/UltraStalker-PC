@@ -1540,14 +1540,25 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
     if (msg && msg.style.display !== "none" && msg.classList.contains("err")) return null;
     const r = stage.getBoundingClientRect();
     if (r.width < 40 || r.height < 40) return null;
-    let right = r.right, bottom = r.bottom;
+    let left = r.left, right = r.right, bottom = r.bottom;
     const b = bar.getBoundingClientRect();
     if (b.height && b.top > r.top && !stage.classList.contains("idle")) bottom = Math.min(bottom, b.top - 2);
     if (menu.classList.contains("on")) {
       const m = menu.getBoundingClientRect();
-      if (m.width) right = Math.min(right, m.left - 6);
+      if (m.width) {
+        if (m.left > r.left + r.width / 2) right = Math.min(right, m.left - 6);
+        else left = Math.max(left, m.right + 6);
+      }
     }
-    const x = Math.max(r.left, 0), y = Math.max(r.top, 0);
+    const drawer = stage.querySelector(".usx-drawer.on");
+    if (drawer) {
+      const d = drawer.getBoundingClientRect();
+      if (d.width) {
+        if (d.left > r.left + r.width / 2) right = Math.min(right, d.left - 6);
+        else left = Math.max(left, d.right + 6);
+      }
+    }
+    const x = Math.max(left, 0), y = Math.max(r.top, 0);
     right = Math.min(right, innerWidth);
     bottom = Math.min(bottom, innerHeight);
     if (right - x < 40 || bottom - y < 40) return null;
@@ -1556,7 +1567,7 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
     for (const [px, py] of pts) {
       const el = document.elementFromPoint(px, py);
       if (el && !stage.contains(el)) return null;
-      if (el && el.closest(".usp-menu,.usp-note,.usp-unmute")) return null;
+      if (el && el.closest(".usp-menu,.usx-drawer,.usp-note,.usp-unmute")) return null;
     }
     return { x: Math.round(x), y: Math.round(y), w: Math.round(right - x), h: Math.round(bottom - y) };
   }

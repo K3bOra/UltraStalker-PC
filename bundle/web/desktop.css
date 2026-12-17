@@ -761,7 +761,7 @@ body.ph #favoritesSummary{font-size:12px;padding:6px 12px}
 body.app #favoritesResults .empty:not(#_):not(#__){border-radius:22px!important;border:1px dashed rgba(240,222,180,.28)!important;background:radial-gradient(60% 120% at 50% 0%,rgba(226,192,124,.12),transparent 70%)!important;color:#d9cba8!important}
 /* details: the backdrop melts into the living background instead of ending in flat black */
 html body.app #seasonsStage:not(#_),html body.app #movieStage:not(#_),html body.app .series-cinematic:not(#_):not(#__){background:transparent!important}
-body.app .series-cinematic .series-backdrop,body.app .series-cinematic .series-backdrop-shade{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 58%,rgba(0,0,0,.6) 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 58%,rgba(0,0,0,.6) 78%,transparent 100%)}
+body.app .series-cinematic .series-backdrop,body.app .series-cinematic .series-backdrop-shade{ 78%,transparent 100%); 78%,transparent 100%)}
 body.app .series-cinematic .series-overview:not(#_):not(#__){background:var(--glass)!important;border:1px solid transparent!important;box-shadow:var(--glass-shadow)!important}
 /* performance: the ambient layer is painted once on its own compositor layer */
 #usAura{contain:strict;transform:translateZ(0)}
@@ -1058,8 +1058,8 @@ body.app{
   --glass-shadow:0 26px 60px -32px rgba(0,0,0,.92),inset 0 1px rgba(255,246,225,.14),inset 0 -1px rgba(0,0,0,.25);
 }
 /* bars: real frosted glass (three small elements only) */
-html body.app #dkBar.solid:not(#_):not(#__),html body.ph .dk-top:not(#_):not(#__){background:var(--sheen),linear-gradient(180deg,rgba(34,30,25,.66),rgba(16,14,12,.72))!important;-webkit-backdrop-filter:blur(18px) saturate(1.35)!important;backdrop-filter:blur(18px) saturate(1.35)!important}
-html body.ph .dk-side:not(#_):not(#__){background:var(--sheen) padding-box,linear-gradient(180deg,rgba(38,33,27,.70),rgba(14,13,11,.80)) padding-box,linear-gradient(var(--us-edge),var(--us-edge)) border-box!important;-webkit-backdrop-filter:blur(18px) saturate(1.35)!important;backdrop-filter:blur(18px) saturate(1.35)!important}
+html body.app #dkBar.solid:not(#_):not(#__),html body.ph .dk-top:not(#_):not(#__){background:var(--sheen),linear-gradient(180deg,rgba(34,30,25,.66),rgba(16,14,12,.72))!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body.ph .dk-side:not(#_):not(#__){background:var(--sheen) padding-box,linear-gradient(180deg,rgba(38,33,27,.70),rgba(14,13,11,.80)) padding-box,linear-gradient(var(--us-edge),var(--us-edge)) border-box!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 /* painted glass on the remaining dark surfaces */
 html body.app :is(.dk-bar-icon,.dk-srcbtn,.dk-ptabs>button:not(.on),.dk-hero-tools a:not(:first-child),.dk-tv-btn,.detail-back,.dk-rails-top .dk-cats-open,.dk-rail-all,.dk-rail-nav):not(#_):not(#__){background:var(--glass)!important;border:1px solid transparent!important}
 html body.app :is(.dk-find,.dk-src-find):not(#_):not(#__){background:var(--glass-soft)!important;border:1px solid transparent!important}
@@ -1183,7 +1183,7 @@ html body.desk.dk-vg-mode .dk-tv-list:has(#browseItems:empty) .dk-vg-sk:not(#_){
 html body.desk.dk-vg-mode #browseItems .poster-card .poster-image:not(#_):not(#__){opacity:0}
 html body.desk.dk-vg-mode #browseItems .poster-card .poster-image.dk-in:not(#_):not(#__){opacity:1;transition:none!important}
 /* the category list fades out at its ends instead of being cut */
-html body.desk.dk-vg-mode .dk-tvc-list:not(#_):not(#__){-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 34px),transparent);padding-bottom:26px}
+html body.desk.dk-vg-mode .dk-tvc-list:not(#_):not(#__){,transparent);,transparent);padding-bottom:26px}
 /* thin gold scrollbars on the computer (Windows otherwise shows its grey bar) */
 html:has(body.desk){scrollbar-width:thin;scrollbar-color:rgba(226,192,124,.42) transparent}
 html body.desk *:not(#_){scrollbar-width:thin;scrollbar-color:rgba(226,192,124,.38) transparent}
@@ -1285,7 +1285,7 @@ html.lang-ar body.desk.dk-tv-mode .dk-tv-cats:not(#_):not(#__):not(#___):not(#__
 html body.desk.dk-tv-mode .dk-tv-list:not(#_):not(#__):not(#___),html body.desk.dk-tv-mode .dk-tv:not(#_):not(#__):not(#___){margin:22px 0!important;height:auto!important;align-self:stretch}
 html body.desk.dk-tv-mode .dk-tvc-h:not(#_):not(#__){padding:0 12px 14px!important}
 html body.desk.dk-tv-mode .dk-tv-cats .dk-find:not(#_):not(#__){margin:0 4px 14px!important;height:44px}
-html body.desk.dk-tv-mode .dk-tvc-list:not(#_):not(#__):not(#___){scrollbar-width:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 34px),transparent);padding-bottom:26px}
+html body.desk.dk-tv-mode .dk-tvc-list:not(#_):not(#__):not(#___){scrollbar-width:none;,transparent);,transparent);padding-bottom:26px}
 html body.desk.dk-tv-mode .dk-tvc-list::-webkit-scrollbar{display:none}
 .dk-secseg button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:#e2c07c;transition:transform .2s,color .2s}
 .dk-secseg button svg .f{fill:currentColor;stroke:none}
