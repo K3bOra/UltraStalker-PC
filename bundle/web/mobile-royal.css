@@ -4593,3 +4593,48 @@ html.us-app body.ph .series-cinematic .dk-person small {
     font-weight: 700 !important;
   }
 }
+
+
+/* =====================================================================
+   v33-FINAL:
+   Top Header Bar (.dk-top) — 5-Column Single-Row Grid so [⚙️] [🎨] [↕️]
+   sit neatly side-by-side on Row 1 with ZERO wrapping!
+   ===================================================================== */
+@layer cinema {
+  html body.ph .dk-top:not(#_):not(#__):not(#___),
+  html.us-app body.ph .dk-top:not(#_):not(#__):not(#___) {
+    grid-template-columns: 40px minmax(0, 1fr) 36px 36px 36px !important;
+    gap: 7px !important;
+    align-items: center !important;
+  }
+
+  html body.ph .dk-top:not(#_):not(#__):not(#___) > .us-mob-gear-btn,
+  html.us-app body.ph .dk-top:not(#_):not(#__):not(#___) > .us-mob-gear-btn {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+  }
+
+  html body.ph .dk-top:not(#_):not(#__):not(#___) > .us-mob-theme-btn,
+  html.us-app body.ph .dk-top:not(#_):not(#__):not(#___) > .us-mob-theme-btn {
+    grid-column: 4 !important;
+    grid-row: 1 !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+  }
+
+  html body.ph .dk-top:not(#_):not(#__):not(#___) > #dkSource,
+  html.us-app body.ph .dk-top:not(#_):not(#__):not(#___) > #dkSource {
+    grid-column: 5 !important;
+    grid-row: 1 !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+  }
+}
