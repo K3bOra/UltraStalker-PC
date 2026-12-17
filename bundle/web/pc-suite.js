@@ -294,14 +294,14 @@
     return origFetch(input, init);
   };
 
-  /* === 4. Inject flat pc-suite.css + Run ALL 10 PC Modules Inline (Zero Subfolder 404s!) === */
+  /* === 4. Inject flat pc-suite.css + Run ALL 10 PC Modules Inline === */
   function injectSuiteCss() {
     const head = document.head || document.documentElement;
     if (!document.getElementById("usAppCssLink")) {
       const link = document.createElement("link");
       link.id = "usAppCssLink";
       link.rel = "stylesheet";
-      link.href = "pc-suite.css?v=8";
+      link.href = "pc-suite.css?v=9";
       const mobCss = document.querySelector('link[href*="mobile-royal.css"]');
       if (mobCss && mobCss.parentNode) mobCss.parentNode.insertBefore(link, mobCss);
       else head.appendChild(link);
@@ -3072,7 +3072,14 @@ dialog.usi[dir=rtl] .usi-bg::after{background:linear-gradient(270deg,var(--us-di
   document.addEventListener("us-details", async ({detail}) => {
     if (!detail || !["vod", "series"].includes(detail.media)) return;
     const series = detail.media === "series";
-    const current = () => (series ? activeSeries : activeMovie)?.id === detail.item;
+    const current = () => {
+      try {
+        const active = series ? (typeof activeSeries !== "undefined" ? activeSeries : null) : (typeof activeMovie !== "undefined" ? activeMovie : null);
+        if (active && String(active.id) === String(detail.item)) return true;
+      } catch (_) {}
+      const st = document.getElementById(series ? "seasonsStage" : "movieStage");
+      return !!(st && !st.classList.contains("hidden"));
+    };
     if (!current()) return;
     const prefix = series ? "series" : "movie";
     const overview = document.getElementById(prefix + "Overview");
@@ -3084,10 +3091,19 @@ dialog.usi[dir=rtl] .usi-bg::after{background:linear-gradient(270deg,var(--us-di
     if (existingStoryBox) existingStoryBox.classList.add("hidden");
     const observer = new MutationObserver(() => { mount(); if (series) syncSeriesStoryBox(); });
     storyObservers.set(prefix, observer);
-    let payload;
-    if (detail.tmdb) {
-      payload = await window.USEngine.tmdbGet((series ? "tv/" : "movie/") + detail.tmdb,
-        { language: "en-US", append_to_response: "translations,videos" });
+    let payload = null;
+    let arDirect = null;
+    if (detail.tmdb && window.USEngine && typeof window.USEngine.tmdbGet === "function") {
+      try {
+        payload = await window.USEngine.tmdbGet((series ? "tv/" : "movie/") + detail.tmdb,
+          { language: "en-US", append_to_response: "translations,videos" });
+      } catch (_) { payload = null; }
+      try {
+        const hasArTr = (payload?.translations?.translations || []).some((r) => r.iso_639_1 === "ar" && r.data?.overview?.trim());
+        if (!hasArTr) {
+          arDirect = await window.USEngine.tmdbGet((series ? "tv/" : "movie/") + detail.tmdb, { language: "ar-SA" });
+        }
+      } catch (_) { arDirect = null; }
     }
     if (!current() || storyObservers.get(prefix) !== observer) return;
     // Enrich Details page with Fanart.tv HD ClearLogo / Backdrop when TMDB lacks one
@@ -3128,7 +3144,7 @@ dialog.usi[dir=rtl] .usi-bg::after{background:linear-gradient(270deg,var(--us-di
       ? overview.textContent.trim()
       : (series && typeof activeSeriesOverview === "string" ? activeSeriesOverview.trim() : "");
     const origLang = /[\u0600-\u06ff]/.test(origOverview) ? "ar" : "en";
-    const stories = { ar: textFor("ar"), en: textFor("en") || stripTashkeel(payload?.overview || "") };
+    const stories = { ar: textFor("ar") || stripTashkeel(arDirect?.overview || ""), en: textFor("en") || stripTashkeel(payload?.overview || "") };
     const origTagline = taglineEl ? cleanTagline(taglineEl.textContent) : "";
     const taglines = {
       ar: tagFor("ar"),

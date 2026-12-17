@@ -157,12 +157,16 @@
       const cleaned = cleanTitle(orig);
       if (cleaned && cleaned !== orig) titleEl.textContent = cleaned;
     }
-    // Move Favorite star button out of poster corner into title row as a sleek circular gold star
+    // Move Favorite star button out of poster corner into title row with a crisp golden SVG star
     const copy = card.querySelector(".poster-copy");
-    const fav = card.querySelector(".poster-frame .favorite-action, .item-actions .favorite-action");
-    if (copy && fav && fav.parentNode !== copy) {
+    const fav = card.querySelector(".poster-frame .favorite-action, .item-actions .favorite-action, .poster-copy .favorite-action");
+    if (copy && fav) {
       fav.classList.add("usm-fav-circle");
-      copy.appendChild(fav);
+      if (fav.parentNode !== copy) copy.appendChild(fav);
+      if (!fav.querySelector("svg.usm-star-svg")) {
+        const starSvg = '<svg class="usm-star-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.75 5.7 6.25.85-4.55 4.35 1.12 6.2L12 16.9l-5.57 3 1.12-6.2L3 9.35l6.25-.85z"/></svg>';
+        fav.innerHTML = starSvg;
+      }
     }
   }
 

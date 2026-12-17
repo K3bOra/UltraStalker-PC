@@ -1083,3 +1083,223 @@ html body.ph .poster-card .poster-copy .favorite-action.usm-fav-circle[aria-pres
 html body.ph .poster-card .poster-copy .favorite-action.usm-fav-circle span:not(.fav-icon):not(.star) {
   display: none !important;
 }
+
+
+/* =====================================================================
+   v9 FINAL PRECISION POLISH
+   1. Poster Favorite Star: single horizontal row + visible golden SVG star
+   2. Detail Page Frosted Glass Capsules: true airy translucent glass (zero dark pills)
+   3. PC Info Modal (dialog.usi): zero blue outline, frosted glass X, 2-col facts, 3-col non-overlapping cast
+   ===================================================================== */
+
+/* 1. POSTER TITLE ROW + CIRCULAR GOLDEN STAR (Same Row, Crisp SVG Star, Never Empty) */
+html.us-app body.ph .poster-card .poster-copy:not(#_):not(#__):not(#___):not(#____),
+html body.ph .poster-card .poster-copy:not(#_):not(#__):not(#___):not(#____) {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding: 9px 10px 10px !important;
+  min-height: 46px !important;
+}
+html.us-app body.ph .poster-card .item-title:not(#_):not(#__):not(#___):not(#____),
+html body.ph .poster-card .item-title:not(#_):not(#__):not(#___):not(#____) {
+  flex: 1 1 auto !important;
+  text-align: start !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  font-size: 13px !important;
+  line-height: 1.28 !important;
+}
+html.us-app body.ph .poster-card .poster-copy .favorite-action.usm-fav-circle:not(#_):not(#__):not(#___):not(#____),
+html body.ph .poster-card .poster-copy .favorite-action.usm-fav-circle:not(#_):not(#__):not(#___):not(#____) {
+  flex: 0 0 30px !important;
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(255, 255, 255, 0.11) !important;
+  border: 1px solid rgba(238, 212, 152, 0.38) !important;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.18), 0 4px 10px -5px rgba(0, 0, 0, 0.7) !important;
+}
+html body.ph .poster-card .poster-copy .favorite-action.usm-fav-circle svg.usm-star-svg {
+  width: 15px !important;
+  height: 15px !important;
+  display: block !important;
+  fill: none !important;
+  stroke: #f3d998 !important;
+  stroke-width: 2 !important;
+  stroke-linejoin: round !important;
+}
+html body.ph .poster-card .poster-copy .favorite-action.usm-fav-circle:is(.active, .on, .is-favorite, [aria-pressed="true"]) {
+  background: linear-gradient(135deg, #f8e5b4 0%, #d8ae5e 100%) !important;
+  border-color: transparent !important;
+}
+html body.ph .poster-card .poster-copy .favorite-action.usm-fav-circle:is(.active, .on, .is-favorite, [aria-pressed="true"]) svg.usm-star-svg {
+  fill: #1a1306 !important;
+  stroke: #1a1306 !important;
+}
+
+/* 2. DETAIL PAGE TRUE AIRY FROSTED GLASS CAPSULES (Matching Info Modal Glass, Zero Black Pills) */
+html.us-app body.ph.app .series-cinematic :is(.series-kicker, .series-chip:not(.dk-year):not(.dk-gold), .favorite-action, .usi-btn):not(#_):not(#__):not(#___):not(#____):not(#_____),
+html body.ph .series-cinematic :is(.series-kicker, .series-chip:not(.dk-year):not(.dk-gold), .favorite-action, .usi-btn):not(#_):not(#__):not(#___):not(#____):not(#_____) {
+  background: rgba(255, 255, 255, 0.16) !important;
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  backdrop-filter: blur(20px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 18px -10px rgba(0, 0, 0, 0.45) !important;
+}
+html.us-app body.ph.app .series-cinematic .series-chip.dk-year:not(#_):not(#__):not(#___):not(#____):not(#_____),
+html body.ph .series-cinematic .series-chip.dk-year:not(#_):not(#__):not(#___):not(#____):not(#_____) {
+  background: linear-gradient(135deg, #f6e1ae 0%, #d8ae5e 100%) !important;
+  color: #161108 !important;
+  -webkit-text-fill-color: #161108 !important;
+  border: 0 !important;
+  font-weight: 800 !important;
+}
+
+/* 3. LUXURY MOBILE PC INFO MODAL (dialog.usi) — Zero Blue Border, Frosted X, 2-Col Facts, 3-Col Clean Cast */
+html.us-app body.ph dialog.usi,
+html body.ph dialog.usi,
+html body.ph dialog.usi:focus,
+html body.ph dialog.usi:focus-visible {
+  outline: none !important;
+  width: min(94vw, 580px) !important;
+  max-width: 94vw !important;
+  max-height: 88dvh !important;
+  margin: auto !important;
+  padding: 0 !important;
+  border-radius: 26px !important;
+  border: 1px solid rgba(238, 212, 152, 0.34) !important;
+  background: rgba(11, 26, 20, 0.96) !important;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85), inset 0 1px rgba(255, 252, 240, 0.16) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+html body.ph dialog.usi .usi-in {
+  padding: 0 0 24px !important;
+  overflow-x: hidden !important;
+}
+html body.ph dialog.usi .usi-x:not(#_):not(#__):not(#___) {
+  position: sticky !important;
+  top: 12px !important;
+  margin-left: auto !important;
+  margin-right: 12px !important;
+  z-index: 20 !important;
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.30) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  color: #ffffff !important;
+  display: grid !important;
+  place-items: center !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45) !important;
+}
+html body.ph dialog.usi .usi-body {
+  padding: 16px 16px 8px !important;
+}
+html body.ph dialog.usi .usi-story {
+  font-size: 14.5px !important;
+  line-height: 1.72 !important;
+  margin: 0 0 18px !important;
+}
+html body.ph dialog.usi .usi-facts-grid:not(#_):not(#__):not(#___) {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px 12px !important;
+  padding: 16px 14px !important;
+  border-radius: 18px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(238, 212, 152, 0.22) !important;
+  margin-bottom: 20px !important;
+}
+html body.ph dialog.usi .usi-fact-cell {
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+html body.ph dialog.usi .usi-fact-cell dt {
+  font-size: 10.5px !important;
+  letter-spacing: 0.08em !important;
+  color: #e8cf93 !important;
+  margin-bottom: 3px !important;
+}
+html body.ph dialog.usi .usi-fact-cell dd {
+  margin: 0 !important;
+  font-size: 13px !important;
+  line-height: 1.35 !important;
+  color: #f4f1ea !important;
+  word-break: break-word !important;
+}
+html body.ph dialog.usi .usi-cast h3 {
+  font-size: 12.5px !important;
+  letter-spacing: 0.12em !important;
+  color: #e8cf93 !important;
+  margin: 0 0 14px !important;
+}
+html body.ph dialog.usi .usi-people:not(#_):not(#__):not(#___) {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 16px 10px !important;
+  align-items: start !important;
+}
+html body.ph dialog.usi .usi-p:not(#_):not(#__):not(#___) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+html body.ph dialog.usi .usi-p span:not(#_):not(#__):not(#___) {
+  width: 68px !important;
+  height: 68px !important;
+  min-width: 68px !important;
+  min-height: 68px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  margin: 0 auto 7px !important;
+  border: 1.5px solid rgba(238, 212, 152, 0.42) !important;
+  display: block !important;
+}
+html body.ph dialog.usi .usi-p span img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+html body.ph dialog.usi .usi-p b {
+  font-size: 12px !important;
+  line-height: 1.25 !important;
+  color: #ffffff !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  word-break: break-word !important;
+}
+html body.ph dialog.usi .usi-p small {
+  font-size: 10.5px !important;
+  line-height: 1.25 !important;
+  color: rgba(235, 232, 224, 0.72) !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  margin-top: 2px !important;
+}
