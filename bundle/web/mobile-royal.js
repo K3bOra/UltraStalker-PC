@@ -1403,3 +1403,357 @@
   window.addEventListener("load", ensureLastV14);
   setTimeout(ensureLastV14, 550);
 })();
+
+/* === v15 SERVERS STUDIO + API KEYS + MOBILE VIDEO PLAYER INJECTOR === */
+(function () {
+  const CSS_V15 = `
+/* ============================================================================
+   ULTRASTALKER MOBILE v15 — SERVERS STUDIO (sources.html) + API KEYS + VIDEO PLAYER
+   100% MOBILE-RESPONSIVE OVERFLOW & CLIPPING FIXES (Zero PC Impact)
+   ============================================================================ */
+@layer cinema {
+  /* 1. SERVERS STUDIO GLOBAL CONTAINER: ZERO HORIZONTAL OVERFLOW + BOTTOM DOCK CLEARANCE */
+  html body.ph #usSrv,
+  html.us-app body.ph #usSrv,
+  html body.ph #usSrv .us-srv-grid,
+  html.us-app body.ph #usSrv .us-srv-grid,
+  html body.ph #usSrv .us-srv-main,
+  html.us-app body.ph #usSrv .us-srv-main,
+  html body.ph #usSrv .us-srv-hero,
+  html.us-app body.ph #usSrv .us-srv-hero,
+  html body.ph #usSrv .us-srv-sec,
+  html.us-app body.ph #usSrv .us-srv-sec {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+  }
+  html body.ph #usSrv,
+  html.us-app body.ph #usSrv {
+    padding-bottom: 128px !important;
+  }
+  html body.ph #usSrv .us-srv-grid,
+  html.us-app body.ph #usSrv .us-srv-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+  }
+
+  /* 2. SERVERS STUDIO HERO (.us-srv-brandrow): CLEAN CENTERED STACK (Fixes cut-off "Your") */
+  html body.ph #usSrv .us-srv-brandrow,
+  html.us-app body.ph #usSrv .us-srv-brandrow {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+  html body.ph #usSrv .us-srv-logo,
+  html.us-app body.ph #usSrv .us-srv-logo {
+    height: 60px !important;
+    width: auto !important;
+    max-width: 210px !important;
+    margin: 0 auto !important;
+  }
+  html body.ph #usSrv .us-srv-headtxt,
+  html.us-app body.ph #usSrv .us-srv-headtxt {
+    width: 100% !important;
+    min-width: 0 !important;
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+  html body.ph #usSrv .us-srv-headtxt h1,
+  html.us-app body.ph #usSrv .us-srv-headtxt h1 {
+    font-size: 24px !important;
+    line-height: 1.2 !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    max-width: 100% !important;
+  }
+  html body.ph #usSrv .us-srv-headtxt p,
+  html.us-app body.ph #usSrv .us-srv-headtxt p {
+    font-size: 13.5px !important;
+    line-height: 1.45 !important;
+    max-width: 100% !important;
+  }
+  html body.ph #usSrv .us-srv-stats,
+  html.us-app body.ph #usSrv .us-srv-stats {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  /* 3. SERVERS STUDIO NAV TABS (.us-srv-nav): CLEAN 2-COL GRID — ZERO OVERLAPPING ICONS! */
+  html body.ph #usSrv .us-srv-nav,
+  html.us-app body.ph #usSrv .us-srv-nav {
+    position: static !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    padding: 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  html body.ph #usSrv .us-srv-nav a,
+  html.us-app body.ph #usSrv .us-srv-nav a {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    padding: 10px 9px !important;
+    gap: 8px !important;
+    border-radius: 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+  }
+  html body.ph #usSrv .us-srv-nav a i,
+  html.us-app body.ph #usSrv .us-srv-nav a i {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    flex: 0 0 30px !important;
+    border-radius: 9px !important;
+  }
+  html body.ph #usSrv .us-srv-nav a i svg,
+  html.us-app body.ph #usSrv .us-srv-nav a i svg {
+    width: 16px !important;
+    height: 16px !important;
+  }
+  html body.ph #usSrv .us-srv-nav a :is(b, span, strong),
+  html.us-app body.ph #usSrv .us-srv-nav a :is(b, span, strong) {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    font-size: 12.5px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  /* 4. MANAGE SERVERS (#managerPanel) & ALL SECTION PANELS: ZERO RIGHT-EDGE CLIPPING! */
+  html body.ph #usSrv :is(#connectionPanel, #managerPanel, #importPanel, #backupPanel, #keysPanel),
+  html.us-app body.ph #usSrv :is(#connectionPanel, #managerPanel, #importPanel, #backupPanel, #keysPanel) {
+    padding: 14px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+  }
+  html body.ph #usSrv :is(#managerPanel, #keysPanel) *,
+  html.us-app body.ph #usSrv :is(#managerPanel, #keysPanel) * {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  html body.ph #managerPanel .connection-tabs.source-group-tabs,
+  html.us-app body.ph #managerPanel .connection-tabs.source-group-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    width: 100% !important;
+    padding: 4px !important;
+  }
+  html body.ph #managerPanel .connection-tabs .connection-tab,
+  html.us-app body.ph #managerPanel .connection-tabs .connection-tab {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 8px 6px !important;
+    font-size: 12.5px !important;
+    justify-content: center !important;
+  }
+  html body.ph #managerPanel .us-mgr-wrap,
+  html.us-app body.ph #managerPanel .us-mgr-wrap,
+  html body.ph #managerPanel .us-mgr-grid,
+  html.us-app body.ph #managerPanel .us-mgr-grid,
+  html body.ph #managerPanel .manager-grid,
+  html.us-app body.ph #managerPanel .manager-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  html body.ph #managerPanel :is(.us-mgr-list, .us-mgr-pane, .us-mgr-empty, .us-mgr-row, .us-mgr-search, input, select),
+  html.us-app body.ph #managerPanel :is(.us-mgr-list, .us-mgr-pane, .us-mgr-empty, .us-mgr-row, .us-mgr-search, input, select) {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* 5. API KEYS (#keysPanel, .us-rkeys-*): 1-COL FULL-FIT CARDS — ZERO RIGHT OVERFLOW! */
+  html body.ph :is(#keysPanel, .us-rkeys-card),
+  html.us-app body.ph :is(#keysPanel, .us-rkeys-card) {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 14px !important;
+    overflow: hidden !important;
+  }
+  html body.ph .us-rkeys-grid,
+  html.us-app body.ph .us-rkeys-grid,
+  html body.ph .us-rkeys-list,
+  html.us-app body.ph .us-rkeys-list {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  html body.ph .us-rkeys-item,
+  html.us-app body.ph .us-rkeys-item {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 13px !important;
+    overflow: hidden !important;
+  }
+  html body.ph .us-rkeys-top,
+  html.us-app body.ph .us-rkeys-top,
+  html body.ph .us-rkeys-input-row,
+  html.us-app body.ph .us-rkeys-input-row,
+  html body.ph .us-rkeys-row,
+  html.us-app body.ph .us-rkeys-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  html body.ph .us-rkeys-item input,
+  html.us-app body.ph .us-rkeys-item input {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    font-size: 13px !important;
+    padding: 10px 11px !important;
+  }
+  html body.ph .us-rkeys-item button,
+  html.us-app body.ph .us-rkeys-item button {
+    flex: 0 0 auto !important;
+  }
+  html body.ph .us-rkeys-save-bar,
+  html.us-app body.ph .us-rkeys-save-bar {
+    width: 100% !important;
+    margin-top: 14px !important;
+    margin-bottom: 12px !important;
+  }
+  html body.ph .us-rkeys-save,
+  html.us-app body.ph .us-rkeys-save {
+    width: 100% !important;
+  }
+
+  /* 6. MOBILE VIDEO PLAYER (.usp): CLEAN FRAME + ALL CONTROLS FIT INSIDE 390px WITH ZERO CLIPPING! */
+  html body.ph .usp,
+  html.us-app body.ph .usp {
+    padding: 8px !important;
+    box-sizing: border-box !important;
+  }
+  html body.ph .usp .usp-card,
+  html.us-app body.ph .usp .usp-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    border: 1px solid rgba(234, 207, 154, 0.36) !important;
+  }
+  html body.ph .usp .usp-head,
+  html.us-app body.ph .usp .usp-head {
+    padding: 10px 12px !important;
+    gap: 8px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  html body.ph .usp .usp-head .usp-title,
+  html.us-app body.ph .usp .usp-head .usp-title {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+  }
+  html body.ph .usp .usp-btn.copy-link,
+  html.us-app body.ph .usp .usp-btn.copy-link {
+    padding: 0 10px !important;
+    height: 34px !important;
+    font-size: 12px !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+  }
+  html body.ph .usp .usp-bar,
+  html.us-app body.ph .usp .usp-bar {
+    padding: 8px 10px !important;
+    gap: 6px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    overflow: hidden !important;
+  }
+  html body.ph .usp .usp-bar .usp-row,
+  html.us-app body.ph .usp .usp-bar .usp-row {
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 5px !important;
+    flex-wrap: nowrap !important;
+  }
+  html body.ph .usp .usp-bar .usp-play,
+  html.us-app body.ph .usp .usp-bar .usp-play {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    flex-shrink: 0 !important;
+  }
+  html body.ph .usp .usp-bar .usp-ic,
+  html.us-app body.ph .usp .usp-bar .usp-ic {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+  }
+  html body.ph .usp .usp-bar :is(.usp-live, .usp-badge, .usp-pill, .usp-engine, .usp-qual),
+  html.us-app body.ph .usp .usp-bar :is(.usp-live, .usp-badge, .usp-pill, .usp-engine, .usp-qual) {
+    padding: 3px 8px !important;
+    height: 26px !important;
+    font-size: 10.5px !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+  }
+  html body.ph .usp .usp-bar .usp-vol,
+  html.us-app body.ph .usp .usp-bar .usp-vol {
+    display: none !important;
+  }
+}
+`;
+  function ensureLastV15() {
+    const head = document.head || document.documentElement;
+    if (!head) return;
+    let el = document.getElementById("usMobFinalV15");
+    if (!el) {
+      el = document.createElement("style");
+      el.id = "usMobFinalV15";
+      el.textContent = CSS_V15;
+    }
+    if (head.lastElementChild !== el) head.appendChild(el);
+  }
+  ensureLastV15();
+  document.addEventListener("DOMContentLoaded", ensureLastV15);
+  window.addEventListener("load", ensureLastV15);
+  setTimeout(ensureLastV15, 600);
+})();
