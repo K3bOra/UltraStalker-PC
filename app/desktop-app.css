@@ -1138,10 +1138,10 @@ html.us-app[data-us-theme="sapphire"] {
     border: 1px solid var(--us-rim) !important;
     border-radius: 18px !important;
     box-shadow: var(--us-shadow-card) !important;
-    transition: transform .22s cubic-bezier(.22, 1, .36, 1), border-color .18s ease, box-shadow .22s ease !important;
+    transition: none !important;
   }
   html.us-app body.dk-vg-mode #browseItems .poster-card:hover {
-    transform: translateY(-6px) scale(1.022) !important;
+    transform: none !important;
     border-color: var(--us-rim-gold) !important;
     box-shadow: var(--us-shadow-elev) !important;
     z-index: 4;
@@ -1150,10 +1150,10 @@ html.us-app[data-us-theme="sapphire"] {
     display: none !important;
   }
   html.us-app body.dk-vg-mode #browseItems .poster-frame img {
-    transition: transform .34s cubic-bezier(.22, 1, .36, 1) !important;
+    transition: none !important;
   }
   html.us-app body.dk-vg-mode #browseItems .poster-card:hover .poster-frame img {
-    transform: scale(1.05) !important;
+    transform: none !important;
   }
   html.us-app body.dk-vg-mode #browseItems .poster-copy {
     background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--us-surface) 92%, transparent) 24px, var(--us-surface) 44px, var(--us-surface)) !important;
@@ -4696,7 +4696,7 @@ html.us-app dialog.us-pal .us-pal-foot kbd {
     background: linear-gradient(155deg, rgba(35, 88, 74, 0.86), rgba(18, 54, 45, 0.94)) !important;
     border-color: rgba(234, 207, 154, 0.68) !important;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 22px 42px -20px rgba(0, 0, 0, 0.78) !important;
-    transform: translateY(-3px) !important;
+    transform: none !important;
   }
   html.us-app :is(#searchStage, #localStage) :is(.poster-card, .search-group) .poster-frame,
   html.us-app :is(#searchStage, #localStage) :is(.poster-card, .search-group) img {
@@ -4716,7 +4716,7 @@ html.us-app dialog.us-pal .us-pal-foot kbd {
     padding: 0 !important;
     box-shadow: none !important;
     overflow: hidden !important;
-    transition: transform .22s cubic-bezier(.22, 1, .36, 1), border-color .18s ease, box-shadow .22s ease !important;
+    transition: none !important;
   }
   html.us-app #favoritesStage #favoritesResults .poster-card:not(#_):not(#__)::before,
   html.us-app #favoritesStage #favoritesResults .poster-card:not(#_):not(#__)::after {
@@ -4726,7 +4726,7 @@ html.us-app dialog.us-pal .us-pal-foot kbd {
   html.us-app #favoritesStage #favoritesResults .poster-card:not(#_):not(#__):is(:hover, :focus-visible) {
     border-color: #eacf9a8a !important;
     box-shadow: var(--us-shadow-elev) !important;
-    transform: translateY(-6px) scale(1.022) !important;
+    transform: none !important;
     z-index: 4;
   }
   html.us-app #favoritesStage #favoritesResults .poster-card .poster-glow,
@@ -4751,10 +4751,10 @@ html.us-app dialog.us-pal .us-pal-foot kbd {
   }
   html.us-app #favoritesStage #favoritesResults .poster-card .poster-frame img {
     border-radius: 0 !important;
-    transition: transform .34s cubic-bezier(.22, 1, .36, 1) !important;
+    transition: none !important;
   }
   html.us-app #favoritesStage #favoritesResults .poster-card:hover .poster-frame img {
-    transform: scale(1.05) !important;
+    transform: none !important;
   }
   html.us-app #favoritesStage #favoritesResults .poster-card .poster-copy {
     box-sizing: border-box !important;
@@ -6406,7 +6406,7 @@ html.us-app dialog.us-pal .us-pal-foot kbd {
   }
   html.us-app .usm-row .usm-card:hover .usm-art,
   html.us-app .usm-row .usm-card:focus-visible .usm-art {
-    transform: translateY(-4px) !important;
+    transform: none !important;
     border-color: rgba(234, 207, 154, 0.82) !important;
     box-shadow: 0 20px 36px -16px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(234, 207, 154, 0.22) !important;
   }
@@ -6465,7 +6465,7 @@ html.us-app dialog.us-pal .us-pal-foot kbd {
     transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease !important;
   }
   html.us-app body.desk #seasonsStage #seriesSeasonStack .dk-season:is(:hover, :focus-visible) .dk-season-art {
-    transform: translateY(-4px) !important;
+    transform: none !important;
     border-color: rgba(234, 207, 154, 0.85) !important;
     box-shadow: 0 18px 34px -14px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(234, 207, 154, 0.24) !important;
   }
@@ -6553,7 +6553,7 @@ html.us-app dialog.us-pal .us-pal-foot kbd {
     box-shadow: 0 10px 26px -18px rgba(0, 0, 0, 0.85) !important;
     overflow: hidden !important;
     text-align: start !important;
-    transition: transform .22s cubic-bezier(.22, 1, .36, 1), border-color .18s ease, box-shadow .22s ease !important;
+    transition: none !important;
   }
   html.us-app #seasonsStage #seriesOverview.episodes-mode .inline-episode:not(#_):not(#__)::before {
     content: "" !important;
@@ -8040,7 +8040,7 @@ html.us-app dialog.us-pal .us-pal-foot kbd {
     transition: transform .22s cubic-bezier(.22, 1, .36, 1), border-color .20s ease, box-shadow .22s ease, background .20s ease !important;
   }
   html.us-app body.desk #dkWelcome.us-hub-royal .dk-sources .dk-src:not(#_):not(#__):hover {
-    transform: translateY(-4px) !important;
+    transform: none !important;
     border-color: var(--us-rg-rim-hi) !important;
     background: var(--us-rg-surface-hover) !important;
     box-shadow:
@@ -9950,11 +9950,11 @@ html.us-app dialog.us-pal .us-pal-foot kbd {
   /* Kill slow 500ms filter/box-shadow/image-zoom hover transitions on poster grids */
   html.us-app body.desk #browseItems .poster-card:not(#_):not(#__):not(#___),
   html.us-app body.dk-vg-mode #browseItems .poster-card:not(#_):not(#__):not(#___) {
-    transition: transform 0.11s ease-out, border-color 0.11s ease-out !important;
+    transition: none !important;
     box-shadow: none !important;
   }
   html.us-app body.dk-vg-mode #browseItems .poster-card:not(#_):not(#__):not(#___):hover {
-    transform: translateY(-4px) !important;
+    transform: none !important;
     box-shadow: none !important;
   }
   html.us-app body.desk.dk-vg-mode #browseItems .poster-card .poster-image:not(#_):not(#__):not(#___),
