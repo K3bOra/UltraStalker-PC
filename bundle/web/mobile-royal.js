@@ -1,7 +1,7 @@
 /* UltraStalker Mobile — Royal Cinema ULTRA-PREMIUM v5 */
 (function () {
   "use strict";
-  const KEY = "us-mobile-theme";
+  const KEY = "us-desk-theme";
   const THEMES = [
     { id: "emerald", color: "#102c24", en: "Royal Emerald", ar: "الزمردي الملكي" },
     { id: "obsidian", color: "#080a0d", en: "Obsidian Noir", ar: "الأسود الفاخر" },
@@ -41,7 +41,7 @@
 
   function applyTheme(id, notify) {
     const info = THEMES.find((t) => t.id === id) || THEMES[0];
-    document.documentElement.setAttribute("data-us-theme", info.id);
+    document.documentElement.setAttribute("data-us-theme", info.id); document.documentElement.dataset.usTheme = info.id;
     try { localStorage.setItem(KEY, info.id); } catch (_) {}
     let meta = document.querySelector('meta[name="theme-color"]');
     if (!meta) {
