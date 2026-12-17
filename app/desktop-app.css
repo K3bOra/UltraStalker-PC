@@ -1131,9 +1131,9 @@ html.us-app[data-us-theme="sapphire"] {
   /* 60FPS Grid Virtualization: skip offscreen layout/paint for 686+ movies & 2,000+ channels */
   html.us-app body.desk #browseItems .poster-card,
   html.us-app body.dk-vg-mode #browseItems .poster-card {
-    content-visibility: auto !important;
-    contain-intrinsic-size: auto 340px !important;
-    contain: layout style paint !important;
+    content-visibility: visible !important;
+    contain-intrinsic-size: none !important;
+    contain: layout style !important;
     background: var(--us-surface) !important;
     border: 1px solid var(--us-rim) !important;
     border-radius: 18px !important;
@@ -9938,5 +9938,44 @@ html.us-app dialog.us-pal .us-pal-foot kbd {
   }
   html.us-app :is(#dkTvList, .dk-sp-list, .us-srv-list, #movieOverview, #seriesOverview, .dk-cast-row, #dkTvCats .dk-tvc-list)::-webkit-scrollbar-button {
     display: none !important;
+  }
+}
+/* === ZERO-LAG NAVIGATION, INSTANT HOVER & NO SMOOTH-SCROLL JUMP === */
+@layer cinema {
+  /* Kill global smooth-scroll that caused visible scrolling-to-top before opening details */
+  html, body {
+    scroll-behavior: auto !important;
+  }
+
+  /* Kill slow 500ms filter/box-shadow/image-zoom hover transitions on poster grids */
+  html.us-app body.desk #browseItems .poster-card:not(#_):not(#__):not(#___),
+  html.us-app body.dk-vg-mode #browseItems .poster-card:not(#_):not(#__):not(#___) {
+    transition: transform 0.11s ease-out, border-color 0.11s ease-out !important;
+    box-shadow: none !important;
+  }
+  html.us-app body.dk-vg-mode #browseItems .poster-card:not(#_):not(#__):not(#___):hover {
+    transform: translateY(-4px) !important;
+    box-shadow: none !important;
+  }
+  html.us-app body.desk.dk-vg-mode #browseItems .poster-card .poster-image:not(#_):not(#__):not(#___),
+  html.us-app body.desk.dk-vg-mode #browseItems .poster-card .poster-image.dk-in:not(#_):not(#__):not(#___),
+  html.us-app body.dk-vg-mode #browseItems .poster-card .poster-frame img:not(#_):not(#__):not(#___) {
+    transition: opacity 0.18s ease !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  html.us-app body.dk-vg-mode #browseItems .poster-card:hover .poster-frame img:not(#_):not(#__):not(#___) {
+    transform: none !important;
+    filter: none !important;
+  }
+
+  /* Disable heavy nested backdrop-filter blur on top bar during grid & live browsing */
+  html.us-app body.dk-frame:is(.dk-vg-mode, .dk-tv-mode) #dkBar:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  html.us-app body.desk #dkBar :is(.dk-bar-icon, .dk-qb, .dk-srcbtn):not(#_):not(#__):not(#___) {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
 }

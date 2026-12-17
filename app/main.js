@@ -34,10 +34,7 @@ app.commandLine.appendSwitch("enable-features", "PlatformHEVCDecoderSupport,Plat
 app.commandLine.appendSwitch("autoplay-policy", "no-user-gesture-required");
 // Machines without a supported graphics card still get WebGL (software), which the
 // Ultra engine needs to draw the picture.
-app.commandLine.appendSwitch("enable-unsafe-swiftshader");
 app.commandLine.appendSwitch("ignore-gpu-blocklist");
-app.commandLine.appendSwitch("enable-gpu-rasterization");
-app.commandLine.appendSwitch("enable-zero-copy");
 
 if (!app.requestSingleInstanceLock()) app.quit();
 
