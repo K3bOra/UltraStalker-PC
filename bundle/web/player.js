@@ -1697,7 +1697,7 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
     if (ext === "m3u8") {
       const nativeHls = video.canPlayType("application/vnd.apple.mpegurl");
       // Keep Safari's own HLS path when only Managed Media Source is available.
-      if (nativeHls && (ticket._nativeHls || !window.MediaSource)) video.src = src;
+      if (nativeHls && (isIOSDevice() || ticket._nativeHls || !window.MediaSource)) video.src = src;
       else {
         await startHls(ticket, src, my, nativeHls);
         if (my !== alive) return;

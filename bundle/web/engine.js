@@ -1060,7 +1060,10 @@
     }
     streamUrl(kind, sid, ext) {
       const u = encodeURIComponent(this.c.user), p = encodeURIComponent(this.c.pass);
-      if (kind === "itv") return `${this.c.base}/live/${u}/${p}/${sid}.${ext || "ts"}`;
+      if (kind === "itv") {
+        const isIOS = typeof navigator !== "undefined" && (/iPhone|iPad|iPod/i.test(navigator.userAgent || "") || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
+        return `${this.c.base}/live/${u}/${p}/${sid}.${ext || (isIOS ? "m3u8" : "ts")}`;
+      }
       if (kind === "vod") return `${this.c.base}/movie/${u}/${p}/${sid}.${ext || "mp4"}`;
       return `${this.c.base}/series/${u}/${p}/${sid}.${ext || "mp4"}`;
     }

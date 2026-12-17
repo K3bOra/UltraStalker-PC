@@ -4078,3 +4078,50 @@ html.us-app body.ph .series-cinematic .dk-person small {
     gap: 5px !important;
   }
 }
+
+
+/* =====================================================================
+   v28-FINAL:
+   Player Control Bar — Hide redundant ULTRA pill on mobile (already in header)
+   so the Fullscreen (⛶) button ALWAYS fits with plenty of room in portrait & landscape!
+   ===================================================================== */
+@layer cinema {
+  html body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-tag,
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-tag {
+    display: none !important;
+  }
+
+  html body.ph .usp:not(#_):not(#__):not(#___) .usp-bar,
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___) .usp-bar {
+    padding: 6px 8px !important;
+  }
+
+  html body.ph .usp:not(#_):not(#__):not(#___) .usp-row,
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___) .usp-row {
+    gap: 4px !important;
+    flex-wrap: nowrap !important;
+  }
+
+  html body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-ic:not(.pp),
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-ic:not(.pp) {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    flex-shrink: 0 !important;
+  }
+
+  html body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-ic.pp,
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-ic.pp {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    flex-shrink: 0 !important;
+  }
+
+  html body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-ic.full,
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-ic.full {
+    display: inline-flex !important;
+    visibility: visible !important;
+    flex-shrink: 0 !important;
+  }
+}
