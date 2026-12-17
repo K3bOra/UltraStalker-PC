@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build outputs & packaged binaries
+dist/
+out/
+release/
+*.asar
+*.exe
+*.msi
+*.blockmap
+latest.yml
+
+# Bundled runtime binaries (downloaded automatically by GitHub Actions)
+vlc/
+resources/
+
+# Logs & local env
+*.log
+npm-debug.log*
+.env
+.env.local
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

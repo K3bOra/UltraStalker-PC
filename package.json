@@ -1,0 +1,88 @@
+{
+  "name": "ultra-stalker",
+  "productName": "Ultra Stalker",
+  "version": "2.9.4",
+  "description": "Ultra Stalker for Windows — Live TV, movies and series from your own Portal, Xtream and M3U sources.",
+  "author": "Ahmed L-HadarY",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "main": "app/main.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/K3bOra/UltraStalker-PC.git"
+  },
+  "homepage": "https://github.com/K3bOra/UltraStalker-PC",
+  "scripts": {
+    "start": "electron .",
+    "pack:win": "electron-builder --win --x64 --dir",
+    "build:win": "electron-builder --win --x64 --publish never"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.k3bora.ultrastalker",
+    "productName": "Ultra Stalker",
+    "asar": true,
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "app/**/*",
+      "build/**/*",
+      "cinema-foyer.webp",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "bundle",
+        "to": "bundle"
+      },
+      {
+        "from": "vlc",
+        "to": "vlc"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Ultra Stalker",
+      "artifactName": "UltraStalker-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "UltraStalker-${version}-Portable.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "K3bOra",
+        "repo": "UltraStalker-PC"
+      }
+    ]
+  }
+}
