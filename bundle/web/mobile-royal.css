@@ -1,6 +1,7 @@
 /* ============================================================================
-   UltraStalker Mobile — Royal Cinema Flagship Edition v3
-   Themes: Royal Emerald / Obsidian Noir / Royal Sapphire
+   UltraStalker Mobile — Royal Cinema Flagship Edition v4
+   Full PC parity: Frameless Live Picons, Unified Royal Glass, Gold Folders,
+   Metallic Gold Fallback Titles, Exact Enigma2/PC Title Cleaning & Poster Cards
    Scoped strictly to body.ph — zero side effects on Windows Desktop (body.desk)
    ============================================================================ */
 
@@ -10,24 +11,27 @@ html[data-us-theme="emerald"] {
   --usm-bg-mid: #0b201a;
   --usm-bg-bot: #071612;
   --usm-elev: #14362b;
-  --usm-card: #0f2921;
+  --usm-card: #0e2820;
+  --usm-card-2: #13352a;
   --usm-surf: rgba(16, 46, 37, 0.92);
   --usm-surf-2: rgba(22, 60, 48, 0.96);
   --usm-glass:
     linear-gradient(128deg, rgba(255, 245, 220, 0.06), rgba(255, 245, 220, 0) 42%) padding-box,
-    linear-gradient(165deg, rgba(23, 64, 51, 0.80), rgba(14, 40, 32, 0.90) 48%, rgba(10, 29, 23, 0.96)) padding-box,
+    linear-gradient(165deg, rgba(22, 62, 49, 0.84), rgba(14, 40, 32, 0.92) 50%, rgba(10, 29, 23, 0.96)) padding-box,
     linear-gradient(rgba(198, 228, 210, 0.20), rgba(198, 228, 210, 0.20)) border-box;
   --usm-glass-soft:
     linear-gradient(128deg, rgba(255, 245, 220, 0.05), rgba(255, 245, 220, 0) 40%) padding-box,
-    linear-gradient(rgba(14, 39, 31, 0.82), rgba(10, 28, 22, 0.88)) padding-box,
-    linear-gradient(rgba(198, 228, 210, 0.16), rgba(198, 228, 210, 0.16)) border-box;
+    linear-gradient(160deg, rgba(20, 56, 45, 0.88), rgba(12, 34, 27, 0.92)) padding-box,
+    linear-gradient(rgba(198, 228, 210, 0.18), rgba(198, 228, 210, 0.18)) border-box;
   --usm-bar: linear-gradient(180deg, rgba(16, 44, 36, 0.97), rgba(10, 29, 23, 0.98));
   --usm-dock: linear-gradient(180deg, rgba(18, 50, 40, 0.96), rgba(9, 27, 21, 0.98));
   --usm-sheet: linear-gradient(168deg, #15392d 0%, #0d261e 48%, #091b15 100%);
-  --usm-rim: rgba(198, 228, 210, 0.18);
+  --usm-featured: linear-gradient(135deg, rgba(25, 72, 56, 0.96) 0%, rgba(15, 45, 35, 0.96) 55%, rgba(212, 168, 87, 0.18) 100%);
+  --usm-rim: rgba(198, 228, 210, 0.19);
   --usm-rim-hi: rgba(238, 211, 156, 0.56);
   --usm-gold-1: #f5dea8;
   --usm-gold-2: #d4a857;
+  --usm-gold-foil: linear-gradient(180deg, #fffaf0 0%, #f3dcab 55%, #d4a857 100%);
   --usm-text: #f4f7f5;
   --usm-muted: #a9c4b7;
   --usm-aura-1: rgba(234, 207, 154, 0.11);
@@ -39,24 +43,27 @@ html[data-us-theme="obsidian"] {
   --usm-bg-mid: #080a0d;
   --usm-bg-bot: #050608;
   --usm-elev: #151922;
-  --usm-card: #11151c;
+  --usm-card: #11151d;
+  --usm-card-2: #181e29;
   --usm-surf: rgba(18, 22, 30, 0.93);
   --usm-surf-2: rgba(25, 30, 41, 0.96);
   --usm-glass:
     linear-gradient(128deg, rgba(255, 245, 220, 0.05), rgba(255, 245, 220, 0) 42%) padding-box,
-    linear-gradient(165deg, rgba(28, 33, 43, 0.82), rgba(15, 18, 24, 0.90) 48%, rgba(9, 11, 15, 0.96)) padding-box,
-    linear-gradient(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12)) border-box;
+    linear-gradient(165deg, rgba(28, 33, 43, 0.86), rgba(15, 18, 24, 0.92) 50%, rgba(9, 11, 15, 0.96)) padding-box,
+    linear-gradient(rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.13)) border-box;
   --usm-glass-soft:
     linear-gradient(128deg, rgba(255, 245, 220, 0.04), rgba(255, 245, 220, 0) 40%) padding-box,
-    linear-gradient(rgba(16, 19, 25, 0.84), rgba(11, 13, 18, 0.90)) padding-box,
-    linear-gradient(rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.10)) border-box;
+    linear-gradient(160deg, rgba(24, 28, 37, 0.88), rgba(13, 16, 22, 0.92)) padding-box,
+    linear-gradient(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12)) border-box;
   --usm-bar: linear-gradient(180deg, rgba(14, 17, 23, 0.97), rgba(8, 10, 13, 0.98));
   --usm-dock: linear-gradient(180deg, rgba(20, 24, 32, 0.96), rgba(9, 11, 15, 0.98));
   --usm-sheet: linear-gradient(168deg, #181d27 0%, #10131a 48%, #090b10 100%);
-  --usm-rim: rgba(255, 255, 255, 0.12);
+  --usm-featured: linear-gradient(135deg, rgba(30, 36, 48, 0.96) 0%, rgba(18, 22, 30, 0.96) 55%, rgba(212, 168, 87, 0.16) 100%);
+  --usm-rim: rgba(255, 255, 255, 0.13);
   --usm-rim-hi: rgba(238, 211, 156, 0.56);
   --usm-gold-1: #f5dea8;
   --usm-gold-2: #d4a857;
+  --usm-gold-foil: linear-gradient(180deg, #fffaf0 0%, #f3dcab 55%, #d4a857 100%);
   --usm-text: #f3f5f8;
   --usm-muted: #98a4b5;
   --usm-aura-1: rgba(234, 207, 154, 0.08);
@@ -69,23 +76,26 @@ html[data-us-theme="sapphire"] {
   --usm-bg-bot: #060d1a;
   --usm-elev: #142746;
   --usm-card: #0e1e38;
+  --usm-card-2: #142a4e;
   --usm-surf: rgba(17, 33, 59, 0.93);
   --usm-surf-2: rgba(23, 45, 79, 0.96);
   --usm-glass:
     linear-gradient(128deg, rgba(220, 236, 255, 0.07), rgba(220, 236, 255, 0) 42%) padding-box,
-    linear-gradient(165deg, rgba(24, 48, 84, 0.82), rgba(14, 29, 54, 0.90) 48%, rgba(9, 19, 36, 0.96)) padding-box,
-    linear-gradient(rgba(168, 202, 244, 0.20), rgba(168, 202, 244, 0.20)) border-box;
+    linear-gradient(165deg, rgba(24, 48, 84, 0.86), rgba(14, 29, 54, 0.92) 50%, rgba(9, 19, 36, 0.96)) padding-box,
+    linear-gradient(rgba(168, 202, 244, 0.21), rgba(168, 202, 244, 0.21)) border-box;
   --usm-glass-soft:
     linear-gradient(128deg, rgba(220, 236, 255, 0.05), rgba(220, 236, 255, 0) 40%) padding-box,
-    linear-gradient(rgba(13, 27, 49, 0.84), rgba(9, 19, 36, 0.90)) padding-box,
-    linear-gradient(rgba(168, 202, 244, 0.16), rgba(168, 202, 244, 0.16)) border-box;
+    linear-gradient(160deg, rgba(20, 41, 74, 0.88), rgba(11, 23, 43, 0.92)) padding-box,
+    linear-gradient(rgba(168, 202, 244, 0.18), rgba(168, 202, 244, 0.18)) border-box;
   --usm-bar: linear-gradient(180deg, rgba(13, 28, 52, 0.97), rgba(9, 19, 36, 0.98));
   --usm-dock: linear-gradient(180deg, rgba(16, 33, 60, 0.96), rgba(8, 17, 32, 0.98));
   --usm-sheet: linear-gradient(168deg, #142848 0%, #0c1a32 48%, #071122 100%);
+  --usm-featured: linear-gradient(135deg, rgba(24, 52, 92, 0.96) 0%, rgba(13, 29, 56, 0.96) 55%, rgba(212, 168, 87, 0.18) 100%);
   --usm-rim: rgba(168, 202, 244, 0.20);
   --usm-rim-hi: rgba(238, 211, 156, 0.56);
   --usm-gold-1: #f5dea8;
   --usm-gold-2: #d4a857;
+  --usm-gold-foil: linear-gradient(180deg, #fffaf0 0%, #f3dcab 55%, #d4a857 100%);
   --usm-text: #f2f6fc;
   --usm-muted: #a6bbd8;
   --usm-aura-1: rgba(234, 207, 154, 0.09);
@@ -110,7 +120,7 @@ html body.ph {
   --us-edge-hi: var(--usm-rim-hi);
   --glass: var(--usm-glass);
   --glass-soft: var(--usm-glass-soft);
-  --glass-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.82), inset 0 1px rgba(255, 250, 235, 0.10);
+  --glass-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.80), inset 0 1px rgba(255, 250, 235, 0.10);
   background:
     radial-gradient(ellipse 95% 44% at 50% 0%, var(--usm-aura-1), transparent 65%),
     radial-gradient(ellipse 85% 50% at 50% 35%, var(--usm-aura-2), transparent 72%),
@@ -123,9 +133,7 @@ html body.ph {
 html body.ph #usAura,
 html body.ph #usAura .rays,
 html body.ph #usAura .a1,
-html body.ph #usAura .a2 {
-  opacity: 0.20 !important;
-}
+html body.ph #usAura .a2 { opacity: 0.18 !important; }
 
 html body.ph .dk-hero:not(#_):not(#__) {
   background: var(--usm-glass) !important;
@@ -138,7 +146,7 @@ html body.ph .dk-hero-tools button:not(#_):not(#__) {
   border: 1px solid transparent !important;
 }
 
-/* === 2. CLEAN SINGLE-ROW TOP BAR (.dk-top) + MATCHING BUTTONS === */
+/* === 2. TOP BAR (.dk-top) + UNIFIED BUTTONS === */
 html body.ph .dk-top:not(#_):not(#__) {
   display: grid !important;
   grid-template-columns: 44px minmax(0, 1fr) 40px 40px !important;
@@ -150,13 +158,7 @@ html body.ph .dk-top:not(#_):not(#__) {
   border-bottom: 1px solid var(--usm-rim) !important;
   box-shadow: 0 10px 26px -18px rgba(0, 0, 0, 0.85) !important;
 }
-
-html body.ph .dk-top > .dk-where {
-  grid-row: 1 !important;
-  grid-column: 2 !important;
-  min-width: 0 !important;
-}
-
+html body.ph .dk-top > .dk-where { grid-row: 1 !important; grid-column: 2 !important; min-width: 0 !important; }
 html body.ph .dk-top > .us-mob-theme-btn,
 html body.ph .dk-top > #dkSource {
   grid-row: 1 !important;
@@ -194,6 +196,19 @@ html[data-us-theme="emerald"] .us-mob-theme-btn .us-mob-dot { background: #196b4
 html[data-us-theme="obsidian"] .us-mob-theme-btn .us-mob-dot { background: #1b212d; }
 html[data-us-theme="sapphire"] .us-mob-theme-btn .us-mob-dot { background: #1d4c91; }
 
+/* Unified Luxury Royal Glass for ALL Pills & Back Buttons (No more pure-black boxes!) */
+html body.ph :is(.mini-back, #backCategories, .detail-back, .statusbar, .search-box button):not(#_):not(#__):not(#___) {
+  background: var(--usm-glass-soft) !important;
+  border: 1px solid var(--usm-rim) !important;
+  color: var(--usm-gold-1) !important;
+  box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.72), inset 0 1px rgba(255, 250, 235, 0.12) !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+}
+html body.ph :is(.mini-back, #backCategories, .detail-back):active {
+  border-color: var(--usm-rim-hi) !important;
+}
+
 /* Toast */
 .us-mob-toast {
   position: fixed;
@@ -223,20 +238,13 @@ html body.ph .dk-side:not(#_):not(#__) {
   -webkit-backdrop-filter: none !important;
   box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.88), inset 0 1px rgba(255, 250, 235, 0.12) !important;
 }
-
-html body.ph .dk-side #dkNav > button {
-  color: var(--usm-muted) !important;
-  border-radius: 16px !important;
-  transition: none !important;
-}
-
+html body.ph .dk-side #dkNav > button { color: var(--usm-muted) !important; border-radius: 16px !important; transition: none !important; }
 html body.ph .dk-side #dkNav > button.on {
   background: linear-gradient(160deg, rgba(245, 222, 168, 0.22), rgba(212, 168, 87, 0.09)) !important;
   border: 1px solid var(--usm-rim-hi) !important;
   color: var(--usm-gold-1) !important;
   box-shadow: inset 0 1px 0 rgba(255, 248, 225, 0.22), 0 6px 16px -10px rgba(234, 207, 154, 0.65) !important;
 }
-
 html body.ph .dk-side #dkNav > button.on,
 html body.ph .dk-side #dkNav > button.on .dk-tx,
 html body.ph .dk-side #dkNav > button.on .dk-tx b,
@@ -245,19 +253,13 @@ html body.ph .dk-side #dkNav > button.on span {
   -webkit-text-fill-color: var(--usm-gold-1) !important;
   font-weight: 700 !important;
 }
-html body.ph .dk-side #dkNav > button.on svg {
-  color: var(--usm-gold-1) !important;
-  stroke: var(--usm-gold-1) !important;
-}
+html body.ph .dk-side #dkNav > button.on svg { color: var(--usm-gold-1) !important; stroke: var(--usm-gold-1) !important; }
 
 /* === 4. SKIP 3-CHOICE PORTAL SCREEN ON MOBILE === */
 html body.ph #usSourceSections { display: none !important; }
 
-/* === 5. FLAGSHIP CINEMA LOADER (MATCHES WINDOWS PC LUXURY SPINNER) === */
-@keyframes usMobSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
+/* === 5. FLAGSHIP CINEMA LOADER (WINDOWS PC LUXURY SPINNER) === */
+@keyframes usMobSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
 html body.ph #browseCategories:has(> .us-category-state) {
   display: flex !important;
@@ -266,7 +268,6 @@ html body.ph #browseCategories:has(> .us-category-state) {
   min-height: 52vh !important;
   padding: 20px 10px !important;
 }
-
 html body.ph .us-category-state:not(#_):not(#__) {
   display: flex !important;
   flex-direction: column !important;
@@ -282,7 +283,6 @@ html body.ph .us-category-state:not(#_):not(#__) {
   box-shadow: 0 24px 60px -22px rgba(0, 0, 0, 0.82), inset 0 1px rgba(255, 250, 232, 0.14) !important;
   text-align: center !important;
 }
-
 html body.ph .us-category-state .us-category-icon {
   position: relative !important;
   display: grid !important;
@@ -295,7 +295,6 @@ html body.ph .us-category-state .us-category-icon {
   box-shadow: 0 0 34px -6px rgba(245, 222, 168, 0.38), inset 0 0 0 1px rgba(245, 222, 168, 0.22) !important;
   color: var(--usm-gold-1) !important;
 }
-
 html body.ph .us-category-state .us-category-icon svg.us-svg-spin {
   position: absolute !important;
   inset: 0 !important;
@@ -304,7 +303,6 @@ html body.ph .us-category-state .us-category-icon svg.us-svg-spin {
   display: block !important;
   animation: usMobSpin 1.15s linear infinite !important;
 }
-
 html body.ph .us-category-state .us-category-icon svg.us-play-glyph {
   position: relative !important;
   z-index: 2 !important;
@@ -315,47 +313,78 @@ html body.ph .us-category-state .us-category-icon svg.us-play-glyph {
   filter: drop-shadow(0 0 10px rgba(245, 222, 168, 0.55)) !important;
   transform: translateX(1px);
 }
-
 html body.ph .us-category-state .us-category-icon svg:not(.us-svg-spin):not(.us-play-glyph) {
   width: 28px !important;
   height: 28px !important;
   display: block !important;
   color: var(--usm-gold-1) !important;
 }
-
-html body.ph .us-category-state .us-cs-body {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-html body.ph .us-category-state strong {
-  display: block;
-  font-size: 16px !important;
-  font-weight: 700 !important;
-  color: var(--usm-text) !important;
-  letter-spacing: -0.01em;
-}
-
-html body.ph .us-category-state p {
-  margin: 0 !important;
-  font-size: 13px !important;
-  line-height: 1.45 !important;
-  color: var(--usm-muted) !important;
-}
-
+html body.ph .us-category-state .us-cs-body { display: flex; flex-direction: column; gap: 6px; }
+html body.ph .us-category-state strong { display: block; font-size: 16px !important; font-weight: 700 !important; color: var(--usm-text) !important; }
+html body.ph .us-category-state p { margin: 0 !important; font-size: 13px !important; line-height: 1.45 !important; color: var(--usm-muted) !important; }
 html body.ph .us-category-state button {
-  margin-top: 6px;
-  padding: 10px 20px;
-  border-radius: 12px;
-  border: none;
-  background: linear-gradient(135deg, #f8e4b6 0%, #d8ae5e 100%);
-  color: #161108;
-  font-weight: 800;
-  font-size: 13px;
+  margin-top: 6px; padding: 10px 20px; border-radius: 12px; border: none;
+  background: linear-gradient(135deg, #f8e4b6 0%, #d8ae5e 100%); color: #161108; font-weight: 800; font-size: 13px;
 }
 
-/* === 6. PORTAL TABS === */
+/* === 6. GOLD CATEGORY FOLDERS (PC LUXURY METALLIC GOLD NAMES) === */
+html body.ph #browseCategories .category:not(#_):not(#__):not(#___):not(#____) {
+  background: var(--usm-glass) !important;
+  border: 1px solid var(--usm-rim) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 12px 26px -18px rgba(0, 0, 0, 0.80), inset 0 1px rgba(255, 250, 235, 0.10) !important;
+}
+html body.ph #browseCategories .category:not(#_):not(#__):not(#___):not(#____) strong,
+html body.ph #browseCategories .category:not(#_):not(#__):not(#___):not(#____) .cat-title,
+html body.ph #browseCategories .category:not(#_):not(#__):not(#___):not(#____) > span:first-of-type {
+  background: var(--usm-gold-foil) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  font-weight: 700 !important;
+}
+
+/* === 7. FRAMELESS LARGER LIVE TV LOGOS + LUXURY CHANNEL CARDS (PC PARITY) === */
+html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) {
+  background: var(--usm-glass) !important;
+  border: 1px solid var(--usm-rim) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 12px 26px -18px rgba(0, 0, 0, 0.82), inset 0 1px rgba(255, 250, 235, 0.10) !important;
+}
+html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-picon-frame {
+  width: 68px !important;
+  height: 52px !important;
+  min-width: 68px !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: visible !important;
+}
+html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-picon-frame::before,
+html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-picon-frame::after {
+  display: none !important;
+}
+html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-picon-frame img,
+html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-picon {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  object-fit: contain !important;
+  filter: drop-shadow(0 3px 9px rgba(0, 0, 0, 0.52)) !important;
+}
+
+/* === 8. PORTAL TABS === */
 html body.ph #dkWelcome .dk-ptabs > button {
   background: var(--usm-glass-soft) !important;
   border: 1px solid transparent !important;
@@ -373,45 +402,57 @@ html body.ph #dkWelcome .dk-ptabs > button.on i {
   -webkit-text-fill-color: #161108 !important;
 }
 
-/* === 7. PC-GRADE POSTER CARDS (CLEAN BORDER, ZERO DUPLICATE FACTS BELOW) === */
-html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .poster-card:not(#_):not(#__):not(#___) {
+/* === 9. PC-GRADE POSTER CARDS (EXACT ROYAL EMERALD CARD, NO YELLOW OUTLINE, ZERO DUPLICATES) === */
+html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .poster-card:not(#_):not(#__):not(#___):not(#____) {
   background: var(--usm-card) !important;
   border: 1px solid var(--usm-rim) !important;
   border-radius: 16px !important;
-  box-shadow: 0 12px 26px -18px rgba(0, 0, 0, 0.85) !important;
+  box-shadow: 0 14px 28px -18px rgba(0, 0, 0, 0.85), inset 0 1px rgba(255, 250, 235, 0.08) !important;
   overflow: hidden !important;
   padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
 }
-
 html body.ph .poster-card .poster-glow { display: none !important; }
 
-html body.ph .poster-card .poster-frame {
+html body.ph .poster-card .poster-frame:not(#_):not(#__) {
   position: relative !important;
+  width: 100% !important;
+  aspect-ratio: 2 / 3 !important;
   overflow: hidden !important;
   border-radius: 0 !important;
   border: 0 !important;
   margin: 0 !important;
+  background: var(--usm-bg-bot) !important;
 }
-
+html body.ph .poster-card .poster-frame img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
 html body.ph .poster-card .poster-frame::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 44%;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(6, 15, 12, 0.86) 100%);
+  height: 36%;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(8, 22, 17, 0.88) 100%);
   pointer-events: none;
   z-index: 2;
 }
 
-html body.ph .poster-card .poster-copy {
+html body.ph .poster-card .poster-copy:not(#_):not(#__) {
+  position: static !important;
   padding: 10px 10px 12px !important;
-  background: transparent !important;
+  background: var(--usm-card) !important;
   backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
 }
 
-html body.ph .poster-card .item-title {
+html body.ph .poster-card .item-title:not(#_):not(#__) {
   color: var(--usm-text) !important;
   font-size: 13px !important;
   font-weight: 700 !important;
@@ -423,10 +464,8 @@ html body.ph .poster-card .item-title {
   margin: 0 !important;
 }
 
-/* Hide raw duplicate metadata pills below title — everything lives cleanly ON the poster! */
-html body.ph .poster-card .poster-facts {
-  display: none !important;
-}
+/* Hide raw duplicate metadata pills below title */
+html body.ph .poster-card .poster-facts { display: none !important; }
 
 /* Crisp PC-style poster pills */
 html body.ph .usm-pill {
@@ -438,43 +477,26 @@ html body.ph .usm-pill {
   padding: 3px 7px;
   border-radius: 7px;
   background: rgba(7, 15, 12, 0.84);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   color: #f4f7f5;
   font: 700 10.5px/1.15 var(--body, system-ui, sans-serif);
   letter-spacing: 0.01em;
   pointer-events: none;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
-  max-width: calc(55% - 8px);
+  max-width: calc(54% - 8px);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
-html body.ph .usm-pill-year {
-  top: 7px;
-  left: 7px;
-}
-
-html body.ph .usm-pill-bl {
-  bottom: 7px;
-  left: 7px;
-  color: #e9f3ee;
-}
+html body.ph .usm-pill-year { top: 7px; left: 7px; }
+html body.ph .usm-pill-bl { bottom: 7px; left: 7px; color: #e9f3ee; }
 html body.ph .usm-pill-bl.is-qual {
   background: linear-gradient(135deg, rgba(246, 224, 168, 0.94), rgba(212, 168, 87, 0.94));
   color: #161108;
   border-color: transparent;
   font-weight: 800;
 }
-html body.ph .usm-pill-bl svg {
-  width: 11px;
-  height: 11px;
-  stroke: var(--usm-gold-1);
-  fill: none;
-  stroke-width: 2;
-  flex: none;
-}
-
+html body.ph .usm-pill-bl svg { width: 11px; height: 11px; stroke: var(--usm-gold-1); fill: none; stroke-width: 2; flex: none; }
 html body.ph .usm-pill-br {
   bottom: 7px;
   right: 7px;
@@ -485,48 +507,44 @@ html body.ph .usm-pill-br {
   z-index: 4;
   pointer-events: none;
 }
-
 html body.ph .usm-pill-br .usm-pill-rating {
   position: static;
   max-width: none;
   color: #f8e2a8;
-  border-color: rgba(245, 222, 168, 0.34);
+  border-color: rgba(245, 222, 168, 0.36);
 }
-html body.ph .usm-pill-br .usm-pill-rating .usm-star {
-  color: #f3ca65;
-  font-size: 10px;
-}
-html body.ph .usm-pill-br .usm-pill-age {
-  position: static;
-  max-width: none;
-  color: #dbe8e2;
-  padding: 3px 6px;
-}
+html body.ph .usm-pill-br .usm-pill-rating .usm-star { color: #f3ca65; font-size: 10px; }
+html body.ph .usm-pill-br .usm-pill-age { position: static; max-width: none; color: #dbe8e2; padding: 3px 6px; }
 
-/* === 8. CINEMATIC DETAIL BACKDROP === */
+/* === 10. METALLIC GOLD FALLBACK TITLES ON MOVIE & SERIES DETAIL PAGES === */
 html body.ph :is(#movieStage, #seasonsStage) .series-backdrop-shade {
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.52) 55%, var(--usm-bg-top) 100%) !important;
 }
+html body.ph :is(#movieStage, #seasonsStage) .series-cinematic :is(h1, h2, .series-title, .movie-title, .detail-title):not(#_):not(#__) {
+  background: var(--usm-gold-foil) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 4px 16px rgba(212, 168, 87, 0.30)) !important;
+  font-weight: 800 !important;
+}
 
-/* === 9. ULTRA-PREMIUM PLAYER SHEET (BESPOKE SQUIRCLE VECTOR APP ICONS) === */
+/* === 11. ULTRA-PREMIUM PLAYER SHEET (PLATFORM-FILTERED + UNIFIED ROYAL GLASS) === */
 html body.ph #playerSheet {
   background: rgba(3, 9, 7, 0.72) !important;
   backdrop-filter: blur(8px) !important;
   -webkit-backdrop-filter: blur(8px) !important;
 }
-
 html body.ph .player-sheet-card {
   position: relative;
   background: var(--usm-sheet) !important;
   border: 1px solid rgba(238, 211, 156, 0.30) !important;
   border-radius: 26px !important;
   padding: 20px 18px 20px !important;
-  box-shadow:
-    0 28px 70px rgba(0, 0, 0, 0.88),
-    inset 0 1px 0 rgba(255, 248, 225, 0.16) !important;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 248, 225, 0.16) !important;
   overflow: hidden;
 }
-
 html body.ph .player-sheet-card::before {
   content: "";
   position: absolute;
@@ -537,7 +555,6 @@ html body.ph .player-sheet-card::before {
   background: linear-gradient(90deg, transparent, rgba(245, 222, 168, 0.75), transparent);
   pointer-events: none;
 }
-
 html body.ph .player-sheet-head {
   display: flex !important;
   align-items: center !important;
@@ -545,14 +562,7 @@ html body.ph .player-sheet-head {
   gap: 12px !important;
   margin-bottom: 16px !important;
 }
-
-html body.ph .player-sheet-title {
-  display: flex !important;
-  align-items: center !important;
-  gap: 12px !important;
-  min-width: 0;
-}
-
+html body.ph .player-sheet-title { display: flex !important; align-items: center !important; gap: 12px !important; min-width: 0; }
 html body.ph .player-sheet-title .movie-play-icon {
   width: 42px !important;
   height: 42px !important;
@@ -565,53 +575,30 @@ html body.ph .player-sheet-title .movie-play-icon {
   justify-content: center !important;
   box-shadow: 0 8px 20px -6px rgba(234, 198, 120, 0.55), inset 0 1px rgba(255, 255, 255, 0.55) !important;
 }
-
-html body.ph .player-sheet-title strong {
-  display: block;
-  font-size: 17px !important;
-  font-weight: 800 !important;
-  color: var(--usm-text) !important;
-  letter-spacing: -0.01em;
-}
-
+html body.ph .player-sheet-title strong { display: block; font-size: 17px !important; font-weight: 800 !important; color: var(--usm-text) !important; letter-spacing: -0.01em; }
 html body.ph .player-sheet-title small {
-  display: block;
-  font-size: 12px !important;
-  color: var(--usm-muted) !important;
-  margin-top: 2px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 210px;
+  display: block; font-size: 12px !important; color: var(--usm-muted) !important; margin-top: 2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 215px;
 }
-
 html body.ph .player-sheet-close {
-  width: 36px !important;
-  height: 36px !important;
-  border-radius: 50% !important;
-  background: rgba(255, 255, 255, 0.07) !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  color: var(--usm-text) !important;
-  font-size: 20px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
+  width: 36px !important; height: 36px !important; border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.07) !important; border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: var(--usm-text) !important; font-size: 20px !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
 }
+html body.ph .player-options { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
 
-html body.ph .player-options {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 10px !important;
-}
+/* CRITICAL: Respect platform-hidden so iPhone only shows iPhone players & Android only shows Android players! */
+html body.ph .player-option.platform-hidden { display: none !important; }
 
 html body.ph .player-option {
   display: grid !important;
   grid-template-columns: 42px minmax(0, 1fr) !important;
   grid-template-rows: auto auto !important;
-  column-gap: 11px !important;
+  column-gap: 10px !important;
   row-gap: 1px !important;
   align-items: center !important;
-  padding: 11px 12px !important;
+  padding: 11px 11px !important;
   border-radius: 18px !important;
   background: rgba(255, 255, 255, 0.045) !important;
   border: 1px solid var(--usm-rim) !important;
@@ -621,11 +608,7 @@ html body.ph .player-option {
   min-height: 64px !important;
   -webkit-tap-highlight-color: transparent;
 }
-
-html body.ph .player-option:active {
-  border-color: var(--usm-rim-hi) !important;
-  background: rgba(245, 222, 168, 0.10) !important;
-}
+html body.ph .player-option:active { border-color: var(--usm-rim-hi) !important; background: rgba(245, 222, 168, 0.10) !important; }
 
 html body.ph .player-option .player-option-mark {
   grid-row: 1 / 3 !important;
@@ -641,113 +624,53 @@ html body.ph .player-option .player-option-mark {
   padding: 0 !important;
   box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.30) !important;
 }
-
-html body.ph .player-option .player-option-mark svg {
-  width: 23px !important;
-  height: 23px !important;
-  display: block !important;
-}
-
+html body.ph .player-option .player-option-mark svg { width: 23px !important; height: 23px !important; display: block !important; }
 html body.ph .player-option > span:not(.player-option-mark) {
-  grid-row: 1 !important;
-  grid-column: 2 !important;
-  align-self: end !important;
-  font-size: 13.5px !important;
-  font-weight: 700 !important;
-  color: var(--usm-text) !important;
-  line-height: 1.2 !important;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  grid-row: 1 !important; grid-column: 2 !important; align-self: end !important;
+  font-size: 13.5px !important; font-weight: 700 !important; color: var(--usm-text) !important; line-height: 1.2 !important;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-
 html body.ph .player-option > small {
-  grid-row: 2 !important;
-  grid-column: 2 !important;
-  align-self: start !important;
-  font-size: 11px !important;
-  font-weight: 500 !important;
-  color: var(--usm-muted) !important;
-  line-height: 1.2 !important;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  margin: 0 !important;
+  grid-row: 2 !important; grid-column: 2 !important; align-self: start !important;
+  font-size: 11px !important; font-weight: 500 !important; color: var(--usm-muted) !important; line-height: 1.2 !important;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0 !important;
 }
 
-/* Featured Primary Card: Play Here */
+/* Featured Primary Card: Play Here (Unified Royal Emerald-Gold Glass — no dark brown!) */
 html body.ph .player-option.web:not(.unavailable) {
   grid-column: 1 / -1 !important;
-  background: linear-gradient(135deg, rgba(245, 222, 168, 0.20) 0%, rgba(212, 168, 87, 0.08) 100%) !important;
-  border: 1px solid rgba(245, 222, 168, 0.45) !important;
-  box-shadow: 0 12px 26px -14px rgba(234, 198, 120, 0.45), inset 0 1px rgba(255, 248, 225, 0.22) !important;
+  background: var(--usm-featured) !important;
+  border: 1px solid rgba(245, 222, 168, 0.48) !important;
+  box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.72), inset 0 1px rgba(255, 248, 225, 0.22) !important;
   padding: 13px 14px !important;
 }
 html body.ph .player-option.web .player-option-mark {
   background: linear-gradient(145deg, #f9e6b8 0%, #d4a44d 100%) !important;
   color: #161108 !important;
 }
-html body.ph .player-option.web > span:not(.player-option-mark) {
-  color: var(--usm-gold-1) !important;
-  font-size: 15px !important;
-}
+html body.ph .player-option.web > span:not(.player-option-mark) { color: var(--usm-gold-1) !important; font-size: 15px !important; }
 
-/* Bespoke Glossy App Medallion Gradients */
-html body.ph .player-option.native:not(.web) .player-option-mark {
-  background: linear-gradient(145deg, #22c58b 0%, #0f765a 100%) !important;
-  color: #ffffff !important;
-}
-html body.ph .player-option.vlc .player-option-mark {
-  background: linear-gradient(145deg, #ff9926 0%, #d95700 100%) !important;
-  color: #ffffff !important;
-}
-html body.ph .player-option.outplayer .player-option-mark {
-  background: linear-gradient(145deg, #ff5e6c 0%, #c81d4e 100%) !important;
-  color: #ffffff !important;
-}
-html body.ph .player-option.infuse .player-option-mark {
-  background: linear-gradient(145deg, #ff7b29 0%, #c93b0a 100%) !important;
-  color: #ffffff !important;
-}
-html body.ph .player-option.vidhub .player-option-mark {
-  background: linear-gradient(145deg, #3b9eff 0%, #1d4ed8 100%) !important;
-  color: #ffffff !important;
-}
-html body.ph .player-option.nplayer .player-option-mark {
-  background: linear-gradient(145deg, #9b6bff 0%, #5b21b6 100%) !important;
-  color: #ffffff !important;
-}
-html body.ph .player-option.mx .player-option-mark {
-  background: linear-gradient(145deg, #38bdf8 0%, #0369a1 100%) !important;
-  color: #ffffff !important;
-}
-html body.ph .player-option.nova .player-option-mark {
-  background: linear-gradient(145deg, #2dd4bf 0%, #0f766e 100%) !important;
-  color: #ffffff !important;
-}
-html body.ph .player-option.mpv .player-option-mark {
-  background: linear-gradient(145deg, #c084fc 0%, #6b21a8 100%) !important;
-  color: #ffffff !important;
-}
+/* Glossy App Medallions */
+html body.ph .player-option.native:not(.web) .player-option-mark { background: linear-gradient(145deg, #22c58b 0%, #0f765a 100%) !important; color: #fff !important; }
+html body.ph .player-option.vlc .player-option-mark { background: linear-gradient(145deg, #ff9926 0%, #d95700 100%) !important; color: #fff !important; }
+html body.ph .player-option.outplayer .player-option-mark { background: linear-gradient(145deg, #ff5e6c 0%, #c81d4e 100%) !important; color: #fff !important; }
+html body.ph .player-option.infuse .player-option-mark { background: linear-gradient(145deg, #ff7b29 0%, #c93b0a 100%) !important; color: #fff !important; }
+html body.ph .player-option.vidhub .player-option-mark { background: linear-gradient(145deg, #3b9eff 0%, #1d4ed8 100%) !important; color: #fff !important; }
+html body.ph .player-option.nplayer .player-option-mark { background: linear-gradient(145deg, #9b6bff 0%, #5b21b6 100%) !important; color: #fff !important; }
+html body.ph .player-option.mx .player-option-mark { background: linear-gradient(145deg, #38bdf8 0%, #0369a1 100%) !important; color: #fff !important; }
+html body.ph .player-option.nova .player-option-mark { background: linear-gradient(145deg, #2dd4bf 0%, #0f766e 100%) !important; color: #fff !important; }
+html body.ph .player-option.mpv .player-option-mark { background: linear-gradient(145deg, #c084fc 0%, #6b21a8 100%) !important; color: #fff !important; }
 
-/* Copy Stream URL sleek full-width utility bar */
 html body.ph .player-option.copy-url {
   grid-column: 1 / -1 !important;
   min-height: 52px !important;
   padding: 9px 14px !important;
-  background: rgba(255, 255, 255, 0.03) !important;
+  background: rgba(255, 255, 255, 0.035) !important;
   border-style: dashed !important;
   border-color: rgba(245, 222, 168, 0.28) !important;
 }
 html body.ph .player-option.copy-url .player-option-mark {
-  width: 34px !important;
-  height: 34px !important;
-  border-radius: 10px !important;
-  background: rgba(245, 222, 168, 0.14) !important;
-  color: var(--usm-gold-1) !important;
-  box-shadow: none !important;
+  width: 34px !important; height: 34px !important; border-radius: 10px !important;
+  background: rgba(245, 222, 168, 0.14) !important; color: var(--usm-gold-1) !important; box-shadow: none !important;
 }
-html body.ph .player-option.copy-url .player-option-mark svg {
-  width: 18px !important;
-  height: 18px !important;
-}
+html body.ph .player-option.copy-url .player-option-mark svg { width: 18px !important; height: 18px !important; }

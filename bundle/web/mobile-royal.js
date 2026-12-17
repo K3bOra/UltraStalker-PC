@@ -1,4 +1,4 @@
-/* UltraStalker Mobile — Royal Cinema Flagship v3 */
+/* UltraStalker Mobile — Royal Cinema Flagship v4 (PC Title Cleaner + Live Poster Badges) */
 (function () {
   "use strict";
   const KEY = "us-mobile-theme";
@@ -73,10 +73,10 @@
     else top.appendChild(btn);
   }
 
-  /* === Live-Synced PC-Style Poster Badges (Zero Duplicates Below Title) === */
+  /* === Exact PC Title Cleaner (via window.usTitleClean + trailing country/lang cleanup) === */
   const QUALITY_RE = /\b(8K|4K|UHD|2160P|FHD|1080P|HEVC|H\.?265|HDR10?\+?|DV)\b/i;
   const YEAR_RE = /(?:^|[\s(\[|._-])((?:19|20)\d{2})(?:[\s)\]|._-]|$)/;
-  const PREFIX_RE = /^(?:[\[(|]?\s*(?:AR|EN|FR|DE|TR|ES|IT|MULTI|SUB|DUB|4K|UHD|FHD|HD|SD|HEVC|NF|OSN|SH|AMZ|DSNP|HBO|APL|TOP)\s*[\])|]?\s*[-|:•]+\s*)+/i;
+  const TRAIL_LANG_RE = /\s+(?:DE|AR|EN|TR|FR|ES|IT|NL|PL|RU|PT|BR|UK|US|GER|DEU|ARA|ENG|TUR|MULTI|SUBS?|DUBS?)$/i;
   const LAYERS_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9 4.8-9 4.8-9-4.8z"/><path d="M3.5 12.6L12 17.2l8.5-4.6"/><path d="M3.5 16.6L12 21.2l8.5-4.6"/></svg>';
 
   function normQuality(q) {
@@ -87,13 +87,17 @@
     return u;
   }
 
-  function cleanDisplayTitle(t) {
-    let s = String(t || "").trim();
+  function cleanTitle(raw) {
+    let s = String(raw || "").trim();
     if (!s) return s;
-    s = s.replace(PREFIX_RE, "");
-    s = s.replace(/\s*[\[(]\s*(?:19|20)\d{2}\s*[\])]\s*/g, " ");
-    s = s.replace(/\s{2,}/g, " ").replace(/^[\s\-|:•]+|[\s\-|:•]+$/g, "").trim();
-    return s.length >= 2 ? s : t;
+    const tc = window.usTitleClean;
+    if (tc && typeof tc.displayTitle === "function") {
+      s = tc.displayTitle(s) || s;
+    }
+    // Also strip bare trailing 2-3 letter provider language tags like "Boston Blue DE"
+    const stripped = s.replace(TRAIL_LANG_RE, "").trim();
+    if (stripped.length >= 2) s = stripped;
+    return s;
   }
 
   function syncCardBadges(card) {
@@ -106,7 +110,7 @@
       card.dataset.usmTitleCleaned = "1";
       const orig = titleEl.textContent.trim();
       card.dataset.usmOrigTitle = orig;
-      titleEl.textContent = cleanDisplayTitle(orig);
+      titleEl.textContent = cleanTitle(orig);
     }
     const origTitle = card.dataset.usmOrigTitle || (titleEl ? titleEl.textContent.trim() : "");
 
@@ -115,12 +119,10 @@
     let seasons = "";
     let age = "";
     const factEls = card.querySelectorAll(".poster-fact");
-    let sigParts = [];
 
     factEls.forEach((f) => {
       const txt = f.textContent.trim();
       if (!txt) return;
-      sigParts.push(txt);
       if (f.classList.contains("rating") || /★/.test(txt)) {
         const m = txt.match(/(\d+(?:\.\d+)?)/);
         if (m && parseFloat(m[1]) > 0) rating = parseFloat(m[1]).toFixed(1);
@@ -134,8 +136,12 @@
     });
 
     if (!year) {
-      const ym = (origTitle + " " + raw).match(YEAR_RE);
-      if (ym) year = ym[1];
+      const tc = window.usTitleClean;
+      if (tc && typeof tc.extractYear === "function") year = tc.extractYear(raw || origTitle) || "";
+      if (!year) {
+        const ym = (origTitle + " " + raw).match(YEAR_RE);
+        if (ym) year = ym[1];
+      }
     }
 
     let qual = "";
@@ -146,7 +152,6 @@
     if (card.dataset.usmSig === sig) return;
     card.dataset.usmSig = sig;
 
-    // Remove previous overlay pills before re-rendering cleanly
     frame.querySelectorAll(".usm-pill, .usm-pill-br").forEach((n) => n.remove());
 
     if (year) {
@@ -187,26 +192,36 @@
     }
   }
 
+  function cleanDetailHeadings() {
+    document.querySelectorAll("#movieStage .series-cinematic h1, #seasonsStage .series-cinematic h1").forEach((h) => {
+      const cur = h.textContent.trim();
+      if (!cur || h.dataset.usmLast === cur) return;
+      const cleaned = cleanTitle(cur);
+      h.dataset.usmLast = cleaned;
+      if (cleaned && cleaned !== cur) h.textContent = cleaned;
+    });
+  }
+
   let badgeRaf = 0;
-  function scanPosters() {
+  function scanUI() {
     if (!document.body || !document.body.classList.contains("ph")) return;
     const cards = document.querySelectorAll(".poster-card");
     for (let i = 0; i < cards.length; i++) syncCardBadges(cards[i]);
+    cleanDetailHeadings();
   }
   function scheduleScan() {
     if (badgeRaf) return;
     badgeRaf = requestAnimationFrame(() => {
       badgeRaf = 0;
-      scanPosters();
+      scanUI();
     });
   }
 
-  // Apply theme immediately to prevent dark flash
   applyTheme(getSaved(), false);
 
   function init() {
     mountThemeBtn();
-    scanPosters();
+    scanUI();
     const obs = new MutationObserver(() => {
       mountThemeBtn();
       scheduleScan();
