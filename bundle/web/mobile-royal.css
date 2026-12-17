@@ -4271,3 +4271,134 @@ html.us-app body.ph .series-cinematic .dk-person small {
     display: none !important;
   }
 }
+
+
+/* =====================================================================
+   v31-FINAL:
+   1. Portal Cards: Stacked Delete (top) + Favorite Star (bottom) action buttons
+   2. Portal Cards: Exact Windows PC Yellow/Gold "LAST OPENED" ribbon badge + glow
+   3. Portal Cards: Crisp Long-Press Drag-and-Drop lift state on iPhone
+   ===================================================================== */
+@layer cinema {
+  html body.ph #dkWelcome:not(#_):not(#__):not(#___) .dk-src {
+    position: relative !important;
+    padding-inline-end: 62px !important;
+    min-height: 76px !important;
+    -webkit-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none !important;
+  }
+
+  /* Move chevron cleanly left of the stacked Delete/Fav column */
+  html body.ph #dkWelcome:not(#_):not(#__):not(#___) .dk-src .dk-src-chev,
+  html body.ph #dkWelcome:not(#_):not(#__):not(#___) .dk-src .dk-src-arrow {
+    position: absolute !important;
+    inset-inline-end: 48px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    opacity: 0.72 !important;
+  }
+
+  /* Stacked vertical container for Delete (top) + Favorite Star (bottom) */
+  html body.ph #dkWelcome:not(#_):not(#__):not(#___) .dk-src .us-mob-card-acts {
+    position: absolute !important;
+    inset-inline-end: 10px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    z-index: 6 !important;
+  }
+
+  html body.ph #dkWelcome:not(#_):not(#__):not(#___) .dk-src .us-mob-card-acts .us-mob-del-btn,
+  html body.ph #dkWelcome:not(#_):not(#__):not(#___) .dk-src .us-mob-card-acts .us-mob-fav-btn {
+    position: static !important;
+    transform: none !important;
+    inset: auto !important;
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+    min-height: 28px !important;
+    border-radius: 9px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    cursor: pointer !important;
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.14s ease !important;
+  }
+
+  html body.ph #dkWelcome:not(#_):not(#__):not(#___) .dk-src .us-mob-card-acts .us-mob-del-btn {
+    background: rgba(235, 76, 76, 0.14) !important;
+    border: 1px solid rgba(255, 118, 118, 0.30) !important;
+    color: #ff8e8e !important;
+  }
+  html body.ph #dkWelcome:not(#_):not(#__):not(#___) .dk-src .us-mob-card-acts .us-mob-del-btn svg {
+    width: 14px !important;
+    height: 14px !important;
+  }
+
+  html body.ph #dkWelcome:not(#_):not(#__):not(#___) .dk-src .us-mob-card-acts .us-mob-fav-btn {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(246, 225, 174, 0.24) !important;
+    color: rgba(246, 225, 174, 0.78) !important;
+  }
+  html body.ph #dkWelcome:not(#_):not(#__):not(#___) .dk-src .us-mob-card-acts .us-mob-fav-btn.on {
+    background: linear-gradient(135deg, rgba(251, 228, 155, 0.28) 0%, rgba(212, 160, 56, 0.20) 100%) !important;
+    border-color: rgba(246, 214, 128, 0.65) !important;
+    color: #f8d878 !important;
+    box-shadow: 0 0 12px -2px rgba(246, 210, 110, 0.45) !important;
+  }
+  html body.ph #dkWelcome:not(#_):not(#__):not(#___) .dk-src .us-mob-card-acts .us-mob-fav-btn svg {
+    width: 14px !important;
+    height: 14px !important;
+  }
+
+  /* Exact Windows PC Yellow/Gold "LAST OPENED" Card Highlight & Top Ribbon Badge */
+  html body.ph #dkWelcome:not(#_):not(#__):not(#___) .dk-src.dk-last {
+    border-color: rgba(244, 208, 114, 0.68) !important;
+    background:
+      radial-gradient(ellipse 88% 58% at 50% 0%, rgba(246, 214, 124, 0.22), transparent 70%),
+      var(--usm-card) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 248, 220, 0.28),
+      0 14px 30px -16px rgba(244, 208, 114, 0.42) !important;
+    padding-top: 18px !important;
+  }
+
+  html body.ph #dkWelcome:not(#_):not(#__):not(#___) .dk-src .dk-src-last {
+    position: absolute !important;
+    top: 0 !important;
+    inset-inline-start: 16px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 2.5px 9px !important;
+    border-radius: 0 0 9px 9px !important;
+    background: linear-gradient(135deg, #fce598 0%, #e7b849 58%, #cf9826 100%) !important;
+    color: #191105 !important;
+    -webkit-text-fill-color: #191105 !important;
+    font-size: 9px !important;
+    font-weight: 900 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.09em !important;
+    text-transform: uppercase !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.38) !important;
+    z-index: 5 !important;
+    pointer-events: none !important;
+  }
+
+  /* Dragging state visual lift */
+  html body.ph #dkWelcome:not(#_):not(#__):not(#___) .dk-src.us-dragging {
+    transform: scale(1.03) !important;
+    border-color: rgba(250, 224, 145, 0.85) !important;
+    box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.88), 0 0 0 2px rgba(246, 218, 138, 0.45) !important;
+    z-index: 50 !important;
+    opacity: 0.96 !important;
+    touch-action: none !important;
+  }
+}

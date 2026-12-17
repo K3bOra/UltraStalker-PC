@@ -2996,7 +2996,7 @@
     }
 
     card.addEventListener("touchstart", (e) => {
-      if (e.target.closest(".us-mob-del-btn, button")) return;
+      if (e.target.closest(".us-mob-del-btn, .us-mob-fav-btn, .us-mob-card-acts")) return;
       if (e.touches.length !== 1) return;
       const y = e.touches[0].clientY;
       startY = y;
@@ -3027,10 +3027,57 @@
     }, true);
   }
 
+  const STAR_OUTLINE_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2.8 14.9 8.7 21.4 9.6 16.7 14.2 17.8 20.7 12 17.6 6.2 20.7 7.3 14.2 2.6 9.6 9.1 8.7 12 2.8"/></svg>';
+  const STAR_FILLED_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2.8 14.9 8.7 21.4 9.6 16.7 14.2 17.8 20.7 12 17.6 6.2 20.7 7.3 14.2 2.6 9.6 9.1 8.7 12 2.8"/></svg>';
+
+  function getPortalFavSet() {
+    try {
+      const arr = JSON.parse(localStorage.getItem("us-portal-favorites") || "[]");
+      return new Set(Array.isArray(arr) ? arr : []);
+    } catch (_) {
+      return new Set();
+    }
+  }
+
+  function syncPortalFavUI(box) {
+    if (!box) return;
+    const grid = box.querySelector(".dk-sources");
+    const favCount = box.querySelectorAll('.dk-src[data-fav="1"]').length;
+    const favBadge = box.querySelector('.dk-ptabs button[data-g="favorites"] i');
+    if (favBadge) favBadge.textContent = String(favCount);
+    const favEmpty = box.querySelector(".dk-src-fav-empty");
+    if (favEmpty && grid) {
+      favEmpty.hidden = !(grid.dataset.show === "favorites" && favCount === 0);
+    }
+  }
+
+  function syncLastOpenedBadge(box) {
+    if (!box) return;
+    const lastId = localStorage.getItem("us-last-portal-id") || "";
+    const cards = [...box.querySelectorAll(".dk-src[data-v]")];
+    const hasNativeLast = cards.some((c) => c.classList.contains("dk-last"));
+    cards.forEach((card) => {
+      const id = card.dataset.v || "";
+      if (!hasNativeLast && lastId && id === lastId) {
+        card.classList.add("dk-last");
+      }
+      if (card.classList.contains("dk-last")) {
+        if (!card.querySelector(".dk-src-last")) {
+          const badge = document.createElement("span");
+          badge.className = "dk-src-last";
+          badge.textContent = isAr() ? "آخر استخدام" : "LAST OPENED";
+          card.appendChild(badge);
+        }
+      }
+    });
+  }
+
   function enhancePortalCards() {
     const box = document.getElementById("dkWelcome");
     if (!box) return;
+    const favSet = getPortalFavSet();
     box.querySelectorAll(".dk-src").forEach((card) => {
+      const id = card.dataset.v || "";
       // 1) Replace the black-box .dk-src-art image IN PLACE with a sleek champagne-gold Server Hub icon
       const art = card.querySelector(".dk-src-art");
       if (art && art.dataset.v24Art !== "1") {
@@ -3044,52 +3091,109 @@
           '<path d="M11 7.25h6M11 16.75h6"/>' +
           '</svg>';
       }
-      // 2) Add direct Delete button beside the chevron
-      if (!card.querySelector(".us-mob-del-btn")) {
-        const id = card.dataset.v || "";
-        if (id) {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "us-mob-del-btn";
-          btn.setAttribute("aria-label", isAr() ? "حذف السيرفر" : "Delete server");
-          btn.title = isAr() ? "حذف السيرفر" : "Delete server";
-          btn.innerHTML = TRASH_SVG;
-          btn.addEventListener("click", async (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            const nameEl = card.querySelector("b, strong, .dk-src-name");
-            const label = (nameEl && nameEl.textContent.trim()) || "this server";
-            const msg = isAr() ? `حذف السيرفر "${label}" نهائياً؟` : `Delete "${label}"?`;
-            if (!window.confirm(msg)) return;
-            btn.disabled = true;
-            try {
-              const res = await fetch("api/connection-delete-by-id", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ id }),
-              });
-              const data = await res.json().catch(() => ({}));
-              if (data && data.ok) {
-                card.style.transition = "opacity 0.2s ease, transform 0.2s ease";
-                card.style.opacity = "0";
-                card.style.transform = "scale(0.94)";
-                setTimeout(() => card.remove(), 210);
-                if (window.usMobToast) window.usMobToast(isAr() ? "تم حذف السيرفر" : "Server deleted");
-              } else {
-                btn.disabled = false;
-              }
-            } catch (_) {
-              btn.disabled = false;
-            }
-          });
-          const arrow = card.querySelector(".dk-src-go, .dk-go, em");
-          if (arrow && arrow.parentNode === card) card.insertBefore(btn, arrow);
-          else card.appendChild(btn);
-        }
+
+      // Track last opened portal on click
+      if (id && card.dataset.v31Track !== "1") {
+        card.dataset.v31Track = "1";
+        card.addEventListener("click", (e) => {
+          if (e.target.closest(".us-mob-card-acts, .us-mob-del-btn, .us-mob-fav-btn")) return;
+          if (card.dataset.justDragged === "1") return;
+          try { localStorage.setItem("us-last-portal-id", id); } catch (_) {}
+        });
       }
+
+      // 2) Add stacked Delete (top) + Favorite Star (bottom) buttons on the right side
+      if (id && !card.querySelector(".us-mob-card-acts")) {
+        // Remove any legacy standalone delete button if present
+        const oldDel = card.querySelector(".us-mob-del-btn");
+        if (oldDel) oldDel.remove();
+
+        const stack = document.createElement("div");
+        stack.className = "us-mob-card-acts";
+
+        // Delete Button (Top)
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "us-mob-del-btn";
+        delBtn.setAttribute("aria-label", isAr() ? "حذف السيرفر" : "Delete server");
+        delBtn.title = isAr() ? "حذف السيرفر" : "Delete server";
+        delBtn.innerHTML = TRASH_SVG;
+        delBtn.addEventListener("click", async (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const nameEl = card.querySelector("b, strong, .dk-src-name");
+          const label = (nameEl && nameEl.textContent.trim()) || "this server";
+          const msg = isAr() ? `حذف السيرفر "${label}" نهائياً؟` : `Delete "${label}"?`;
+          if (!window.confirm(msg)) return;
+          delBtn.disabled = true;
+          try {
+            const res = await fetch("api/connection-delete-by-id", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ id }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (data && data.ok) {
+              const fs = getPortalFavSet();
+              if (fs.delete(id)) {
+                try { localStorage.setItem("us-portal-favorites", JSON.stringify([...fs])); } catch (_) {}
+              }
+              card.style.transition = "opacity 0.2s ease, transform 0.2s ease";
+              card.style.opacity = "0";
+              card.style.transform = "scale(0.94)";
+              setTimeout(() => {
+                card.remove();
+                syncPortalFavUI(box);
+              }, 210);
+              if (window.usMobToast) window.usMobToast(isAr() ? "تم حذف السيرفر" : "Server deleted");
+            } else {
+              delBtn.disabled = false;
+            }
+          } catch (_) {
+            delBtn.disabled = false;
+          }
+        });
+
+        // Favorite Star Button (Bottom)
+        const favBtn = document.createElement("button");
+        favBtn.type = "button";
+        favBtn.className = "us-mob-fav-btn";
+        const isFavNow = favSet.has(id) || card.dataset.fav === "1";
+        card.dataset.fav = isFavNow ? "1" : "0";
+        const paintFav = (on) => {
+          card.dataset.fav = on ? "1" : "0";
+          favBtn.classList.toggle("on", on);
+          favBtn.setAttribute("aria-pressed", String(on));
+          favBtn.innerHTML = on ? STAR_FILLED_SVG : STAR_OUTLINE_SVG;
+          const lbl = on ? (isAr() ? "إزالة من المفضلة" : "Remove from Favorites") : (isAr() ? "إضافة للمفضلة" : "Add to Favorites");
+          favBtn.setAttribute("aria-label", lbl);
+          favBtn.title = lbl;
+        };
+        paintFav(isFavNow);
+        favBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const fs = getPortalFavSet();
+          const next = !fs.has(id);
+          if (next) fs.add(id);
+          else fs.delete(id);
+          try { localStorage.setItem("us-portal-favorites", JSON.stringify([...fs])); } catch (_) {}
+          paintFav(next);
+          syncPortalFavUI(box);
+          if (window.usMobToast) {
+            window.usMobToast(next ? (isAr() ? "تمت الإضافة للمفضلة ★" : "Added to Favorites ★") : (isAr() ? "تمت الإزالة من المفضلة" : "Removed from Favorites"));
+          }
+        });
+
+        stack.appendChild(delBtn);
+        stack.appendChild(favBtn);
+        card.appendChild(stack);
+      }
+
       // 3) Enable long-press drag-and-drop reordering
       attachLongPressDrag(card);
     });
+    syncLastOpenedBadge(box);
   }
 
   function bootV21() {
