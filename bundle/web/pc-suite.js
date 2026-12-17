@@ -301,7 +301,7 @@
       const link = document.createElement("link");
       link.id = "usAppCssLink";
       link.rel = "stylesheet";
-      link.href = "pc-suite.css?v=9";
+      link.href = "pc-suite.css?v=10";
       const mobCss = document.querySelector('link[href*="mobile-royal.css"]');
       if (mobCss && mobCss.parentNode) mobCss.parentNode.insertBefore(link, mobCss);
       else head.appendChild(link);
@@ -3018,8 +3018,6 @@ dialog.usi[dir=rtl] .usi-bg::after{background:linear-gradient(270deg,var(--us-di
     });
   });
 
-  if (W) {
-
   // the story in the program's language, unless one was picked with the story buttons
   let storyLanguage = isAr() ? "ar" : "en";
   try { const v = localStorage.getItem("us-story-language"); if (v === "en" || v === "ar") storyLanguage = v; } catch (_) {}
@@ -3316,6 +3314,8 @@ dialog.usi[dir=rtl] .usi-bg::after{background:linear-gradient(270deg,var(--us-di
       }
     }
   });
+
+  if (W) {
   const I = {
     min: '<svg viewBox="0 0 24 24"><path d="M6 12.5h12"/></svg>',
     full: '<svg viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"/></svg>',
