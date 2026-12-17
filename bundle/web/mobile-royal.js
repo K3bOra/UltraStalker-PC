@@ -3204,3 +3204,136 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootV21);
   else bootV21();
 })();
+
+
+/* === v32 QUICK SETTINGS GEAR BUTTON (⚙️) + SHORTCUTS POPOVER === */
+(function () {
+  "use strict";
+  if (window.__usMobV32Gear) return;
+  window.__usMobV32Gear = true;
+
+  const isAr = () => (document.documentElement.lang || "").toLowerCase().startsWith("ar");
+
+  const GEAR_SVG =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<circle cx="12" cy="12" r="3.2"/>' +
+    '<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>' +
+    '</svg>';
+
+  const ITEMS = [
+    {
+      href: "sources.html#connectionPanel",
+      en: "Add Portal / Server",
+      ar: "إضافة بورتال / سيرفر",
+      svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+    },
+    {
+      href: "sources.html#importPanel",
+      en: "Import Servers",
+      ar: "استيراد سيرفرات",
+      svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>',
+    },
+    {
+      href: "sources.html#keysPanel",
+      en: "API Keys (TMDB / OMDB)",
+      ar: "مفاتيح الـ API",
+      svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>',
+    },
+    {
+      href: "sources.html#backupPanel",
+      en: "Backup & Restore",
+      ar: "النسخ الاحتياطي",
+      svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>',
+    },
+    {
+      href: "sources.html#managerPanel",
+      en: "Manage Servers",
+      ar: "إدارة السيرفرات",
+      svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6.5" rx="2"/><rect x="3" y="13.5" width="18" height="6.5" rx="2"/><circle cx="7" cy="7.25" r="0.8" fill="currentColor"/><circle cx="7" cy="16.75" r="0.8" fill="currentColor"/></svg>',
+    },
+  ];
+
+  let pop = null;
+  let gearBtn = null;
+
+  function closePop() {
+    if (pop) pop.hidden = true;
+    if (gearBtn) {
+      gearBtn.classList.remove("on");
+      gearBtn.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  function buildPop() {
+    if (pop && document.body.contains(pop)) return pop;
+    pop = document.createElement("div");
+    pop.className = "us-mob-gear-pop";
+    pop.setAttribute("role", "menu");
+    pop.hidden = true;
+    const ar = isAr();
+    pop.innerHTML =
+      '<div class="us-mob-gear-head">' + (ar ? "اختصارات سريعة" : "Quick Settings") + "</div>" +
+      ITEMS.map((it) =>
+        '<a class="us-mob-gear-item" role="menuitem" href="' + it.href + '">' +
+        '<span class="us-mob-gear-ic">' + it.svg + "</span>" +
+        "<span>" + (ar ? it.ar : it.en) + "</span>" +
+        '<span class="us-mob-gear-chev">' + (ar ? "‹" : "›") + "</span>" +
+        "</a>"
+      ).join("");
+    document.body.appendChild(pop);
+    return pop;
+  }
+
+  function injectGearButton() {
+    if (!document.body.classList.contains("ph")) return;
+    const top = document.querySelector(".dk-top");
+    if (!top) return;
+    if (top.querySelector(".us-mob-gear-btn")) return;
+
+    gearBtn = document.createElement("button");
+    gearBtn.type = "button";
+    gearBtn.className = "us-mob-gear-btn";
+    gearBtn.setAttribute("aria-label", isAr() ? "الإعدادات والاختصارات" : "Quick settings");
+    gearBtn.setAttribute("aria-haspopup", "menu");
+    gearBtn.setAttribute("aria-expanded", "false");
+    gearBtn.title = isAr() ? "الإعدادات والاختصارات" : "Quick settings";
+    gearBtn.innerHTML = GEAR_SVG;
+
+    gearBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const p = buildPop();
+      const willOpen = p.hidden;
+      p.hidden = !willOpen;
+      gearBtn.classList.toggle("on", willOpen);
+      gearBtn.setAttribute("aria-expanded", String(willOpen));
+    });
+
+    const themeBtn = top.querySelector(".us-mob-theme-btn");
+    const srcWrap = top.querySelector("#dkSource");
+    if (themeBtn && themeBtn.parentNode === top) {
+      top.insertBefore(gearBtn, themeBtn);
+    } else if (srcWrap && srcWrap.parentNode === top) {
+      top.insertBefore(gearBtn, srcWrap);
+    } else {
+      top.appendChild(gearBtn);
+    }
+  }
+
+  document.addEventListener("click", (e) => {
+    if (!pop || pop.hidden) return;
+    if (e.target.closest(".us-mob-gear-pop, .us-mob-gear-btn")) return;
+    closePop();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closePop();
+  });
+
+  function bootV32() {
+    injectGearButton();
+    const obs = new MutationObserver(() => injectGearButton());
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootV32);
+  else bootV32();
+})();

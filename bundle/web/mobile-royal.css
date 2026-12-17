@@ -4402,3 +4402,194 @@ html.us-app body.ph .series-cinematic .dk-person small {
     touch-action: none !important;
   }
 }
+
+
+/* =====================================================================
+   v32-FINAL:
+   1. Folder Header Bar: Full-width Champagne Gold Folder Name on top row,
+      with [‹ Categories] (left) and [Count] (right) capsules 8px below!
+   2. Top Bar: Hide duplicate folder name (#dkTitle) when inside a folder;
+      keep Server Name (#dkKicker) crisp & vertically centered beside logo!
+   3. Top-Right Quick Settings Gear Button (⚙️) + Frosted Shortcuts Popover
+   ===================================================================== */
+@layer cinema {
+  /* 1. Folder Header Bar — 2-Row Balanced Royal Card */
+  html body.ph #itemsStage:not(#_):not(#__):not(#___) .items-head,
+  html.us-app body.ph #itemsStage:not(#_):not(#__):not(#___) .items-head {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) auto !important;
+    grid-template-rows: auto auto !important;
+    align-items: center !important;
+    row-gap: 8px !important;
+    column-gap: 10px !important;
+    padding: 10px 12px 11px !important;
+    margin: 0 0 12px 0 !important;
+  }
+
+  /* Row 1: Full-width centered gleaming Champagne Gold Folder Name */
+  html body.ph #itemsStage:not(#_):not(#__):not(#___) #itemsTitle,
+  html.us-app body.ph #itemsStage:not(#_):not(#__):not(#___) #itemsTitle {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+    text-align: center !important;
+    font-size: 15.5px !important;
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+    padding: 0 4px !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  /* Row 2 Left: Back to Categories Capsule */
+  html body.ph #itemsStage:not(#_):not(#__):not(#___) #backCategories,
+  html.us-app body.ph #itemsStage:not(#_):not(#__):not(#___) #backCategories {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    justify-self: start !important;
+  }
+
+  /* Row 2 Right: Loaded Count Capsule */
+  html body.ph #itemsStage:not(#_):not(#__):not(#___) #itemsSummary,
+  html.us-app body.ph #itemsStage:not(#_):not(#__):not(#___) #itemsSummary {
+    grid-column: 3 !important;
+    grid-row: 2 !important;
+    justify-self: end !important;
+  }
+
+  /* 2. Top Header Bar — Remove duplicate folder name when inside a folder, promote Server Name */
+  html body.ph:has(#itemsStage:not(.hidden)) .dk-top:not(#_):not(#__):not(#___) #dkTitle,
+  html.us-app body.ph:has(#itemsStage:not(.hidden)) .dk-top:not(#_):not(#__):not(#___) #dkTitle {
+    display: none !important;
+  }
+  html body.ph:has(#itemsStage:not(.hidden)) .dk-top:not(#_):not(#__):not(#___) .dk-where,
+  html.us-app body.ph:has(#itemsStage:not(.hidden)) .dk-top:not(#_):not(#__):not(#___) .dk-where {
+    justify-content: center !important;
+  }
+  html body.ph:has(#itemsStage:not(.hidden)) .dk-top:not(#_):not(#__):not(#___) #dkKicker,
+  html.us-app body.ph:has(#itemsStage:not(.hidden)) .dk-top:not(#_):not(#__):not(#___) #dkKicker {
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.01em !important;
+    line-height: 1.25 !important;
+    text-transform: none !important;
+    color: #f6df9e !important;
+    -webkit-text-fill-color: #f6df9e !important;
+  }
+
+  /* 3. Top-Right Quick Settings Gear Button (⚙️) matching Palette & Switcher Medallions */
+  html body.ph .dk-top .us-mob-gear-btn:not(#_):not(#__):not(#___),
+  html.us-app body.ph .dk-top .us-mob-gear-btn:not(#_):not(#__):not(#___) {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: var(--usm-glass-soft) !important;
+    border: 1px solid var(--usm-rim) !important;
+    color: var(--usm-gold-1) !important;
+    box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.72), inset 0 1px rgba(255, 250, 235, 0.14) !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+    transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease !important;
+  }
+  html body.ph .dk-top .us-mob-gear-btn.on:not(#_):not(#__):not(#___) {
+    border-color: var(--usm-rim-hi) !important;
+    background: rgba(246, 225, 174, 0.18) !important;
+    transform: rotate(28deg) !important;
+  }
+  html body.ph .dk-top .us-mob-gear-btn svg {
+    width: 18px !important;
+    height: 18px !important;
+    display: block !important;
+  }
+
+  /* Quick Settings Frosted-Glass Popover Menu */
+  .us-mob-gear-pop {
+    position: fixed !important;
+    top: calc(env(safe-area-inset-top, 0px) + 64px) !important;
+    inset-inline-end: 12px !important;
+    width: min(246px, calc(100vw - 24px)) !important;
+    padding: 8px !important;
+    border-radius: 18px !important;
+    background: var(--usm-sheet, rgba(14, 34, 28, 0.96)) !important;
+    border: 1px solid var(--usm-rim-hi, rgba(234, 207, 154, 0.36)) !important;
+    box-shadow: 0 22px 48px -10px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 248, 225, 0.16) !important;
+    backdrop-filter: blur(22px) saturate(1.35) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(1.35) !important;
+    z-index: 99990 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    transform-origin: top right !important;
+    animation: usGearPopIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  }
+  .us-mob-gear-pop[hidden] {
+    display: none !important;
+  }
+  @keyframes usGearPopIn {
+    from { opacity: 0; transform: translateY(-6px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .us-mob-gear-head {
+    padding: 6px 10px 7px !important;
+    font-size: 10.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: rgba(246, 225, 174, 0.68) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    margin-bottom: 3px !important;
+  }
+  .us-mob-gear-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    padding: 10px 11px !important;
+    border-radius: 12px !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    color: #fffaf0 !important;
+    text-decoration: none !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    cursor: pointer !important;
+    box-sizing: border-box !important;
+    transition: background 0.14s ease, border-color 0.14s ease !important;
+  }
+  .us-mob-gear-item:active,
+  .us-mob-gear-item:hover {
+    background: rgba(246, 225, 174, 0.14) !important;
+    border-color: rgba(246, 225, 174, 0.28) !important;
+  }
+  .us-mob-gear-ic {
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+    border-radius: 9px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: rgba(246, 225, 174, 0.12) !important;
+    border: 1px solid rgba(246, 225, 174, 0.24) !important;
+    color: #f6df9e !important;
+  }
+  .us-mob-gear-ic svg {
+    width: 15px !important;
+    height: 15px !important;
+  }
+  .us-mob-gear-chev {
+    margin-inline-start: auto !important;
+    color: rgba(246, 225, 174, 0.55) !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+  }
+}
