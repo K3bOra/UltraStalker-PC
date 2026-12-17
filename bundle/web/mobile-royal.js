@@ -2260,3 +2260,118 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootV17);
   else bootV17();
 })();
+
+/* === v18 2-COLUMN EPISODES + iOS SAFARI STATUS BAR THEME-COLOR REPAINT === */
+(function () {
+  const CSS_V18 = `
+/* ============================================================================
+   ULTRASTALKER MOBILE v18 — 2-COLUMN EPISODES (BEATS pc-suite.css :not(#_):not(#__)!)
+   + ZERO GREEN STATUS-BAR STRIP AT TOP OF iOS SAFARI
+   ============================================================================ */
+@layer cinema {
+  /* 1. 2-COLUMN EPISODES GRID — 5-ID SPECIFICITY BEATS pc-suite.css! */
+  html.us-app body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episodes-grid:not(#_):not(#__):not(#___),
+  html body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episodes-grid:not(#_):not(#__):not(#___) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    justify-items: stretch !important;
+    align-items: stretch !important;
+  }
+  html.us-app body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode:not(#_):not(#__):not(#___),
+  html body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode:not(#_):not(#__):not(#___) {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    aspect-ratio: 16 / 10 !important;
+    height: auto !important;
+    min-height: 108px !important;
+    padding: 8px 9px !important;
+    border-radius: 14px !important;
+    gap: 2px !important;
+    box-sizing: border-box !important;
+  }
+  html.us-app body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode:not(#_):not(#__):not(#___) .dk-ep-n {
+    font-size: 26px !important;
+    top: 4px !important;
+    inset-inline-end: 7px !important;
+  }
+  html.us-app body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode:not(#_):not(#__):not(#___) .dk-ep-name,
+  html.us-app body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode:not(#_):not(#__):not(#___) strong {
+    font-size: 12px !important;
+    line-height: 1.24 !important;
+    white-space: normal !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+  }
+  html.us-app body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode:not(#_):not(#__):not(#___) .dk-ep-sub,
+  html.us-app body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode:not(#_):not(#__):not(#___) .dk-ep-sub small {
+    font-size: 10px !important;
+    gap: 4px !important;
+  }
+
+  /* 2. ELIMINATE GREEN SAFE-AREA STRIP BEHIND iPHONE CLOCK ON ADAPTIVE DETAIL PAGES */
+  html.us-adaptive-detail,
+  html.us-adaptive-detail:has(body.ph) {
+    background-color: var(--us-adapt-bg, #0d241d) !important;
+    background: var(--us-adapt-bg, #0d241d) !important;
+  }
+  html.us-adaptive-detail body.ph.us-detail-open.us-detail-scrolled .dk-top,
+  html.us-app.us-adaptive-detail body.ph.us-detail-open.us-detail-scrolled .dk-top {
+    top: 0 !important;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 8px) !important;
+    background: rgba(var(--us-adapt-scrim-rgb, 11, 31, 25), 0.90) !important;
+  }
+}
+`;
+  function ensureLastV18() {
+    const head = document.head || document.documentElement;
+    if (!head) return;
+    let el = document.getElementById("usMobFinalV18");
+    if (!el) {
+      el = document.createElement("style");
+      el.id = "usMobFinalV18";
+      el.textContent = CSS_V18;
+    }
+    if (head.lastElementChild !== el) head.appendChild(el);
+  }
+  ensureLastV18();
+  document.addEventListener("DOMContentLoaded", ensureLastV18);
+  window.addEventListener("load", ensureLastV18);
+  setTimeout(ensureLastV18, 750);
+
+  // Force iOS Safari to IMMEDIATELY repaint top status bar by replacing <meta name="theme-color"> node
+  let lastMetaHex = "";
+  function forceRepaintThemeColor() {
+    const root = document.documentElement;
+    let hex = "#102c24";
+    if (root.classList.contains("us-adaptive-detail")) {
+      const rgb = root.style.getPropertyValue("--us-adapt-scrim-rgb").trim();
+      if (rgb) {
+        const parts = rgb.split(",").map((n) => Math.max(0, Math.min(255, parseInt(n.trim(), 10) || 0)));
+        if (parts.length === 3) {
+          hex = "#" + parts.map((n) => n.toString(16).padStart(2, "0")).join("");
+        }
+      }
+    } else {
+      const t = root.getAttribute("data-us-theme") || "emerald";
+      hex = t === "obsidian" ? "#080a0d" : t === "sapphire" ? "#091324" : "#102c24";
+    }
+    if (hex === lastMetaHex) return;
+    lastMetaHex = hex;
+    const head = document.head || document.documentElement;
+    if (!head) return;
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.remove());
+    const fresh = document.createElement("meta");
+    fresh.name = "theme-color";
+    fresh.content = hex;
+    head.appendChild(fresh);
+  }
+  const mo = new MutationObserver(forceRepaintThemeColor);
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style", "data-us-theme"] });
+  setTimeout(forceRepaintThemeColor, 150);
+})();
