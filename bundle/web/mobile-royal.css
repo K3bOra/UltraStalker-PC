@@ -4148,3 +4148,126 @@ html.us-app body.ph .series-cinematic .dk-person small {
     margin: 0 auto !important;
   }
 }
+
+
+/* =====================================================================
+   v30-FINAL:
+   1. Uniform Gleaming Champagne Metallic Gold on ALL Titles (1-line & 2-line,
+      Movies, Series, Live TV, Search, Favorites, Detail & Folder Titles)
+      — 135deg diagonal foil with zero white top-line washout!
+   2. Luxury Single-Row Frosted-Glass Folder Header Bar (#itemsStage .items-head)
+      — Compact Back pill + Champagne Gold Folder Title + Sleek Count Capsule
+        (hides duplicate subtitle line & saves ~85px of vertical screen space!)
+   ===================================================================== */
+@layer cinema {
+  /* 1. Uniform Metallic Champagne Gold across EVERY card title (1-line & 2-line identical!) */
+  html.us-app body.ph .poster-card:not(#_):not(#__):not(#___) .poster-copy .item-title,
+  html body.ph .poster-card:not(#_):not(#__):not(#___) .poster-copy .item-title,
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-copy .item-title,
+  html body.ph :is(#movieTitle, #seriesTitle):not(:has(img)):not(#_):not(#__):not(#___),
+  html body.ph dialog.usi:not(#_):not(#__):not(#___) .usi-hero-content h2 {
+    background: linear-gradient(135deg, #faebb8 0%, #ebd08c 32%, #cfa046 68%, #f5df9f 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.58)) !important;
+  }
+
+  /* 2. Luxury Architectural Single-Row Folder Header Bar (Live TV, Movies, Series) */
+  html body.ph #itemsStage:not(#_):not(#__):not(#___) .items-head,
+  html.us-app body.ph #itemsStage:not(#_):not(#__):not(#___) .items-head {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 9px 11px !important;
+    margin: 0 0 12px 0 !important;
+    border-radius: 18px !important;
+    background: linear-gradient(180deg, rgba(255, 250, 235, 0.055) 0%, rgba(0, 0, 0, 0.22) 100%), var(--usm-glass-soft) !important;
+    border: 1px solid var(--usm-rim) !important;
+    box-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 248, 224, 0.15) !important;
+    text-align: start !important;
+  }
+
+  html body.ph #itemsStage:not(#_):not(#__):not(#___) .items-head > div:first-child,
+  html.us-app body.ph #itemsStage:not(#_):not(#__):not(#___) .items-head > div:first-child {
+    display: contents !important;
+  }
+
+  /* Left: Crisp Frosted-Gold Back Pill */
+  html body.ph #itemsStage:not(#_):not(#__):not(#___) #backCategories,
+  html.us-app body.ph #itemsStage:not(#_):not(#__):not(#___) #backCategories {
+    grid-column: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    height: 32px !important;
+    padding: 0 11px !important;
+    margin: 0 !important;
+    border-radius: 999px !important;
+    background: linear-gradient(180deg, rgba(246, 225, 174, 0.16) 0%, rgba(212, 168, 87, 0.08) 100%) !important;
+    border: 1px solid rgba(246, 225, 174, 0.30) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 250, 232, 0.20), 0 4px 12px -8px rgba(0, 0, 0, 0.75) !important;
+    color: #f6e1ae !important;
+    -webkit-text-fill-color: #f6e1ae !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Middle: Gleaming Champagne Gold Folder Title (single clean line) */
+  html body.ph #itemsStage:not(#_):not(#__):not(#___) #itemsTitle,
+  html.us-app body.ph #itemsStage:not(#_):not(#__):not(#___) #itemsTitle {
+    grid-column: 2 !important;
+    margin: 0 !important;
+    padding: 0 2px !important;
+    min-width: 0 !important;
+    font-size: 14.5px !important;
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.01em !important;
+    text-align: start !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    background: linear-gradient(135deg, #faebb8 0%, #ebd08c 32%, #cfa046 68%, #f5df9f 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.50)) !important;
+  }
+
+  /* Hide redundant duplicate subtitle ("Live • VIP ✨ SCREENSAVER") */
+  html body.ph #itemsStage:not(#_):not(#__):not(#___) #itemsSub,
+  html.us-app body.ph #itemsStage:not(#_):not(#__):not(#___) #itemsSub {
+    display: none !important;
+  }
+
+  /* Right: Sleek Frosted Champagne Count Pill */
+  html body.ph #itemsStage:not(#_):not(#__):not(#___) #itemsSummary,
+  html.us-app body.ph #itemsStage:not(#_):not(#__):not(#___) #itemsSummary {
+    grid-column: 3 !important;
+    margin: 0 !important;
+    padding: 4px 9px !important;
+    border-radius: 999px !important;
+    background: rgba(246, 225, 174, 0.09) !important;
+    border: 1px solid rgba(246, 225, 174, 0.22) !important;
+    color: #f2d99b !important;
+    -webkit-text-fill-color: #f2d99b !important;
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.01em !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  html body.ph #itemsStage:not(#_):not(#__):not(#___) #itemsSummary:empty,
+  html.us-app body.ph #itemsStage:not(#_):not(#__):not(#___) #itemsSummary:empty {
+    display: none !important;
+  }
+}
