@@ -1,4 +1,4 @@
-/* UltraStalker Mobile — Royal Cinema Flagship v4 (PC Title Cleaner + Live Poster Badges) */
+/* UltraStalker Mobile — Royal Cinema ULTRA-PREMIUM v5 */
 (function () {
   "use strict";
   const KEY = "us-mobile-theme";
@@ -7,6 +7,12 @@
     { id: "obsidian", color: "#080a0d", en: "Obsidian Noir", ar: "الأسود الفاخر" },
     { id: "sapphire", color: "#091324", en: "Royal Sapphire", ar: "الأزرق الياقوتي" }
   ];
+
+  // Hydrate restored API keys (OpenSubtitles, SubDL, TMDB, etc.) into window.usWebKeys on boot
+  try {
+    const savedKeys = JSON.parse(localStorage.getItem("us_api_keys") || "{}");
+    if (savedKeys && typeof savedKeys === "object") window.usWebKeys = savedKeys;
+  } catch (_) {}
 
   const isAr = () => !!(window.USLang && window.USLang.ar) || document.documentElement.lang === "ar";
 
@@ -53,27 +59,59 @@
     applyTheme(THEMES[(idx + 1) % THEMES.length].id, true);
   }
 
-  function mountThemeBtn() {
+  function upgradeTopBar() {
     if (!document.body || !document.body.classList.contains("ph")) return;
     const top = document.querySelector(".dk-top");
-    if (!top || top.querySelector(".us-mob-theme-btn")) return;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "us-mob-theme-btn";
-    btn.setAttribute("aria-label", "Switch theme");
-    btn.title = "Switch theme";
-    btn.innerHTML = '<span class="us-mob-dot" aria-hidden="true"></span>';
-    btn.addEventListener("click", (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      cycleTheme();
-    });
-    const src = top.querySelector("#dkSource");
-    if (src && src.parentNode === top) top.insertBefore(btn, src);
-    else top.appendChild(btn);
+    if (!top) return;
+
+    // Swap top-left icon to our new Royal Emerald + Gold Eagle icon
+    const brandImg = top.querySelector("img");
+    if (brandImg && !brandImg.dataset.usmEmerald) {
+      brandImg.dataset.usmEmerald = "1";
+      brandImg.src = "icons/emerald-192.png";
+    }
+
+    if (!top.querySelector(".us-mob-theme-btn")) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "us-mob-theme-btn";
+      btn.setAttribute("aria-label", "Switch theme");
+      btn.title = "Switch theme";
+      btn.innerHTML = '<span class="us-mob-dot" aria-hidden="true"></span>';
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        cycleTheme();
+      });
+      const src = top.querySelector("#dkSource");
+      if (src && src.parentNode === top) top.insertBefore(btn, src);
+      else top.appendChild(btn);
+    }
   }
 
-  /* === Exact PC Title Cleaner (via window.usTitleClean + trailing country/lang cleanup) === */
+  /* === Auto-Hide Top Bar on Scroll Down (Full-Screen Cinema Browsing) === */
+  let lastY = 0;
+  let scrollTick = false;
+  function onScroll() {
+    if (scrollTick) return;
+    scrollTick = true;
+    requestAnimationFrame(() => {
+      scrollTick = false;
+      if (!document.body || !document.body.classList.contains("ph")) return;
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      if (y <= 32) {
+        document.body.classList.remove("usm-scrolled-down");
+      } else if (y > lastY + 8 && y > 64) {
+        document.body.classList.add("usm-scrolled-down");
+      } else if (y < lastY - 8) {
+        document.body.classList.remove("usm-scrolled-down");
+      }
+      lastY = y;
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* === Exact PC Title Cleaner + 4-Corner Frosted Capsules === */
   const QUALITY_RE = /\b(8K|4K|UHD|2160P|FHD|1080P|HEVC|H\.?265|HDR10?\+?|DV)\b/i;
   const YEAR_RE = /(?:^|[\s(\[|._-])((?:19|20)\d{2})(?:[\s)\]|._-]|$)/;
   const TRAIL_LANG_RE = /\s+(?:DE|AR|EN|TR|FR|ES|IT|NL|PL|RU|PT|BR|UK|US|GER|DEU|ARA|ENG|TUR|MULTI|SUBS?|DUBS?)$/i;
@@ -91,10 +129,7 @@
     let s = String(raw || "").trim();
     if (!s) return s;
     const tc = window.usTitleClean;
-    if (tc && typeof tc.displayTitle === "function") {
-      s = tc.displayTitle(s) || s;
-    }
-    // Also strip bare trailing 2-3 letter provider language tags like "Boston Blue DE"
+    if (tc && typeof tc.displayTitle === "function") s = tc.displayTitle(s) || s;
     const stripped = s.replace(TRAIL_LANG_RE, "").trim();
     if (stripped.length >= 2) s = stripped;
     return s;
@@ -118,9 +153,8 @@
     let rating = "";
     let seasons = "";
     let age = "";
-    const factEls = card.querySelectorAll(".poster-fact");
 
-    factEls.forEach((f) => {
+    card.querySelectorAll(".poster-fact").forEach((f) => {
       const txt = f.textContent.trim();
       if (!txt) return;
       if (f.classList.contains("rating") || /★/.test(txt)) {
@@ -152,7 +186,7 @@
     if (card.dataset.usmSig === sig) return;
     card.dataset.usmSig = sig;
 
-    frame.querySelectorAll(".usm-pill, .usm-pill-br").forEach((n) => n.remove());
+    frame.querySelectorAll(".usm-pill").forEach((n) => n.remove());
 
     if (year) {
       const yEl = document.createElement("span");
@@ -160,7 +194,12 @@
       yEl.textContent = year;
       frame.appendChild(yEl);
     }
-
+    if (rating) {
+      const rEl = document.createElement("span");
+      rEl.className = "usm-pill usm-pill-rating";
+      rEl.innerHTML = '<span class="usm-star">★</span>' + rating;
+      frame.appendChild(rEl);
+    }
     if (seasons) {
       const bl = document.createElement("span");
       bl.className = "usm-pill usm-pill-bl";
@@ -172,23 +211,11 @@
       bl.textContent = qual;
       frame.appendChild(bl);
     }
-
-    if (rating || age) {
-      const br = document.createElement("span");
-      br.className = "usm-pill-br";
-      if (rating) {
-        const rEl = document.createElement("span");
-        rEl.className = "usm-pill usm-pill-rating";
-        rEl.innerHTML = '<span class="usm-star">★</span>' + rating;
-        br.appendChild(rEl);
-      }
-      if (age) {
-        const aEl = document.createElement("span");
-        aEl.className = "usm-pill usm-pill-age";
-        aEl.textContent = age;
-        br.appendChild(aEl);
-      }
-      frame.appendChild(br);
+    if (age) {
+      const aEl = document.createElement("span");
+      aEl.className = "usm-pill usm-pill-age";
+      aEl.textContent = age;
+      frame.appendChild(aEl);
     }
   }
 
@@ -220,10 +247,10 @@
   applyTheme(getSaved(), false);
 
   function init() {
-    mountThemeBtn();
+    upgradeTopBar();
     scanUI();
     const obs = new MutationObserver(() => {
-      mountThemeBtn();
+      upgradeTopBar();
       scheduleScan();
     });
     if (document.body) {

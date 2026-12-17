@@ -1,28 +1,22 @@
 {
   "name": "Ultra Stalker",
   "short_name": "Ultra Stalker",
-  "description": "Your Portal, Xtream and M3U sources from anywhere.",
   "start_url": "./index.html",
-  "scope": "./",
   "display": "standalone",
   "background_color": "#102c24",
   "theme_color": "#102c24",
   "icons": [
     {
-      "src": "icons/gold-192.png",
+      "src": "icons/emerald-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "icons/gold-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    },
-    {
-      "src": "icons/gold-maskable-512.png",
+      "src": "icons/emerald-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ]
 }

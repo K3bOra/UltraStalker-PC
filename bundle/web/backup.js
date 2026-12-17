@@ -189,15 +189,42 @@ CREATE TABLE IF NOT EXISTS portal_state(portal_key TEXT PRIMARY KEY,payload TEXT
       try {
         const confText = text(files["api_keys.conf"]);
         if (confText.trim()) {
-          const r = await fetch("/__api/keys", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ confText, replace: false }),
-          });
-          if (r.ok) {
-            const j = await r.json().catch(() => null);
-            keysRestored = (j && j.keys ? Object.values(j.keys).filter(Boolean).length : 0);
+          // Always save API keys (OpenSubtitles, SubDL, TMDB, etc.) in localStorage for Web/Mobile parity
+          const parsedKeys = {};
+          for (const rawLine of confText.split(/\r?\n/)) {
+            const line = rawLine.trim();
+            if (!line || line.startsWith("#") || line.startsWith(";") || line.startsWith("[")) continue;
+            const eq = line.indexOf("=");
+            if (eq > 0) {
+              const k = line.slice(0, eq).trim();
+              const v = line.slice(eq + 1).trim().replace(/^["']|["']$/g, "");
+              if (k && v) parsedKeys[k] = v;
+            }
           }
+          const webCount = Object.keys(parsedKeys).length;
+          if (webCount > 0) {
+            try {
+              const prev = JSON.parse(localStorage.getItem("us_api_keys") || "{}");
+              const merged = Object.assign({}, prev, parsedKeys);
+              localStorage.setItem("us_api_keys", JSON.stringify(merged));
+              localStorage.setItem("us_api_keys_conf", confText);
+              window.usWebKeys = merged;
+              keysRestored = webCount;
+            } catch (_) {}
+          }
+          // Also sync to Electron desktop backend if running in PC app
+          try {
+            const r = await fetch("/__api/keys", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ confText, replace: false }),
+            });
+            if (r.ok) {
+              const j = await r.json().catch(() => null);
+              const pcCount = (j && j.keys ? Object.values(j.keys).filter(Boolean).length : 0);
+              if (pcCount > keysRestored) keysRestored = pcCount;
+            }
+          } catch (_) {}
         }
       } catch (_) {}
     }
