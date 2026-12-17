@@ -249,6 +249,13 @@ body.usp-direct #playerSheet{display:none!important}
     return m;
   }
   const isIOSDevice = () => /iPhone|iPad|iPod/i.test(navigator.userAgent || "") || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  function setPlaybackAudioSession() {
+    try {
+      if (navigator.audioSession && navigator.audioSession.type !== "playback") {
+        navigator.audioSession.type = "playback";
+      }
+    } catch (_) {}
+  }
   function planFor(ticket, key) {
     const live = !!ticket.live;
     const mode = engineMode();
@@ -558,14 +565,21 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
     return autoplayMuted || (isEngine() && !!eng?.isSuspended?.());
   }
   function enableSound() {
+    setPlaybackAudioSession();
     const my = alive;
     const wasBlocked = autoplayMuted;
     autoplayMuted = false;
     store.set("us-muted", "0");
     if (!A.vol()) store.set("us-vol", "1");
     A.applyVol();
-    if (isEngine() && eng?.isSuspended?.()) {
-      eng.resume().catch(() => {}).finally(() => my === alive && refresh());
+    if (isEngine() && eng) {
+      try { eng.setVolume(A.vol() || 1); } catch (_) {}
+      if (typeof eng.resume === "function") {
+        eng.resume().catch(() => {}).finally(() => {
+          try { eng.setVolume(A.vol() || 1); } catch (_) {}
+          if (my === alive) refresh();
+        });
+      }
     } else if (wasBlocked) {
       video.play().catch((error) => {
         if (my !== alive || error?.name !== "NotAllowedError") return;
@@ -719,6 +733,10 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
     video.addEventListener("webkitbeginfullscreen", updateFullscreenButton);
     video.addEventListener("webkitendfullscreen", updateFullscreenButton);
     if (window.ResizeObserver) new ResizeObserver(resizeEngine).observe(stage);
+    box.addEventListener("touchstart", () => {
+      setPlaybackAudioSession();
+      if (current && !current._noAudio && (soundBlocked() || A.muted())) enableSound();
+    }, { passive: true });
     unmuteBtn.onclick = (e) => {
       e.stopPropagation();
       enableSound();
@@ -1448,8 +1466,11 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
     if (my !== alive) return;
     A.setFit(pictureFit() === "fill" ? "fill" : "fit");
     A.applyVol();
+    setPlaybackAudioSession();
     try {
       await eng.play();
+      if (eng && typeof eng.setVolume === "function") eng.setVolume(A.muted() ? 0 : (A.vol() || 1));
+      refresh();
     } catch (e) {
       if (my !== alive) return;
       if (e && e.name === "NotAllowedError") return askTap(() => {
@@ -1737,6 +1758,7 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
      opts.key: a stable id for remembering how this stream plays.
      opts.onPrev / opts.onNext: channel zapping for live. */
   async function play(ticket, o) {
+    setPlaybackAudioSession();
     if (isIOSDevice() || window.innerWidth <= 900) {
       if (store.get("us-muted", "0") === "1") store.set("us-muted", "0");
       if (!(Number(store.get("us-vol", "1")) > 0)) store.set("us-vol", "1");

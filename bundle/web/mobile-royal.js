@@ -2900,15 +2900,6 @@
 
   function computeAuthoritativeHex() {
     const root = document.documentElement;
-    if (root.classList.contains("us-adaptive-detail")) {
-      const top = root.style.getPropertyValue("--us-adapt-top").trim();
-      if (/^#[0-9a-f]{6}$/i.test(top)) return top;
-      const rgb = root.style.getPropertyValue("--us-adapt-scrim-rgb").trim();
-      if (rgb) {
-        const p = rgb.split(",").map((n) => Math.max(0, Math.min(255, parseInt(n.trim(), 10) || 0)));
-        if (p.length === 3) return "#" + p.map((n) => n.toString(16).padStart(2, "0")).join("");
-      }
-    }
     const t = root.getAttribute("data-us-theme") || localStorage.getItem("us-desk-theme") || "emerald";
     return t === "obsidian" ? "#080a0d" : t === "sapphire" ? "#091324" : "#102c24";
   }

@@ -3900,3 +3900,153 @@ html.us-app body.ph .series-cinematic .dk-person small {
     display: none !important;
   }
 }
+
+/* =====================================================================
+   v25-FINAL:
+   1. Live TV Default Picon: Strictly hide placeholder when real picon loads ([hidden])
+   2. Category List: Move quality badges (VIP/HEVC/RAW/4K/HD) inline to the right beside chevron
+   3. Info Modal (dialog.usi): Backdrop + Bottom-Edge Title Logo + Tagline + Clean 2-Col Facts Card
+      (Hide duplicate story/plot, cast photos, and redundant hero badges)
+   ===================================================================== */
+@layer cinema {
+  /* 1. Live TV Default Picon: NEVER show behind loaded real picon! */
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-picon-placeholder[hidden] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+  }
+
+  /* 2. Category List: Single-Row Layout with Quality Badges (VIP/HEVC/RAW/4K) on the Far Right beside > */
+  html body.ph .category:not(#_):not(#__):not(#___) {
+    min-height: 54px !important;
+    padding: 10px 14px !important;
+  }
+  html body.ph .category:not(#_):not(#__):not(#___) .category-copy {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  html body.ph .category:not(#_):not(#__):not(#___) .category-title {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  html body.ph .category:not(#_):not(#__):not(#___) .cat-tags {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 4px !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    margin-inline-start: auto !important;
+    padding: 0 !important;
+  }
+  html body.ph .category:not(#_):not(#__):not(#___) .cat-tags span,
+  html body.ph .category:not(#_):not(#__):not(#___) .cat-tags i {
+    font-size: 9.5px !important;
+    font-weight: 800 !important;
+    padding: 2px 7px !important;
+    border-radius: 999px !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+  }
+
+  /* 3. Info Modal (dialog.usi): Sleek Backdrop -> Bottom Gradient Title Logo + Tagline -> 2-Col Facts Box */
+  html body.ph dialog.usi:not(#_):not(#__):not(#___) .usi-hero {
+    min-height: 270px !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    position: relative !important;
+  }
+  html body.ph dialog.usi:not(#_):not(#__):not(#___) .usi-hero-scrim {
+    background: linear-gradient(180deg, rgba(8, 10, 14, 0.08) 0%, rgba(8, 10, 14, 0.25) 48%, rgba(10, 12, 18, 0.92) 88%, rgba(10, 12, 18, 1) 100%) !important;
+  }
+  html body.ph dialog.usi:not(#_):not(#__):not(#___) .usi-hero-content {
+    position: relative !important;
+    z-index: 3 !important;
+    width: 100% !important;
+    padding: 140px 18px 14px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    text-align: center !important;
+    gap: 8px !important;
+    box-sizing: border-box !important;
+  }
+  html body.ph dialog.usi:not(#_):not(#__):not(#___) .usi-logo {
+    max-width: 82% !important;
+    max-height: 76px !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+    margin: 0 auto !important;
+    filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.72)) !important;
+  }
+  html body.ph dialog.usi:not(#_):not(#__):not(#___) .usi-hero-content h2 {
+    margin: 0 auto !important;
+    text-align: center !important;
+    font-size: 24px !important;
+    font-weight: 800 !important;
+    background: linear-gradient(180deg, #fffef8 0%, #f5e2b5 48%, #d5ac56 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+  html body.ph dialog.usi:not(#_):not(#__):not(#___) .usi-tag {
+    margin: 2px auto 0 !important;
+    font-size: 13.5px !important;
+    font-style: italic !important;
+    line-height: 1.4 !important;
+    color: rgba(255, 248, 232, 0.88) !important;
+    text-align: center !important;
+    max-width: 92% !important;
+  }
+  /* Hide duplicate badges, story/plot, and cast photos inside Info modal */
+  html body.ph dialog.usi:not(#_):not(#__):not(#___) .usi-hero-badges,
+  html body.ph dialog.usi:not(#_):not(#__):not(#___) .usi-story,
+  html body.ph dialog.usi:not(#_):not(#__):not(#___) .usi-cast {
+    display: none !important;
+  }
+  html body.ph dialog.usi:not(#_):not(#__):not(#___) .usi-body {
+    padding: 6px 16px 20px !important;
+  }
+  html body.ph dialog.usi:not(#_):not(#__):not(#___) .usi-facts-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px 16px !important;
+    padding: 16px !important;
+    margin: 0 !important;
+    border-radius: 18px !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(246, 225, 174, 0.16) !important;
+  }
+  html body.ph dialog.usi:not(#_):not(#__):not(#___) .usi-fact-cell {
+    min-width: 0 !important;
+  }
+  html body.ph dialog.usi:not(#_):not(#__):not(#___) .usi-fact-cell dt {
+    font-size: 10px !important;
+    letter-spacing: 0.08em !important;
+    color: #e6c67c !important;
+    margin-bottom: 3px !important;
+  }
+  html body.ph dialog.usi:not(#_):not(#__):not(#___) .usi-fact-cell dd {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    color: #f8f5ec !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    margin: 0 !important;
+  }
+}
