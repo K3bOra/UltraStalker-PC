@@ -5,11 +5,24 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#050505",
-  "theme_color": "#0a0907",
+  "background_color": "#102c24",
+  "theme_color": "#102c24",
   "icons": [
-    { "src": "icons/gold-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/gold-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/gold-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/gold-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/gold-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/gold-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

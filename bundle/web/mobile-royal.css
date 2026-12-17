@@ -1,0 +1,307 @@
+/* ============================================================================
+   UltraStalker Mobile — Royal Cinema Edition (Emerald / Obsidian / Sapphire)
+   Matches UltraStalker PC FINAL v1.0.0 palette & polish, tuned for fast touch UX
+   ============================================================================ */
+
+:root,
+html[data-us-theme="emerald"] {
+  --us-bg-base: #102c24;
+  --us-bg-deep: #091b16;
+  --us-bg-elev: #14372c;
+  --us-surface: rgba(18, 52, 41, 0.92);
+  --us-surface-2: rgba(24, 66, 53, 0.94);
+  --us-surface-soft: rgba(20, 56, 44, 0.72);
+  --us-rim: rgba(188, 222, 202, 0.20);
+  --us-rim-strong: rgba(234, 207, 154, 0.48);
+  --us-gold-1: #f0d494;
+  --us-gold-2: #cfa350;
+  --us-text-main: #f4f7f5;
+  --us-text-muted: #b3c9be;
+  --us-bar-bg: rgba(12, 34, 27, 0.96);
+  --us-dock-bg: rgba(11, 31, 25, 0.97);
+  --us-canvas-grad:
+    radial-gradient(ellipse 90% 42% at 50% 0%, rgba(234, 207, 154, 0.11), transparent 68%),
+    linear-gradient(180deg, #102c24 0%, #0b201a 55%, #081813 100%);
+}
+
+html[data-us-theme="obsidian"] {
+  --us-bg-base: #080a0d;
+  --us-bg-deep: #040507;
+  --us-bg-elev: #12161e;
+  --us-surface: rgba(18, 22, 30, 0.94);
+  --us-surface-2: rgba(26, 31, 42, 0.95);
+  --us-surface-soft: rgba(20, 24, 32, 0.78);
+  --us-rim: rgba(255, 255, 255, 0.11);
+  --us-rim-strong: rgba(234, 207, 154, 0.50);
+  --us-gold-1: #f0d494;
+  --us-gold-2: #cfa350;
+  --us-text-main: #f3f5f8;
+  --us-text-muted: #9aa5b5;
+  --us-bar-bg: rgba(10, 12, 16, 0.96);
+  --us-dock-bg: rgba(10, 12, 16, 0.98);
+  --us-canvas-grad:
+    radial-gradient(ellipse 90% 38% at 50% 0%, rgba(234, 207, 154, 0.08), transparent 68%),
+    linear-gradient(180deg, #0b0e13 0%, #080a0d 55%, #050608 100%);
+}
+
+html[data-us-theme="sapphire"] {
+  --us-bg-base: #091324;
+  --us-bg-deep: #050b16;
+  --us-bg-elev: #11213b;
+  --us-surface: rgba(17, 33, 59, 0.92);
+  --us-surface-2: rgba(23, 44, 77, 0.94);
+  --us-surface-soft: rgba(15, 30, 54, 0.76);
+  --us-rim: rgba(162, 198, 240, 0.20);
+  --us-rim-strong: rgba(234, 207, 154, 0.50);
+  --us-gold-1: #f0d494;
+  --us-gold-2: #cfa350;
+  --us-text-main: #f2f6fc;
+  --us-text-muted: #a9bdd8;
+  --us-bar-bg: rgba(9, 19, 36, 0.96);
+  --us-dock-bg: rgba(8, 17, 32, 0.98);
+  --us-canvas-grad:
+    radial-gradient(ellipse 90% 42% at 50% 0%, rgba(130, 174, 230, 0.14), transparent 68%),
+    linear-gradient(180deg, #0c1a31 0%, #091324 55%, #060d1a 100%);
+}
+
+/* Global smooth-scroll kill for instant view transitions */
+html, body {
+  scroll-behavior: auto !important;
+}
+
+/* === MOBILE CANVAS & TYPOGRAPHY === */
+html body.ph {
+  background: var(--us-canvas-grad) !important;
+  background-color: var(--us-bg-base) !important;
+  background-attachment: fixed !important;
+  color: var(--us-text-main) !important;
+  --ink: var(--us-bg-deep);
+  --ink-1: var(--us-bg-base);
+  --ink-2: var(--us-bg-elev);
+  --ink-3: var(--us-surface);
+  --text: var(--us-text-main);
+  --muted: var(--us-text-muted);
+  --line: var(--us-rim);
+  --us-edge: var(--us-rim);
+  --us-edge-hi: var(--us-rim-strong);
+}
+
+/* === MOBILE TOP HEADER (.dk-top) === */
+html body.ph .dk-top:not(#_):not(#__) {
+  background: var(--us-bar-bg) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid var(--us-rim) !important;
+  box-shadow: 0 8px 24px -16px rgba(0, 0, 0, 0.72) !important;
+}
+
+html body.ph .dk-top .dk-where h1 {
+  color: var(--us-text-main) !important;
+  font-weight: 700 !important;
+}
+
+html body.ph .dk-top .dk-where small {
+  color: var(--us-gold-1) !important;
+  letter-spacing: 0.14em !important;
+}
+
+html body.ph .dk-top .dk-srcbtn,
+html body.ph .dk-top .dk-lang,
+html body.ph .dk-top .us-mob-theme-btn {
+  background: var(--us-surface-2) !important;
+  border: 1px solid var(--us-rim) !important;
+  color: var(--us-text-main) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+/* Mobile Theme Switcher Button */
+.us-mob-theme-btn {
+  appearance: none;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0 10px;
+  font: 700 12px/1 var(--body, system-ui, sans-serif);
+  cursor: pointer;
+  flex: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.us-mob-theme-btn .us-mob-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--us-gold-1);
+  display: inline-block;
+  flex: none;
+}
+html[data-us-theme="emerald"] .us-mob-theme-btn .us-mob-dot { background: #1a5c46; }
+html[data-us-theme="obsidian"] .us-mob-theme-btn .us-mob-dot { background: #1c222d; }
+html[data-us-theme="sapphire"] .us-mob-theme-btn .us-mob-dot { background: #1d4685; }
+
+/* Theme Toast */
+.us-mob-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 9999;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--us-surface-2);
+  border: 1px solid var(--us-rim-strong);
+  color: var(--us-gold-1);
+  font: 700 13px/1.2 var(--body, system-ui, sans-serif);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+.us-mob-toast.on { opacity: 1; }
+
+/* === MOBILE BOTTOM NAVIGATION DOCK (.dk-side) === */
+html body.ph .dk-side:not(#_):not(#__) {
+  background: var(--us-dock-bg) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-top: 1px solid var(--us-rim) !important;
+  box-shadow: 0 -10px 28px -16px rgba(0, 0, 0, 0.78) !important;
+}
+
+html body.ph .dk-side #dkNav > button {
+  color: var(--us-text-muted) !important;
+  border-radius: 14px !important;
+  transition: none !important;
+}
+
+html body.ph .dk-side #dkNav > button.on {
+  color: #161108 !important;
+  background: linear-gradient(135deg, #f6e1ae 0%, #d8ae5e 100%) !important;
+  font-weight: 700 !important;
+  box-shadow: 0 6px 16px -8px rgba(234, 207, 154, 0.72) !important;
+}
+
+/* === PORTALS WELCOME WALL (#dkWelcome) === */
+html body.ph #dkWelcome .dk-src:not(#_):not(#__) {
+  background: linear-gradient(160deg, var(--us-surface-2), var(--us-surface)) !important;
+  border: 1px solid var(--us-rim) !important;
+  border-radius: 18px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 24px -18px rgba(0, 0, 0, 0.75) !important;
+  transition: none !important;
+}
+html body.ph #dkWelcome .dk-src:active {
+  border-color: var(--us-rim-strong) !important;
+}
+html body.ph #dkWelcome .dk-src-arrow {
+  border-color: var(--us-rim-strong) !important;
+  color: var(--us-gold-1) !important;
+  background: rgba(234, 207, 154, 0.08) !important;
+}
+html body.ph #dkWelcome .dk-ptabs > button {
+  background: var(--us-surface) !important;
+  border: 1px solid var(--us-rim) !important;
+  color: var(--us-text-muted) !important;
+  border-radius: 12px !important;
+}
+html body.ph #dkWelcome .dk-ptabs > button.on {
+  background: linear-gradient(135deg, #f6e1ae 0%, #d8ae5e 100%) !important;
+  color: #161108 !important;
+  border-color: transparent !important;
+  font-weight: 700 !important;
+}
+
+/* === CATEGORIES & LIVE TV CARDS === */
+html body.ph #browseCategories .category:not(#_):not(#__),
+html body.ph #browseItems .live-card:not(#_):not(#__),
+html body.ph #favoritesResults .live-card:not(#_):not(#__),
+html body.ph .favorite-tab:not(#_):not(#__),
+html body.ph .search-group:not(#_):not(#__),
+html body.ph .search-gateway-card:not(#_):not(#__) {
+  background: linear-gradient(155deg, var(--us-surface-2), var(--us-surface)) !important;
+  border: 1px solid var(--us-rim) !important;
+  border-radius: 16px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  transition: none !important;
+  transform: none !important;
+}
+html body.ph #browseCategories .category:active,
+html body.ph #browseItems .live-card:active {
+  border-color: var(--us-rim-strong) !important;
+}
+
+/* === MOVIES & SERIES POSTER CARDS === */
+html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .poster-card:not(#_):not(#__) {
+  background: var(--us-surface) !important;
+  border: 1px solid var(--us-rim) !important;
+  border-radius: 15px !important;
+  overflow: hidden !important;
+  box-shadow: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .poster-card .poster-copy {
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .poster-card .item-title {
+  color: var(--us-text-main) !important;
+  font-weight: 600 !important;
+}
+
+/* === CINEMATIC MOVIE & SERIES DETAIL PAGES === */
+html body.ph :is(#movieStage, #seasonsStage) .series-backdrop-shade {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.52) 55%, var(--us-bg-base) 100%) !important;
+}
+html body.ph .series-cinematic .detail-back:not(#_):not(#__),
+html body.ph .series-cinematic :is(.favorite-action, .us-trailer, .series-chip):not(#_):not(#__) {
+  background: var(--us-surface-2) !important;
+  border: 1px solid var(--us-rim) !important;
+  color: var(--us-text-main) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html body.ph .series-cinematic .movie-play-btn:not(#_):not(#__) {
+  background: linear-gradient(135deg, #f8e4b6 0%, #e5be72 52%, #cfa350 100%) !important;
+  color: #161108 !important;
+  border: none !important;
+  font-weight: 800 !important;
+  border-radius: 14px !important;
+}
+html body.ph .series-cinematic :is(.series-overview, .movie-overview, .series-season-btn, .inline-episode):not(#_):not(#__) {
+  background: var(--us-surface) !important;
+  border: 1px solid var(--us-rim) !important;
+  border-radius: 16px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html body.ph .series-cinematic .series-season-btn.active:not(#_):not(#__) {
+  border-color: var(--us-rim-strong) !important;
+  background: var(--us-surface-2) !important;
+}
+
+/* === SEARCH INPUTS & MINI BUTTONS === */
+html body.ph .search-box input,
+html body.ph input[type="search"],
+html body.ph input[type="text"] {
+  background: var(--us-surface) !important;
+  border: 1px solid var(--us-rim) !important;
+  color: var(--us-text-main) !important;
+  border-radius: 13px !important;
+}
+html body.ph .search-box button,
+html body.ph .mini-back {
+  background: var(--us-surface-2) !important;
+  border: 1px solid var(--us-rim) !important;
+  color: var(--us-gold-1) !important;
+  border-radius: 12px !important;
+}
+
+/* === PLAYER SHEET & MENUS === */
+html body.ph .player-sheet-card,
+html body.ph .usp-menu {
+  background: var(--us-bar-bg) !important;
+  border: 1px solid var(--us-rim) !important;
+}
