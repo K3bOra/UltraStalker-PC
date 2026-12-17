@@ -249,12 +249,69 @@ body.usp-direct #playerSheet{display:none!important}
     return m;
   }
   const isIOSDevice = () => /iPhone|iPad|iPod/i.test(navigator.userAgent || "") || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  function setPlaybackAudioSession() {
+  const IOS_SILENT_WAV = "data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==";
+  let iosBridge = null;
+  function ensureIOSAudioBridge(startNow) {
+    if (!isIOSDevice()) return;
     try {
-      if (navigator.audioSession && navigator.audioSession.type !== "playback") {
-        navigator.audioSession.type = "playback";
+      if (!iosBridge) {
+        iosBridge = document.createElement("audio");
+        iosBridge.setAttribute("playsinline", "");
+        iosBridge.setAttribute("webkit-playsinline", "");
+        iosBridge.setAttribute("x-webkit-airplay", "deny");
+        iosBridge.loop = true;
+        iosBridge.preload = "auto";
+        iosBridge.volume = 0.01;
+        iosBridge.src = IOS_SILENT_WAV;
+      }
+      if (startNow && iosBridge.paused) {
+        const pr = iosBridge.play();
+        if (pr && pr.catch) pr.catch(() => {});
       }
     } catch (_) {}
+  }
+  function stopIOSAudioBridge() {
+    try {
+      if (iosBridge && !iosBridge.paused) iosBridge.pause();
+    } catch (_) {}
+  }
+  function unlockIOSWebAudio() {
+    if (!isIOSDevice()) return;
+    ensureIOSAudioBridge(true);
+    try {
+      const AV = window.AVPlayer && (window.AVPlayer.default || window.AVPlayer);
+      const ctx = AV && AV.audioContext;
+      if (ctx) {
+        if (ctx.state === "suspended" || ctx.state === "interrupted") {
+          ctx.resume().catch(() => {});
+        }
+        try {
+          const buf = ctx.createBuffer(1, 1, ctx.sampleRate || 44100);
+          const srcNode = ctx.createBufferSource();
+          srcNode.buffer = buf;
+          srcNode.connect(ctx.destination);
+          srcNode.start(0);
+        } catch (_) {}
+      }
+    } catch (_) {}
+  }
+  function setPlaybackAudioSession() {
+    unlockIOSWebAudio();
+  }
+  if (isIOSDevice()) {
+    const onGesture = () => {
+      if (current && !current._noAudio) {
+        unlockIOSWebAudio();
+        if (isEngine() && eng) {
+          try { eng.setVolume(A.muted() ? 0 : (A.vol() || 1), true); } catch (_) {}
+          if (eng.isSuspended && eng.isSuspended() && typeof eng.resume === "function") {
+            eng.resume().catch(() => {});
+          }
+        }
+      }
+    };
+    document.addEventListener("touchend", onGesture, { capture: true, passive: true });
+    document.addEventListener("click", onGesture, { capture: true, passive: true });
   }
   function planFor(ticket, key) {
     const live = !!ticket.live;
@@ -468,7 +525,7 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
       }
       if (eng) {
         try {
-          eng.setVolume(m ? 0 : v);
+          eng.setVolume(m ? 0 : v, true);
         } catch (_) {}
       }
     },
@@ -573,10 +630,11 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
     if (!A.vol()) store.set("us-vol", "1");
     A.applyVol();
     if (isEngine() && eng) {
-      try { eng.setVolume(A.vol() || 1); } catch (_) {}
+      unlockIOSWebAudio();
+      try { eng.setVolume(A.vol() || 1, true); } catch (_) {}
       if (typeof eng.resume === "function") {
         eng.resume().catch(() => {}).finally(() => {
-          try { eng.setVolume(A.vol() || 1); } catch (_) {}
+          try { eng.setVolume(A.vol() || 1, true); } catch (_) {}
           if (my === alive) refresh();
         });
       }
@@ -733,7 +791,7 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
     video.addEventListener("webkitbeginfullscreen", updateFullscreenButton);
     video.addEventListener("webkitendfullscreen", updateFullscreenButton);
     if (window.ResizeObserver) new ResizeObserver(resizeEngine).observe(stage);
-    box.addEventListener("touchstart", () => {
+    box.addEventListener("touchend", () => {
       setPlaybackAudioSession();
       if (current && !current._noAudio && (soundBlocked() || A.muted())) enableSound();
     }, { passive: true });
@@ -1337,6 +1395,7 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
     if (again) again.onclick = () => restart(Object.assign({}, current, { _plan: null, _step: 0, _reconnects: 0, _log: [] }));
   }
   function stopEngine() {
+    stopIOSAudioBridge();
     const e = eng;
     eng = null;
     if (e) e.destroy().catch(() => {});
@@ -1442,7 +1501,7 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
     // The engine decodes everything itself (WebCodecs hardware, else WebAssembly) and never
     // hands the stream back to the browser's own player: that path is what already failed
     // (e.g. 4K HEVC/HDR with MP2 sound -> "the element has no supported sources").
-    eng = new AV({ container: engBox, wasmBaseUrl: ENGINE_WASM, isLive: !!ticket.live, enableHardware: !soft, enableWebCodecs: !soft, enableWorker: true, lowLatency: false, preLoadTime: ticket.live ? 2 : 3, enableJitterBuffer: false, checkUseMSE: () => false });
+    eng = new AV({ container: engBox, wasmBaseUrl: ENGINE_WASM, isLive: !!ticket.live, enableHardware: !soft, enableWebCodecs: !soft, enableWorker: true, enableAudioWorklet: !isIOSDevice(), lowLatency: false, preLoadTime: ticket.live ? 2 : 3, enableJitterBuffer: false, checkUseMSE: () => false });
     const me = eng;
     const onErr = (e) => {
       if (my !== alive || eng !== me) return;
@@ -1469,7 +1528,8 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
     setPlaybackAudioSession();
     try {
       await eng.play();
-      if (eng && typeof eng.setVolume === "function") eng.setVolume(A.muted() ? 0 : (A.vol() || 1));
+      if (eng && typeof eng.setVolume === "function") eng.setVolume(A.muted() ? 0 : (A.vol() || 1), true);
+      unlockIOSWebAudio();
       refresh();
     } catch (e) {
       if (my !== alive) return;

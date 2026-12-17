@@ -442,7 +442,7 @@ html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults)
 html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-picon {
   width: 100% !important; height: 100% !important; max-width: 100% !important; max-height: 100% !important;
   padding: 0 !important; margin: 0 !important; border: 0 !important; background: transparent !important;
-  object-fit: contain !important; filter: drop-shadow(0 3px 9px rgba(0, 0, 0, 0.52)) !important;
+  object-fit: contain !important; filter: none !important;
 }
 
 /* === 10. PORTAL TABS === */
@@ -4048,5 +4048,33 @@ html.us-app body.ph .series-cinematic .dk-person small {
     word-break: normal !important;
     overflow-wrap: break-word !important;
     margin: 0 !important;
+  }
+}
+
+
+/* =====================================================================
+   v27-FINAL:
+   1. Live TV Channel Picons: ZERO shadow, ZERO dark backdrop, ZERO border —
+      raw crisp picon directly on the card surface
+   2. Player LIVE Pill: Clean non-clipped padding beside speaker icon
+   ===================================================================== */
+@layer cinema {
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-picon-frame,
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-picon-frame img,
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-picon,
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-picon-placeholder {
+    filter: none !important;
+    -webkit-filter: none !important;
+    box-shadow: none !important;
+    background-color: transparent !important;
+    border: 0 !important;
+  }
+
+  html body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-live,
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-live {
+    flex-shrink: 0 !important;
+    min-width: auto !important;
+    padding: 3px 8px !important;
+    gap: 5px !important;
   }
 }
