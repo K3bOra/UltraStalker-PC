@@ -2901,3 +2901,113 @@ html.us-app body.ph .series-cinematic .dk-person small {
     text-align: center !important;
   }
 }
+
+/* ============================================================================
+   ULTRASTALKER MOBILE v17 — 2-COLUMN COMPACT EPISODES + TRANSPARENT ADAPTIVE
+   EPISODE CONTAINER + CLEAN CHAMPAGNE-GOLD FULL-WIDTH POSTER TITLES (NO STAR!)
+   ============================================================================ */
+@layer cinema {
+  /* 1. EPISODES CONTAINER: TRANSPARENT FROSTED GLASS THAT ADOPTS BACKDROP COLOR (NO GREEN BOX!) */
+  html.us-app body.ph #seasonsStage #seriesOverview.episodes-mode,
+  html body.ph #seasonsStage #seriesOverview.episodes-mode {
+    background: rgba(255, 255, 255, 0.06) !important;
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 20px !important;
+    padding: 12px 11px 14px !important;
+    backdrop-filter: blur(16px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  }
+
+  /* 2. EPISODES GRID: COMPACT 2-COLUMN SIDE-BY-SIDE CINEMA CARDS */
+  html.us-app body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episodes-grid,
+  html body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episodes-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    width: 100% !important;
+    justify-items: stretch !important;
+    align-items: stretch !important;
+  }
+  html.us-app body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode,
+  html body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    aspect-ratio: 16 / 10 !important;
+    height: auto !important;
+    min-height: 112px !important;
+    padding: 8px 9px !important;
+    border-radius: 14px !important;
+    gap: 2px !important;
+  }
+  html.us-app body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode .dk-ep-n,
+  html body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode .dk-ep-n {
+    font-size: 26px !important;
+    top: 4px !important;
+    inset-inline-end: 7px !important;
+  }
+  html.us-app body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode .dk-ep-name,
+  html body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode .dk-ep-name,
+  html.us-app body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode strong,
+  html body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode strong {
+    font-size: 12px !important;
+    line-height: 1.24 !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    white-space: normal !important;
+    overflow: hidden !important;
+  }
+  html.us-app body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode .dk-ep-sub,
+  html body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode .dk-ep-sub {
+    font-size: 10px !important;
+    gap: 4px !important;
+  }
+  html.us-app body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode .dk-ep-sub small,
+  html body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode .dk-ep-sub small {
+    font-size: 10px !important;
+  }
+
+  /* 3. MOVIES & SERIES POSTER CARDS: REMOVE FAVORITE STAR + FULL-WIDTH GLEAMING CHAMPAGNE GOLD TITLE */
+  html.us-app body.ph .poster-card .favorite-action,
+  html body.ph .poster-card .favorite-action {
+    display: none !important;
+  }
+  html.us-app body.ph .poster-card .poster-copy,
+  html body.ph .poster-card .poster-copy {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    padding: 10px 8px 11px !important;
+    gap: 0 !important;
+    box-sizing: border-box !important;
+  }
+  html.us-app body.ph .poster-card .poster-copy .item-title,
+  html body.ph .poster-card .poster-copy .item-title {
+    width: 100% !important;
+    max-width: 100% !important;
+    text-align: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    line-height: 1.28 !important;
+    letter-spacing: -0.01em !important;
+    background: linear-gradient(180deg, #fffdf5 0%, #f5dfae 52%, #d4a64c 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.55)) !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    white-space: normal !important;
+  }
+}

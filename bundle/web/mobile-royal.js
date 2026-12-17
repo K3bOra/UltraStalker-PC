@@ -1971,3 +1971,292 @@
   document.addEventListener("touchstart", unlockScrollIfIdle, { passive: true });
   window.addEventListener("hashchange", unlockScrollIfIdle);
 })();
+
+/* === v17 2-COL EPISODES + CHAMPAGNE TITLES + ACCURATE BACKDROP COLOR SAMPLER === */
+(function () {
+  const CSS_V17 = `
+/* ============================================================================
+   ULTRASTALKER MOBILE v17 — 2-COLUMN COMPACT EPISODES + TRANSPARENT ADAPTIVE
+   EPISODE CONTAINER + CLEAN CHAMPAGNE-GOLD FULL-WIDTH POSTER TITLES (NO STAR!)
+   ============================================================================ */
+@layer cinema {
+  /* 1. EPISODES CONTAINER: TRANSPARENT FROSTED GLASS THAT ADOPTS BACKDROP COLOR (NO GREEN BOX!) */
+  html.us-app body.ph #seasonsStage #seriesOverview.episodes-mode,
+  html body.ph #seasonsStage #seriesOverview.episodes-mode {
+    background: rgba(255, 255, 255, 0.06) !important;
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 20px !important;
+    padding: 12px 11px 14px !important;
+    backdrop-filter: blur(16px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  }
+
+  /* 2. EPISODES GRID: COMPACT 2-COLUMN SIDE-BY-SIDE CINEMA CARDS */
+  html.us-app body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episodes-grid,
+  html body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episodes-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    width: 100% !important;
+    justify-items: stretch !important;
+    align-items: stretch !important;
+  }
+  html.us-app body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode,
+  html body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    aspect-ratio: 16 / 10 !important;
+    height: auto !important;
+    min-height: 112px !important;
+    padding: 8px 9px !important;
+    border-radius: 14px !important;
+    gap: 2px !important;
+  }
+  html.us-app body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode .dk-ep-n,
+  html body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode .dk-ep-n {
+    font-size: 26px !important;
+    top: 4px !important;
+    inset-inline-end: 7px !important;
+  }
+  html.us-app body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode .dk-ep-name,
+  html body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode .dk-ep-name,
+  html.us-app body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode strong,
+  html body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode strong {
+    font-size: 12px !important;
+    line-height: 1.24 !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    white-space: normal !important;
+    overflow: hidden !important;
+  }
+  html.us-app body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode .dk-ep-sub,
+  html body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode .dk-ep-sub {
+    font-size: 10px !important;
+    gap: 4px !important;
+  }
+  html.us-app body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode .dk-ep-sub small,
+  html body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode .dk-ep-sub small {
+    font-size: 10px !important;
+  }
+
+  /* 3. MOVIES & SERIES POSTER CARDS: REMOVE FAVORITE STAR + FULL-WIDTH GLEAMING CHAMPAGNE GOLD TITLE */
+  html.us-app body.ph .poster-card .favorite-action,
+  html body.ph .poster-card .favorite-action {
+    display: none !important;
+  }
+  html.us-app body.ph .poster-card .poster-copy,
+  html body.ph .poster-card .poster-copy {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    padding: 10px 8px 11px !important;
+    gap: 0 !important;
+    box-sizing: border-box !important;
+  }
+  html.us-app body.ph .poster-card .poster-copy .item-title,
+  html body.ph .poster-card .poster-copy .item-title {
+    width: 100% !important;
+    max-width: 100% !important;
+    text-align: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    line-height: 1.28 !important;
+    letter-spacing: -0.01em !important;
+    background: linear-gradient(180deg, #fffdf5 0%, #f5dfae 52%, #d4a64c 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.55)) !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    white-space: normal !important;
+  }
+}
+`;
+  function ensureLastV17() {
+    const head = document.head || document.documentElement;
+    if (!head) return;
+    let el = document.getElementById("usMobFinalV17");
+    if (!el) {
+      el = document.createElement("style");
+      el.id = "usMobFinalV17";
+      el.textContent = CSS_V17;
+    }
+    if (head.lastElementChild !== el) head.appendChild(el);
+  }
+  ensureLastV17();
+  document.addEventListener("DOMContentLoaded", ensureLastV17);
+  window.addEventListener("load", ensureLastV17);
+  setTimeout(ensureLastV17, 700);
+
+  // Accurate Adaptive Backdrop Palette Sampler v17:
+  // - Resets immediately when switching items so previous title's color NEVER bleeds over
+  // - Samples upper 80% hero area with perceptual vibrancy weighting
+  // - Falls back cleanly to poster image if provider backdrop blocks CORS
+  function rgbToHsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    let h = 0, s = 0, l = (max + min) / 2;
+    if (max !== min) {
+      const d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+      else if (max === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h /= 6;
+    }
+    return [Math.round(h * 360), Math.round(s * 100), Math.round(l * 100)];
+  }
+  function hslToRgb(h, s, l) {
+    h /= 360; s /= 100; l /= 100;
+    if (s === 0) { const v = Math.round(l * 255); return [v, v, v]; }
+    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+    const p = 2 * l - q;
+    const f = (t) => {
+      if (t < 0) t += 1; if (t > 1) t -= 1;
+      if (t < 1/6) return p + (q - p) * 6 * t;
+      if (t < 1/2) return q;
+      if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+      return p;
+    };
+    return [Math.round(f(h + 1/3) * 255), Math.round(f(h) * 255), Math.round(f(h - 1/3) * 255)];
+  }
+  function extractAccuratePalette(img) {
+    try {
+      const cv = document.createElement("canvas");
+      cv.width = 48; cv.height = 28;
+      const ctx = cv.getContext("2d", { willReadFrequently: true });
+      if (!ctx) return null;
+      ctx.drawImage(img, 0, 0, 48, 28);
+      const data = ctx.getImageData(0, 0, 48, 24).data;
+      const buckets = Array.from({ length: 18 }, () => ({ w: 0, hSin: 0, hCos: 0, sSum: 0 }));
+      let fbR = 0, fbG = 0, fbB = 0, fbW = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        if (data[i + 3] < 180) continue;
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        const max = Math.max(r, g, b), min = Math.min(r, g, b);
+        if (max < 18 || min > 240) continue;
+        const [h, s, l] = rgbToHsl(r, g, b);
+        fbR += r; fbG += g; fbB += b; fbW += 1;
+        if (s < 16 || l < 12 || l > 86) continue;
+        // Down-weight muddy skin/brown hues slightly unless dominant so sky/neon/suit colors shine
+        const isMuddyBrown = (h >= 18 && h <= 46 && s < 48 && l < 52);
+        const lBoost = Math.max(0.25, 1 - Math.abs(l - 46) / 48);
+        const w = Math.pow(s / 100, 1.6) * lBoost * (isMuddyBrown ? 0.55 : 1.0);
+        const bi = Math.floor(h / 20) % 18;
+        const rad = (h * Math.PI) / 180;
+        buckets[bi].w += w;
+        buckets[bi].hSin += Math.sin(rad) * w;
+        buckets[bi].hCos += Math.cos(rad) * w;
+        buckets[bi].sSum += s * w;
+      }
+      const ranked = buckets
+        .map((b, i) => ({ w: b.w, h: b.w ? (Math.round((Math.atan2(b.hSin, b.hCos) * 180) / Math.PI) + 360) % 360 : i * 20, s: b.w ? Math.round(b.sSum / b.w) : 0 }))
+        .filter((b) => b.w > 0)
+        .sort((a, b) => b.w - a.w);
+      let h1 = 210, s1 = 16, h2 = 210, s2 = 18;
+      if (ranked.length) {
+        h1 = ranked[0].h; s1 = ranked[0].s;
+        const sec = ranked.find((b) => Math.min(Math.abs(b.h - h1), 360 - Math.abs(b.h - h1)) >= 42 && b.w >= ranked[0].w * 0.28) || ranked[0];
+        h2 = sec.h; s2 = sec.s;
+      } else if (fbW > 0) {
+        const [fh, fs] = rgbToHsl(fbR / fbW, fbG / fbW, fbB / fbW);
+        h1 = h2 = fh; s1 = s2 = Math.min(fs, 28);
+      } else return null;
+      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      const baseSat = s1 < 14 ? 14 : clamp(Math.round(s1 * 0.72), 30, 54);
+      const deepSat = s1 < 14 ? 10 : clamp(baseSat - 6, 22, 46);
+      const glowSat = s2 < 14 ? 18 : clamp(Math.round(s2 * 0.85), 38, 66);
+      const scrimRgb = hslToRgb(h1, clamp(baseSat - 4, 24, 50), 11);
+      return {
+        bg: `hsl(${h1}, ${baseSat}%, 13%)`,
+        bgDeep: `hsl(${h1}, ${deepSat}%, 7%)`,
+        glow: `hsla(${h2}, ${glowSat}%, 34%, 0.48)`,
+        scrimRgb: `${scrimRgb[0]}, ${scrimRgb[1]}, ${scrimRgb[2]}`,
+      };
+    } catch (_) { return null; }
+  }
+
+  let v17Token = 0;
+  let v17LastUrl = "";
+  function applyV17Pal(pal) {
+    const root = document.documentElement;
+    if (!pal) {
+      root.classList.remove("us-adaptive-detail");
+      document.body.classList.remove("us-adaptive-detail");
+      ["--us-adapt-bg", "--us-adapt-bg-deep", "--us-adapt-glow", "--us-adapt-scrim-rgb"].forEach((k) => root.style.removeProperty(k));
+      return;
+    }
+    root.style.setProperty("--us-adapt-bg", pal.bg, "important");
+    root.style.setProperty("--us-adapt-bg-deep", pal.bgDeep, "important");
+    root.style.setProperty("--us-adapt-glow", pal.glow, "important");
+    root.style.setProperty("--us-adapt-scrim-rgb", pal.scrimRgb, "important");
+    root.classList.add("us-adaptive-detail");
+    document.body.classList.add("us-adaptive-detail");
+  }
+
+  function probeUrls(urls, tok) {
+    const list = urls.filter((u) => u && !u.startsWith("data:") && !/placeholder|poster-movie|poster-series/.test(u));
+    if (!list.length) return;
+    let idx = 0;
+    function next() {
+      if (tok !== v17Token || idx >= list.length) return;
+      const raw = list[idx++];
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = function () {
+        if (tok !== v17Token) return;
+        const pal = extractAccuratePalette(img);
+        if (pal) applyV17Pal(pal);
+        else next();
+      };
+      img.onerror = next;
+      img.src = raw.replace(/\/t\/p\/(original|w1280|w780|w500)\//, "/t/p/w300/");
+    }
+    next();
+  }
+
+  function refreshV17Tint() {
+    if (!document.body || !document.body.classList.contains("ph")) return;
+    const ms = document.getElementById("movieStage");
+    const ss = document.getElementById("seasonsStage");
+    const mOpen = !!(ms && !ms.classList.contains("hidden"));
+    const sOpen = !!(ss && !ss.classList.contains("hidden"));
+    if (!mOpen && !sOpen) {
+      v17LastUrl = "";
+      v17Token++;
+      applyV17Pal(null);
+      return;
+    }
+    const bg = document.getElementById(mOpen ? "movieBackdrop" : "seriesBackdrop");
+    const poster = document.getElementById(mOpen ? "moviePoster" : "seriesPoster");
+    const key = (bg ? bg.src : "") + "|" + (poster ? poster.src : "");
+    if (!key || key === v17LastUrl) return;
+    v17LastUrl = key;
+    const tok = ++v17Token;
+    applyV17Pal(null);
+    probeUrls([bg && bg.src, poster && poster.src], tok);
+  }
+
+  function bootV17() {
+    const mo = new MutationObserver(() => setTimeout(refreshV17Tint, 40));
+    ["movieStage", "seasonsStage", "movieBackdrop", "seriesBackdrop", "moviePoster", "seriesPoster"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) mo.observe(el, { attributes: true, attributeFilter: ["class", "src", "data-backdrop-state"] });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootV17);
+  else bootV17();
+})();
