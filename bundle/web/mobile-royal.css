@@ -3075,3 +3075,130 @@ html.us-app body.ph .series-cinematic .dk-person small {
     background: rgba(var(--us-adapt-scrim-rgb, 11, 31, 25), 0.90) !important;
   }
 }
+
+/* ============================================================================
+   ULTRASTALKER MOBILE v19 — 2-ROW CINEMA PLAYER BAR (PROGRESS ABOVE BUTTONS!)
+   + CRISP BOTTOM POSTER CAPSULES ABOVE GRADIENT + FULL-TOP BACKDROP BLEED
+   ============================================================================ */
+@layer cinema {
+  /* 1. MOBILE VIDEO PLAYER (.usp-bar): CLEAN 2-ROW LAYOUT — PROGRESS BAR ON TOP, ALL BUTTONS BELOW! */
+  html body.ph .usp .usp-bar,
+  html.us-app body.ph .usp .usp-bar {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    padding: 22px 10px 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+  html body.ph .usp .usp-bar .usp-seek,
+  html.us-app body.ph .usp .usp-bar .usp-seek {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 2px !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    box-sizing: border-box !important;
+  }
+  html body.ph .usp .usp-bar .usp-seek input,
+  html.us-app body.ph .usp .usp-bar .usp-seek input {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  html body.ph .usp .usp-bar .usp-row,
+  html.us-app body.ph .usp .usp-bar .usp-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 4px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    flex-wrap: nowrap !important;
+    overflow: visible !important;
+  }
+  html body.ph .usp .usp-bar .usp-row .sp,
+  html.us-app body.ph .usp .usp-bar .usp-row .sp {
+    flex: 1 1 4px !important;
+    min-width: 2px !important;
+  }
+  html body.ph .usp .usp-bar .usp-ic,
+  html.us-app body.ph .usp .usp-bar .usp-ic {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    padding: 0 !important;
+    flex: 0 0 auto !important;
+  }
+  html body.ph .usp .usp-bar .usp-ic svg,
+  html.us-app body.ph .usp .usp-bar .usp-ic svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+  html body.ph .usp .usp-bar .usp-ic.pp,
+  html.us-app body.ph .usp .usp-bar .usp-ic.pp {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+  }
+  html body.ph .usp .usp-bar .usp-ic.skip-back svg,
+  html body.ph .usp .usp-bar .usp-ic.skip-forward svg,
+  html.us-app body.ph .usp .usp-bar .usp-ic.skip-back svg,
+  html.us-app body.ph .usp .usp-bar .usp-ic.skip-forward svg {
+    width: 22px !important;
+    height: 22px !important;
+  }
+
+  /* 2. BOTTOM POSTER CAPSULES (1 Season / Runtime & 12+): BRIGHT & CRISP ABOVE GRADIENT! */
+  html.us-app body.ph .poster-frame :is(.usc-cap-bl, .usc-cap-br),
+  html body.ph .poster-frame :is(.usc-cap-bl, .usc-cap-br) {
+    position: absolute !important;
+    z-index: 35 !important;
+    bottom: 10px !important;
+    opacity: 1 !important;
+    background: rgba(8, 22, 17, 0.80) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.30) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-weight: 700 !important;
+    backdrop-filter: blur(12px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+  }
+  html.us-app body.ph .poster-frame :is(.usc-cap-bl, .usc-cap-br) svg,
+  html body.ph .poster-frame :is(.usc-cap-bl, .usc-cap-br) svg {
+    color: #f3dcab !important;
+    stroke: #f3dcab !important;
+    opacity: 1 !important;
+  }
+  html.us-app body.ph .poster-frame .usc-cap-age,
+  html body.ph .poster-frame .usc-cap-age {
+    color: #fff6dc !important;
+    -webkit-text-fill-color: #fff6dc !important;
+    border-color: rgba(243, 220, 171, 0.45) !important;
+  }
+
+  /* 3. STRETCH HERO BACKDROP ALL THE WAY INTO TOP SAFE-AREA BEHIND iPHONE CLOCK! */
+  html body.ph.us-detail-open .series-cinematic .series-backdrop,
+  html.us-app body.ph.us-detail-open .series-cinematic .series-backdrop {
+    top: calc(-1 * env(safe-area-inset-top, 0px)) !important;
+    height: calc(64vh + env(safe-area-inset-top, 0px)) !important;
+  }
+  html body.ph.us-detail-open .series-cinematic .series-backdrop-shade,
+  html.us-app body.ph.us-detail-open .series-cinematic .series-backdrop-shade {
+    top: calc(-1 * env(safe-area-inset-top, 0px)) !important;
+    height: calc(64vh + 48px + env(safe-area-inset-top, 0px)) !important;
+  }
+  html.us-adaptive-detail,
+  html.us-adaptive-detail:has(body.ph) {
+    background-color: var(--us-adapt-top, var(--us-adapt-bg, #0d241d)) !important;
+  }
+}

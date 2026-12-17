@@ -2375,3 +2375,229 @@
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style", "data-us-theme"] });
   setTimeout(forceRepaintThemeColor, 150);
 })();
+
+/* === v19 2-ROW PLAYER + BRIGHT POSTER BADGES + CLEAR PALETTE ICON + TOP-EDGE STATUS BAR === */
+(function () {
+  const CSS_V19 = `
+/* ============================================================================
+   ULTRASTALKER MOBILE v19 — 2-ROW CINEMA PLAYER BAR (PROGRESS ABOVE BUTTONS!)
+   + CRISP BOTTOM POSTER CAPSULES ABOVE GRADIENT + FULL-TOP BACKDROP BLEED
+   ============================================================================ */
+@layer cinema {
+  /* 1. MOBILE VIDEO PLAYER (.usp-bar): CLEAN 2-ROW LAYOUT — PROGRESS BAR ON TOP, ALL BUTTONS BELOW! */
+  html body.ph .usp .usp-bar,
+  html.us-app body.ph .usp .usp-bar {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    padding: 22px 10px 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+  html body.ph .usp .usp-bar .usp-seek,
+  html.us-app body.ph .usp .usp-bar .usp-seek {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 2px !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    box-sizing: border-box !important;
+  }
+  html body.ph .usp .usp-bar .usp-seek input,
+  html.us-app body.ph .usp .usp-bar .usp-seek input {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  html body.ph .usp .usp-bar .usp-row,
+  html.us-app body.ph .usp .usp-bar .usp-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 4px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    flex-wrap: nowrap !important;
+    overflow: visible !important;
+  }
+  html body.ph .usp .usp-bar .usp-row .sp,
+  html.us-app body.ph .usp .usp-bar .usp-row .sp {
+    flex: 1 1 4px !important;
+    min-width: 2px !important;
+  }
+  html body.ph .usp .usp-bar .usp-ic,
+  html.us-app body.ph .usp .usp-bar .usp-ic {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    padding: 0 !important;
+    flex: 0 0 auto !important;
+  }
+  html body.ph .usp .usp-bar .usp-ic svg,
+  html.us-app body.ph .usp .usp-bar .usp-ic svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+  html body.ph .usp .usp-bar .usp-ic.pp,
+  html.us-app body.ph .usp .usp-bar .usp-ic.pp {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+  }
+  html body.ph .usp .usp-bar .usp-ic.skip-back svg,
+  html body.ph .usp .usp-bar .usp-ic.skip-forward svg,
+  html.us-app body.ph .usp .usp-bar .usp-ic.skip-back svg,
+  html.us-app body.ph .usp .usp-bar .usp-ic.skip-forward svg {
+    width: 22px !important;
+    height: 22px !important;
+  }
+
+  /* 2. BOTTOM POSTER CAPSULES (1 Season / Runtime & 12+): BRIGHT & CRISP ABOVE GRADIENT! */
+  html.us-app body.ph .poster-frame :is(.usc-cap-bl, .usc-cap-br),
+  html body.ph .poster-frame :is(.usc-cap-bl, .usc-cap-br) {
+    position: absolute !important;
+    z-index: 35 !important;
+    bottom: 10px !important;
+    opacity: 1 !important;
+    background: rgba(8, 22, 17, 0.80) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.30) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-weight: 700 !important;
+    backdrop-filter: blur(12px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+  }
+  html.us-app body.ph .poster-frame :is(.usc-cap-bl, .usc-cap-br) svg,
+  html body.ph .poster-frame :is(.usc-cap-bl, .usc-cap-br) svg {
+    color: #f3dcab !important;
+    stroke: #f3dcab !important;
+    opacity: 1 !important;
+  }
+  html.us-app body.ph .poster-frame .usc-cap-age,
+  html body.ph .poster-frame .usc-cap-age {
+    color: #fff6dc !important;
+    -webkit-text-fill-color: #fff6dc !important;
+    border-color: rgba(243, 220, 171, 0.45) !important;
+  }
+
+  /* 3. STRETCH HERO BACKDROP ALL THE WAY INTO TOP SAFE-AREA BEHIND iPHONE CLOCK! */
+  html body.ph.us-detail-open .series-cinematic .series-backdrop,
+  html.us-app body.ph.us-detail-open .series-cinematic .series-backdrop {
+    top: calc(-1 * env(safe-area-inset-top, 0px)) !important;
+    height: calc(64vh + env(safe-area-inset-top, 0px)) !important;
+  }
+  html body.ph.us-detail-open .series-cinematic .series-backdrop-shade,
+  html.us-app body.ph.us-detail-open .series-cinematic .series-backdrop-shade {
+    top: calc(-1 * env(safe-area-inset-top, 0px)) !important;
+    height: calc(64vh + 48px + env(safe-area-inset-top, 0px)) !important;
+  }
+  html.us-adaptive-detail,
+  html.us-adaptive-detail:has(body.ph) {
+    background-color: var(--us-adapt-top, var(--us-adapt-bg, #0d241d)) !important;
+  }
+}
+`;
+  function ensureLastV19() {
+    const head = document.head || document.documentElement;
+    if (!head) return;
+    let el = document.getElementById("usMobFinalV19");
+    if (!el) {
+      el = document.createElement("style");
+      el.id = "usMobFinalV19";
+      el.textContent = CSS_V19;
+    }
+    if (head.lastElementChild !== el) head.appendChild(el);
+  }
+  ensureLastV19();
+  document.addEventListener("DOMContentLoaded", ensureLastV19);
+  window.addEventListener("load", ensureLastV19);
+  setTimeout(ensureLastV19, 800);
+
+  // Upgrade theme switcher button icon to a crystal-clear Artist Palette icon
+  const PALETTE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.3a2.2 2.2 0 0 0 1.6-3.7 2.2 2.2 0 0 1 1.6-3.7H18a3 3 0 0 0 3-3A7.6 7.6 0 0 0 12 3Z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="10.2" cy="7.8" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="7.8" r="1.1" fill="currentColor" stroke="none"/><circle cx="16.8" cy="11" r="1.1" fill="currentColor" stroke="none"/></svg>';
+  function upgradeThemeIcon() {
+    document.querySelectorAll(".us-mob-theme-btn").forEach((btn) => {
+      if (btn.dataset.v19Icon === "1") return;
+      btn.dataset.v19Icon = "1";
+      btn.innerHTML = PALETTE_ICON;
+    });
+  }
+  upgradeThemeIcon();
+  document.addEventListener("DOMContentLoaded", upgradeThemeIcon);
+  setTimeout(upgradeThemeIcon, 350);
+  setTimeout(upgradeThemeIcon, 1200);
+
+  // Sample exact TOP-EDGE color of the active backdrop so Safari's status bar matches the top of the photo!
+  let lastTopSrc = "";
+  function setMetaColor(hex) {
+    const head = document.head || document.documentElement;
+    if (!head || !hex) return;
+    document.documentElement.style.setProperty("--us-adapt-top", hex, "important");
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.remove());
+    const m = document.createElement("meta");
+    m.name = "theme-color";
+    m.content = hex;
+    head.appendChild(m);
+  }
+  function sampleTopEdge(url) {
+    if (!url || url === lastTopSrc || url.startsWith("data:") || /placeholder|poster-/.test(url)) return;
+    lastTopSrc = url;
+    const im = new Image();
+    im.crossOrigin = "anonymous";
+    im.onload = function () {
+      if (url !== lastTopSrc) return;
+      try {
+        const cv = document.createElement("canvas");
+        cv.width = 24; cv.height = 6;
+        const ctx = cv.getContext("2d", { willReadFrequently: true });
+        if (!ctx) return;
+        ctx.drawImage(im, 0, 0, im.naturalWidth, Math.max(8, Math.round(im.naturalHeight * 0.16)), 0, 0, 24, 6);
+        const d = ctx.getImageData(0, 0, 24, 6).data;
+        let r = 0, g = 0, b = 0, c = 0;
+        for (let i = 0; i < d.length; i += 4) {
+          if (d[i + 3] < 160) continue;
+          r += d[i]; g += d[i + 1]; b += d[i + 2]; c++;
+        }
+        if (!c) return;
+        const hex = "#" + [r / c, g / c, b / c]
+          .map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0"))
+          .join("");
+        setMetaColor(hex);
+      } catch (_) {}
+    };
+    im.src = url.replace(/\/t\/p\/(original|w1280|w780|w500)\//, "/t/p/w300/");
+  }
+  function syncTopEdge() {
+    if (!document.body || !document.body.classList.contains("ph")) return;
+    const ms = document.getElementById("movieStage");
+    const ss = document.getElementById("seasonsStage");
+    const mOpen = !!(ms && !ms.classList.contains("hidden"));
+    const sOpen = !!(ss && !ss.classList.contains("hidden"));
+    if (!mOpen && !sOpen) {
+      lastTopSrc = "";
+      document.documentElement.style.removeProperty("--us-adapt-top");
+      return;
+    }
+    const bg = document.getElementById(mOpen ? "movieBackdrop" : "seriesBackdrop");
+    if (bg && bg.src) sampleTopEdge(bg.src);
+  }
+  function bootV19() {
+    syncTopEdge();
+    const mo = new MutationObserver(() => setTimeout(syncTopEdge, 50));
+    ["movieStage", "seasonsStage", "movieBackdrop", "seriesBackdrop"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) mo.observe(el, { attributes: true, attributeFilter: ["class", "src", "data-backdrop-state"] });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootV19);
+  else bootV19();
+})();
