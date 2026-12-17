@@ -2601,3 +2601,114 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootV19);
   else bootV19();
 })();
+
+/* === v20 FULL 1-COLUMN MOBILE FIT FOR ALL sources.html PANELS === */
+(function () {
+  const CSS_V20 = `
+/* ============================================================================
+   ULTRASTALKER MOBILE v20 — COMPLETE 1-COLUMN MOBILE FIT FOR ALL sources.html PANELS
+   Fixes .us-srv-body, .us-srv-manage, .backup-grid, .connection-form, .connection-tabs
+   ============================================================================ */
+@layer cinema {
+  html.us-app body.ph.us-srv-page .us-srv-body,
+  html body.ph.us-srv-page .us-srv-body,
+  html.us-app body.ph .us-srv-body,
+  html.us-app body.ph.us-srv-page .us-srv-manage,
+  html body.ph.us-srv-page .us-srv-manage,
+  html.us-app body.ph .us-srv-manage,
+  html.us-app body.ph.us-srv-page .backup-grid,
+  html body.ph.us-srv-page .backup-grid,
+  html.us-app body.ph .backup-grid,
+  html.us-app body.ph.us-srv-page :is(.connection-form, .manager-grid:not(.hidden)),
+  html body.ph.us-srv-page :is(.connection-form, .manager-grid:not(.hidden)),
+  html.us-app body.ph :is(.connection-form, .manager-grid:not(.hidden)) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    gap: 14px !important;
+    box-sizing: border-box !important;
+  }
+
+  html.us-app body.ph.us-srv-page :is(.us-srv-manage, .backup-grid, .connection-form, .manager-grid) > *,
+  html body.ph.us-srv-page :is(.us-srv-manage, .backup-grid, .connection-form, .manager-grid) > *,
+  html.us-app body.ph :is(.us-srv-manage, .backup-grid, .connection-form, .manager-grid) > * {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Segmented Tabs (Stalker Portal / Xtream / M3U) in Add Connection & Manage Servers */
+  html.us-app body.ph.us-srv-page .connection-tabs,
+  html body.ph.us-srv-page .connection-tabs,
+  html.us-app body.ph .connection-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    gap: 6px !important;
+    padding: 4px !important;
+    box-sizing: border-box !important;
+  }
+  html.us-app body.ph.us-srv-page .connection-tabs .connection-tab,
+  html body.ph.us-srv-page .connection-tabs .connection-tab,
+  html.us-app body.ph .connection-tabs .connection-tab {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 9px 6px !important;
+    font-size: 13px !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Full-width clean inputs, buttons & backup cards on mobile */
+  html.us-app body.ph.us-srv-page :is(.backup-card, .us-srv-list, .us-srv-empty, .us-srv-detail),
+  html body.ph.us-srv-page :is(.backup-card, .us-srv-list, .us-srv-empty, .us-srv-detail),
+  html.us-app body.ph :is(.backup-card, .us-srv-list, .us-srv-empty, .us-srv-detail) {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 16px 14px !important;
+    box-sizing: border-box !important;
+    overflow-wrap: break-word !important;
+  }
+  html.us-app body.ph.us-srv-page .connection-form :is(input, select, textarea, button),
+  html body.ph.us-srv-page .connection-form :is(input, select, textarea, button),
+  html.us-app body.ph.us-srv-page .connection-actions :is(button, a),
+  html body.ph.us-srv-page .connection-actions :is(button, a) {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  html.us-app body.ph.us-srv-page .backup-card code,
+  html body.ph.us-srv-page .backup-card code {
+    max-width: 100% !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    white-space: normal !important;
+  }
+}
+`;
+  function ensureLastV20() {
+    const head = document.head || document.documentElement;
+    if (!head) return;
+    let el = document.getElementById("usMobFinalV20");
+    if (!el) {
+      el = document.createElement("style");
+      el.id = "usMobFinalV20";
+      el.textContent = CSS_V20;
+    }
+    if (head.lastElementChild !== el) head.appendChild(el);
+  }
+  ensureLastV20();
+  document.addEventListener("DOMContentLoaded", ensureLastV20);
+  window.addEventListener("load", ensureLastV20);
+  setTimeout(ensureLastV20, 850);
+})();
