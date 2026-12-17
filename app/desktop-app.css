@@ -1166,7 +1166,7 @@ html.us-app[data-us-theme="sapphire"] {
     transition: transform .18s ease, border-color .18s ease, background .18s ease !important;
   }
   html.us-app body.dk-tv-mode #browseItems .live-card:hover {
-    transform: translateY(-2px) !important;
+    transform: none !important;
     border-color: var(--us-rim-gold) !important;
   }
 
@@ -2616,7 +2616,7 @@ html.lang-ar .us-home-copy h2 img { object-position: right; }
     transition: transform .16s ease, border-color .16s ease, background .16s ease !important;
   }
   html.us-app body.desk #dkWelcome .dk-src:hover {
-    transform: translateY(-2px);
+    transform: none;
     border-color: rgba(234, 207, 154, .52) !important;
     background: color-mix(in srgb, var(--us-surface-2) 86%, transparent) !important;
   }
@@ -3438,7 +3438,7 @@ html.us-app body.desk :is(#movieStage, #seasonsStage) :is(#backMovieItems, #back
   transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease !important;
 }
 .us-home-watch:hover .us-home-poster {
-  transform: translateY(-2px);
+  transform: none;
 }
 .us-home-watch.is-featured .us-home-poster {
   border-color: rgba(234, 207, 154, .88) !important;
@@ -4324,7 +4324,7 @@ html.us-app #searchStage .search-gateway-card:not(#_):not(#__):hover {
   background: linear-gradient(145deg, rgba(34, 86, 72, 0.86), rgba(18, 52, 43, 0.94)) !important;
   border-color: rgba(234, 207, 154, 0.68) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 22px 44px -22px rgba(0, 0, 0, 0.75) !important;
-  transform: translateY(-2px) !important;
+  transform: none !important;
   filter: none !important;
 }
 html.us-app #searchStage .search-gateway-label {
@@ -4680,7 +4680,7 @@ html.us-app dialog.us-pal .us-pal-foot kbd {
   html.us-app #searchStage .search-gateway-card:not(#_):not(#__):hover {
     background: linear-gradient(145deg, rgba(36, 92, 77, 0.88), rgba(20, 56, 47, 0.94)) !important;
     border-color: rgba(234, 207, 154, 0.72) !important;
-    transform: translateY(-2px) !important;
+    transform: none !important;
   }
 
   /* 4) SEARCH / LOCAL POSTER & GROUP CARDS */
@@ -6937,7 +6937,7 @@ html.us-app dialog.us-pal .us-pal-foot kbd {
     box-shadow: 0 12px 28px -10px rgba(224, 183, 101, 0.55) !important;
   }
   html.us-app .us-onboard-btn-primary:hover {
-    transform: translateY(-2px) !important;
+    transform: none !important;
     box-shadow: 0 18px 34px -10px rgba(234, 207, 154, 0.72) !important;
   }
   html.us-app .us-onboard-btn-ghost {
@@ -6946,7 +6946,7 @@ html.us-app dialog.us-pal .us-pal-foot kbd {
     border: 1px solid rgba(234, 207, 154, 0.36) !important;
   }
   html.us-app .us-onboard-btn-ghost:hover {
-    transform: translateY(-2px) !important;
+    transform: none !important;
     background: rgba(24, 66, 54, 0.88) !important;
     border-color: rgba(234, 207, 154, 0.72) !important;
   }
@@ -7390,7 +7390,7 @@ html.us-app dialog.us-pal .us-pal-foot kbd {
   }
   html.us-app body.desk .dk-side.dk-drawer .us-dt-btn:hover {
     border-color: rgba(234, 207, 154, 0.52) !important;
-    transform: translateY(-2px) !important;
+    transform: none !important;
   }
   html.us-app body.desk .dk-side.dk-drawer .us-dt-btn.on {
     border-color: rgba(234, 207, 154, 0.82) !important;
@@ -7793,7 +7793,7 @@ html.us-app dialog.us-pal .us-pal-foot kbd {
     transition: transform .18s ease, filter .18s ease, box-shadow .18s ease !important;
   }
   html.us-app body.desk #dkWelcome.us-hub-royal .us-la-primary:hover {
-    transform: translateY(-2px) !important;
+    transform: none !important;
     filter: brightness(1.06) !important;
   }
   html.us-app body.desk #dkWelcome.us-hub-royal .us-la-primary svg {
@@ -8733,7 +8733,7 @@ html.us-app dialog.us-pal .us-pal-foot kbd {
     transition: transform .16s ease, filter .16s ease !important;
   }
   html.us-app body.us-srv-page #usSrv :is(.btn.green, .us-rkeys-save):not(#_):not(#__):hover:not(:disabled) {
-    transform: translateY(-2px) !important;
+    transform: none !important;
     filter: brightness(1.06) !important;
   }
   html.us-app body.us-srv-page #usSrv .btn:not(.green):not(.danger):not(#_):not(#__) {
@@ -10032,6 +10032,32 @@ html.us-app dialog.us-pal .us-pal-foot kbd {
   /* Instant favorite star visibility (no scale/fade transition) */
   html.us-app body.desk :is(#browseItems, #favoritesResults, #searchResults, #localResults) .poster-card .poster-frame .favorite-action:not(#_):not(#__):not(#___):not(#____) {
     transition: none !important;
+    box-shadow: none !important;
+  }
+}
+/* === ZERO HOVER ANIMATION ON PORTALS HUB, LIVE TV CHANNELS & CATEGORIES === */
+@layer cinema {
+  /* Portals list cards (.dk-src), Home cards & quick tiles */
+  html.us-app body.desk #dkWelcome :is(.dk-src, .dk-src .dk-src-arrow, .us-dq-pill, .dk-ptabs > button):not(#_):not(#__):not(#___),
+  html.us-app body.desk #dkWelcome :is(.dk-src, .dk-src .dk-src-arrow, .us-dq-pill, .dk-ptabs > button):not(#_):not(#__):not(#___):is(:hover, :focus-visible),
+  html.us-app body.desk :is(.us-source-section, .us-dock-tile, .us-home-watch, .us-home-watch .us-home-poster, .us-home-live-item):not(#_):not(#__):not(#___),
+  html.us-app body.desk :is(.us-source-section, .us-dock-tile, .us-home-watch, .us-home-watch .us-home-poster, .us-home-live-item):not(#_):not(#__):not(#___):is(:hover, :focus-visible) {
+    transform: none !important;
+    transition: none !important;
+  }
+  html.us-app body.desk #dkWelcome .dk-sources .dk-src:not(#_):not(#__):not(#___):is(:hover, :focus-visible) {
+    border-color: rgba(234, 207, 154, 0.78) !important;
+    box-shadow: none !important;
+  }
+
+  /* Live TV channels (.live-card), Categories sidebar (.dk-tvc-list button) & Category cards (.category) */
+  html.us-app body.desk :is(#browseItems .live-card, #favoritesResults .live-card, #dkTvCats .dk-tvc-list button, #browseCategories .category):not(#_):not(#__):not(#___),
+  html.us-app body.desk :is(#browseItems .live-card, #favoritesResults .live-card, #dkTvCats .dk-tvc-list button, #browseCategories .category):not(#_):not(#__):not(#___):is(:hover, :focus-visible, .dk-on, .on) {
+    transform: none !important;
+    transition: none !important;
+  }
+  html.us-app body.desk :is(#browseItems .live-card, #favoritesResults .live-card):not(#_):not(#__):not(#___):is(:hover, :focus-visible) {
+    border-color: rgba(234, 207, 154, 0.72) !important;
     box-shadow: none !important;
   }
 }
