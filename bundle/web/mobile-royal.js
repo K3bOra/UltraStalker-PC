@@ -212,3 +212,392 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
+
+/* === v11 GUARANTEED-LAST @layer cinema STYLE INJECTOR === */
+(function () {
+  const CSS_V11 = `
+/* ============================================================================
+   ULTRASTALKER MOBILE v11 — @layer cinema MASTER OVERRIDE
+   Placed inside @layer cinema (highest !important layer in CSS Cascade Level 5)
+   so it GUARANTEES 100% cascade victory over pc-suite.css, windowsGlass, and desktop.css
+   while leaving Windows PC (body.desk) 100% untouched.
+   ============================================================================ */
+@layer cinema {
+  /* 1. TOP-LEFT APP ICON (.ph-brand): ZERO outer box/padding, BIG proud Eagle icon */
+  html body.ph .dk-top .ph-brand,
+  html.us-app body.ph .dk-top .ph-brand {
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  html body.ph .dk-top .ph-brand img,
+  html.us-app body.ph .dk-top .ph-brand img {
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
+    max-width: none !important;
+    max-height: none !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 13px !important;
+    object-fit: cover !important;
+    display: block !important;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45)) !important;
+  }
+
+  /* 2. WELCOME "ADD CONNECTION" (+) GOLD MEDALLION MATCHING MANAGE SERVERS & BACKUP */
+  html body.ph .dk-hero-tools a span,
+  html body.ph .dk-hero-tools a:first-child span,
+  html body.ph .dk-hero-tools button span,
+  html.us-app body.ph .dk-hero-tools a span,
+  html.us-app body.ph .dk-hero-tools a:first-child span,
+  html.us-app body.ph .dk-hero-tools button span {
+    background: #e6c67c linear-gradient(135deg, #f6e1ae 0%, #d8ae5e 100%) !important;
+    background-image: linear-gradient(135deg, #f6e1ae 0%, #d8ae5e 100%) !important;
+    color: #161108 !important;
+    -webkit-text-fill-color: #161108 !important;
+    border: 1px solid rgba(255, 248, 224, 0.55) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 6px 14px -4px rgba(212, 168, 87, 0.45) !important;
+  }
+  html body.ph .dk-hero-tools a span svg,
+  html body.ph .dk-hero-tools a:first-child span svg,
+  html.us-app body.ph .dk-hero-tools a:first-child span svg {
+    color: #161108 !important;
+    stroke: #161108 !important;
+  }
+
+  /* 3. SEASON CARD SKYSCRAPER FIX: COMPACT 2:3 CINEMA POSTER CARDS IN HORIZONTAL ROW */
+  html.us-app body.ph #seasonsStage #seriesSeasonStack,
+  html body.ph #seasonsStage #seriesSeasonStack {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    padding: 6px 2px 12px !important;
+    -webkit-overflow-scrolling: touch !important;
+    grid-template-columns: none !important;
+  }
+  html.us-app body.ph #seasonsStage #seriesSeasonStack .series-season-btn.dk-season,
+  html body.ph #seasonsStage #seriesSeasonStack .series-season-btn.dk-season {
+    flex: 0 0 138px !important;
+    width: 138px !important;
+    min-width: 138px !important;
+    max-width: 138px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: 276px !important;
+    align-self: flex-start !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 0 0 10px !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    background: rgba(255, 255, 255, 0.10) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.20) !important;
+    backdrop-filter: blur(18px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 24px -10px rgba(0, 0, 0, 0.55) !important;
+  }
+  html.us-app body.ph #seasonsStage #seriesSeasonStack .series-season-btn.dk-season.season-selected,
+  html body.ph #seasonsStage #seriesSeasonStack .series-season-btn.dk-season.season-selected {
+    border-color: rgba(245, 220, 165, 0.80) !important;
+    box-shadow: 0 0 0 1px rgba(245, 220, 165, 0.45), 0 12px 26px -10px rgba(212, 168, 87, 0.40) !important;
+  }
+  html.us-app body.ph #seasonsStage #seriesSeasonStack .dk-season-art,
+  html body.ph #seasonsStage #seriesSeasonStack .dk-season-art {
+    position: relative !important;
+    display: block !important;
+    width: 138px !important;
+    height: 204px !important;
+    min-height: 204px !important;
+    max-height: 204px !important;
+    flex: 0 0 204px !important;
+    aspect-ratio: 2 / 3 !important;
+    overflow: hidden !important;
+    margin: 0 0 8px 0 !important;
+    border-radius: 15px 15px 10px 10px !important;
+    background: #10201a !important;
+  }
+  html.us-app body.ph #seasonsStage #seriesSeasonStack .dk-season-image,
+  html body.ph #seasonsStage #seriesSeasonStack .dk-season-image {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center top !important;
+    display: block !important;
+  }
+  html.us-app body.ph #seasonsStage #seriesSeasonStack .dk-season strong,
+  html body.ph #seasonsStage #seriesSeasonStack .dk-season strong {
+    padding: 0 10px !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    color: #fffaf0 !important;
+    -webkit-text-fill-color: #fffaf0 !important;
+    text-align: start !important;
+  }
+  html.us-app body.ph #seasonsStage #seriesSeasonStack .dk-season.season-selected strong,
+  html body.ph #seasonsStage #seriesSeasonStack .dk-season.season-selected strong {
+    color: #f3dcab !important;
+    -webkit-text-fill-color: #f3dcab !important;
+  }
+  html.us-app body.ph #seasonsStage #seriesSeasonStack .dk-season small,
+  html body.ph #seasonsStage #seriesSeasonStack .dk-season small {
+    padding: 2px 10px 0 !important;
+    font-size: 11px !important;
+    color: rgba(244, 240, 232, 0.78) !important;
+    -webkit-text-fill-color: rgba(244, 240, 232, 0.78) !important;
+    text-align: start !important;
+  }
+
+  /* 4. EPISODES GRID: UNIFORM 100% FULL-WIDTH 16:9 CINEMA CARDS (Fixes shrunk Ep 04/05/06!) */
+  html.us-app body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episodes-grid,
+  html body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episodes-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+    width: 100% !important;
+    justify-items: stretch !important;
+    align-items: stretch !important;
+  }
+  html.us-app body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode,
+  html body.ph #seasonsStage #seriesOverview.episodes-mode .inline-episode {
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    justify-self: stretch !important;
+    align-self: stretch !important;
+    box-sizing: border-box !important;
+    aspect-ratio: 16 / 9 !important;
+    height: auto !important;
+    min-height: 176px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    align-items: flex-start !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
+  }
+
+  /* 5. ALL CAPSULES & ACTION PILLS UNIFIED TO EXACT TMDB 8.7 FROSTED GLASS LUXURY */
+  html.us-app body.ph .series-cinematic :is(
+    .series-kicker,
+    .series-chip:not(.dk-year):not(.dk-gold),
+    .favorite-action,
+    .us-trailer,
+    .usi-btn,
+    .usi-info,
+    .detail-back
+  ),
+  html body.ph .series-cinematic :is(
+    .series-kicker,
+    .series-chip:not(.dk-year):not(.dk-gold),
+    .favorite-action,
+    .us-trailer,
+    .usi-btn,
+    .usi-info,
+    .detail-back
+  ) {
+    background: rgba(255, 255, 255, 0.11) !important;
+    background-color: rgba(255, 255, 255, 0.11) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    backdrop-filter: blur(18px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 6px 16px -8px rgba(0, 0, 0, 0.45) !important;
+  }
+
+  /* Year Pill (2026) + View Episodes CTA: Gleaming Champagne Gold with Crisp Dark Ink */
+  html.us-app body.ph .series-cinematic .series-chip.dk-year,
+  html body.ph .series-cinematic .series-chip.dk-year,
+  html.us-app body.ph .series-cinematic .series-view-episodes,
+  html body.ph .series-cinematic .series-view-episodes {
+    background: #e6c67c linear-gradient(135deg, #f6e1ae 0%, #d8ae5e 100%) !important;
+    background-color: #e6c67c !important;
+    background-image: linear-gradient(135deg, #f6e1ae 0%, #d8ae5e 100%) !important;
+    border: 1px solid rgba(255, 248, 224, 0.58) !important;
+    color: #161108 !important;
+    -webkit-text-fill-color: #161108 !important;
+    font-weight: 800 !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.58), 0 6px 16px -6px rgba(212, 168, 87, 0.45) !important;
+  }
+
+  /* Gold Rating Chip (when TMDB/IMDb badge isn't shown) */
+  html.us-app body.ph .series-cinematic .series-chip.dk-gold,
+  html body.ph .series-cinematic .series-chip.dk-gold {
+    background: rgba(255, 255, 255, 0.11) !important;
+    background-image: none !important;
+    border: 1px solid rgba(240, 215, 154, 0.45) !important;
+    color: #f6dc9b !important;
+    -webkit-text-fill-color: #f6dc9b !important;
+    backdrop-filter: blur(18px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+  }
+
+  /* Story Card & العربية / English Segmented Toggle: Exact TMDB 8.7 Frosted Glass + Gold Active */
+  html.us-app body.ph .series-cinematic :is(#movieOverview, #seriesOverview:not(.episodes-mode), .us-story),
+  html body.ph .series-cinematic :is(#movieOverview, #seriesOverview:not(.episodes-mode), .us-story) {
+    background: rgba(255, 255, 255, 0.08) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    border-radius: 20px !important;
+    backdrop-filter: blur(20px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 12px 28px -12px rgba(0, 0, 0, 0.50) !important;
+  }
+  html.us-app body.ph .series-cinematic .us-story-head [role="group"],
+  html body.ph .series-cinematic .us-story-head [role="group"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 3px !important;
+    padding: 3px !important;
+    border-radius: 999px !important;
+    background: rgba(255, 255, 255, 0.11) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    backdrop-filter: blur(16px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(150%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+  }
+  html.us-app body.ph .series-cinematic .us-story-head button,
+  html body.ph .series-cinematic .us-story-head button {
+    border: 0 !important;
+    border-radius: 999px !important;
+    padding: 5px 13px !important;
+    min-height: 28px !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    color: rgba(255, 255, 255, 0.88) !important;
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.88) !important;
+    box-shadow: none !important;
+  }
+  html.us-app body.ph .series-cinematic .us-story-head button[aria-pressed="true"],
+  html body.ph .series-cinematic .us-story-head button[aria-pressed="true"] {
+    background: #e6c67c linear-gradient(135deg, #f6e1ae 0%, #d8ae5e 100%) !important;
+    background-color: #e6c67c !important;
+    background-image: linear-gradient(135deg, #f6e1ae 0%, #d8ae5e 100%) !important;
+    color: #161108 !important;
+    -webkit-text-fill-color: #161108 !important;
+    font-weight: 800 !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 12px -4px rgba(212, 168, 87, 0.55) !important;
+  }
+
+  /* 6. CAST GRID: PERFECT 3-COLUMN FULL-WIDTH SYMMETRY (Zero Empty Right Space!) */
+  html.us-app body.ph .series-cinematic .dk-cast,
+  html body.ph .series-cinematic .dk-cast {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  html.us-app body.ph .series-cinematic .dk-cast-row,
+  html body.ph .series-cinematic .dk-cast-row {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 18px 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    justify-items: center !important;
+    align-items: start !important;
+    overflow: visible !important;
+    padding: 4px 0 !important;
+  }
+  html.us-app body.ph .series-cinematic .dk-cast-row .dk-person,
+  html body.ph .series-cinematic .dk-cast-row .dk-person {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    padding: 2px !important;
+    margin: 0 !important;
+  }
+  html.us-app body.ph .series-cinematic .dk-cast-row .dk-person .dk-face,
+  html body.ph .series-cinematic .dk-cast-row .dk-person .dk-face {
+    width: 78px !important;
+    height: 78px !important;
+    min-width: 78px !important;
+    min-height: 78px !important;
+    max-width: 78px !important;
+    max-height: 78px !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    margin: 0 auto 8px !important;
+    border: 1.5px solid rgba(234, 207, 154, 0.42) !important;
+    box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.60) !important;
+  }
+  html.us-app body.ph .series-cinematic .dk-cast-row .dk-person .dk-face img,
+  html body.ph .series-cinematic .dk-cast-row .dk-person .dk-face img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center top !important;
+    display: block !important;
+  }
+  html.us-app body.ph .series-cinematic .dk-cast-row .dk-person b,
+  html body.ph .series-cinematic .dk-cast-row .dk-person b {
+    width: 100% !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    text-align: center !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    color: #fffaf0 !important;
+  }
+  html.us-app body.ph .series-cinematic .dk-cast-row .dk-person small,
+  html body.ph .series-cinematic .dk-cast-row .dk-person small {
+    width: 100% !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+    color: rgba(244, 240, 232, 0.72) !important;
+  }
+}
+`;
+  function ensureLastV11() {
+    const head = document.head || document.documentElement;
+    if (!head) return;
+    let el = document.getElementById("usMobFinalV11");
+    if (!el) {
+      el = document.createElement("style");
+      el.id = "usMobFinalV11";
+      el.textContent = CSS_V11;
+    }
+    if (head.lastElementChild !== el) head.appendChild(el);
+  }
+  ensureLastV11();
+  document.addEventListener("DOMContentLoaded", ensureLastV11);
+  window.addEventListener("load", ensureLastV11);
+  setTimeout(ensureLastV11, 400);
+})();
