@@ -220,7 +220,21 @@
     };
     paintHeroRatings(c);
   }
-  document.addEventListener("us-details", () => setTimeout(button, 60));
+  document.addEventListener("us-details", () => {
+    setTimeout(button, 60);
+    setTimeout(button, 360);
+    setTimeout(button, 1100);
+  });
+  ["movieHeroActions", "seriesHeroActions"].forEach((id) => {
+    const el = $(id);
+    if (!el) return;
+    let t = 0;
+    new MutationObserver(() => {
+      if (el.querySelector(".usi-btn")) return;
+      clearTimeout(t);
+      t = setTimeout(button, 80);
+    }).observe(el, { childList: true, subtree: true });
+  });
   document.addEventListener("keydown", (e) => {
     if ((e.key !== "i" && e.key !== "I") || e.ctrlKey || e.altKey || e.metaKey) return;
     if (e.target.closest && e.target.closest("input,textarea,[contenteditable]")) return;

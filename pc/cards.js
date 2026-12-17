@@ -63,7 +63,14 @@
     const tc = window.usTitleClean;
     if (tc && tc.extractYear && !out.year) out.year = tc.extractYear(raw) || "";
     const cleaned = (tc && tc.displayTitle) ? tc.displayTitle(raw) : (window.USEngine?.desktopMetadataTitle?.(t) || t);
-    out.title = cleaned.replace(/[\s\-|:•]+$/, "").trim() || t.replace(/[\s\-|:•]+$/, "").trim() || out.title;
+    const stripped = (cleaned || t)
+      .replace(/[\u2705\u2714\u2B50\u{1F300}-\u{1FAFF}\uFE0F]/gu, " ")
+      .replace(/\b\d{1,2}[.\/-]\d{1,2}[.\/-](?:19|20)\d{2}\b/g, " ")
+      .replace(/\b(?:19|20)\d{2}[.\/-]\d{1,2}[.\/-]\d{1,2}\b/g, " ")
+      .replace(/\s+/g, " ")
+      .replace(/[\s\-|:•]+$/, "")
+      .trim();
+    out.title = stripped || t.replace(/[\s\-|:•]+$/, "").trim() || out.title;
     out.quality = [...new Set(out.quality)].slice(0, 2);
     out.lang = [...new Set(out.lang)].slice(0, 2);
     return out;
@@ -266,7 +273,7 @@
     const pf = card.querySelector(".poster-facts");
     if (pf && pf.style.display !== "none") pf.style.setProperty("display", "none", "important");
     const pc = card.querySelector(".poster-copy");
-    if (pc && !pc.dataset.uscPad) {
+    if (pc && !pc.dataset.uscPad && document.body.classList.contains("desk")) {
       pc.dataset.uscPad = "1";
       pc.style.setProperty("padding-top", "36px", "important");
       pc.style.setProperty("padding-bottom", "14px", "important");
@@ -367,7 +374,7 @@
       const n = knownSeasons(card.dataset.uscKey);
       facts.appendChild(seasonsFact(n));
       if (!n) watchSeasons(card);
-    } else if (!series && (card.classList.contains("movie-result") || document.body.dataset.media === "vod")) {
+    } else if (!series && (card.classList.contains("movie-result") || document.body.dataset.media === "vod" || (typeof browseMedia !== "undefined" && browseMedia === "vod"))) {
       let facts = copy.querySelector(".poster-facts");
       if (!facts) {
         facts = document.createElement("div");

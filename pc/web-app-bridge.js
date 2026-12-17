@@ -301,7 +301,7 @@
       const link = document.createElement("link");
       link.id = "usAppCssLink";
       link.rel = "stylesheet";
-      link.href = "pc/desktop-app.css?v=6";
+      link.href = "pc/desktop-app.css?v=7";
       // Insert BEFORE mobile-royal.css so mobile-royal.css always wins on body.ph
       const mobCss = document.querySelector('link[href*="mobile-royal.css"]');
       if (mobCss && mobCss.parentNode) mobCss.parentNode.insertBefore(link, mobCss);
@@ -309,15 +309,16 @@
     }
 
     const scripts = [
-      "pc/adult-filter.js?v=6",
-      "pc/title-clean.js?v=6",
-      "pc/metadata-match.js?v=6",
-      "pc/features.js?v=6",
-      "pc/sources-ui.js?v=6",
-      "pc/cards.js?v=6",
-      "pc/info.js?v=6",
-      "pc/premium-ui.js?v=6",
-      "pc/player-extras.js?v=6"
+      "pc/adult-filter.js?v=7",
+      "pc/title-clean.js?v=7",
+      "pc/metadata-match.js?v=7",
+      "pc/features.js?v=7",
+      "pc/sources-ui.js?v=7",
+      "pc/cards.js?v=7",
+      "pc/info.js?v=7",
+      "pc/window-ui.js?v=7",
+      "pc/premium-ui.js?v=7",
+      "pc/player-extras.js?v=7"
     ];
 
     // Load sequentially in exact order after DOM is ready so desktop.js has built the shell
