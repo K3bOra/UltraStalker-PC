@@ -4657,8 +4657,15 @@ html.us-app body.ph .series-cinematic .dk-person small {
 
   html body.ph #dkWelcome:not(#_):not(#__):not(#___):not(#____) .dk-src .dk-src-chev {
     position: absolute !important;
+    grid-area: auto !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+    justify-self: auto !important;
+    align-self: auto !important;
+    left: auto !important;
+    right: 48px !important;
     inset-inline-start: auto !important;
-    inset-inline-end: 46px !important;
+    inset-inline-end: 48px !important;
     top: 50% !important;
     bottom: auto !important;
     transform: translateY(-50%) !important;
