@@ -11,7 +11,7 @@ const FANART_BASE = "https://webservice.fanart.tv/v3.2";
 const SUBDL_SEARCH = "https://api.subdl.com/api/v1/subtitles";
 const SUBDL_DOWNLOAD = "https://dl.subdl.com";
 const SUBSOURCE_BASE = "https://api.subsource.net/api/v1";
-const UA = "UltraStalker-Desktop/2.9.4";
+const UA = "UltraStalker-PC/1.0.0";
 
 const KNOWN_KEYS = [
   "TMDB_API_KEY",

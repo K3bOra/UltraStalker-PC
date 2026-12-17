@@ -1,4 +1,4 @@
-/* Ultra Stalker for Windows — Premium UI Suite (v2.9.4).
+/* Ultra Stalker for Windows — Premium UI Suite (v1.0.0).
    - 3-Theme Switcher (Emerald Gold · Obsidian Cinema · Midnight Sapphire) synced with Electron
    - Continue Watching dashboard and shared navigation
    - Properly docked Instant Cinema Filter & Sort Bar inside #dkTvList (Movies & Series only)
