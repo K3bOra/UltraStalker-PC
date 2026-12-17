@@ -1,12 +1,12 @@
-# UltraStalker PC (v2.9.4 Final)
+# UltraStalker PC (FINAL v1.0.0)
 
 Ultra Stalker for Windows — Live TV, Movies, and Series from your own **Stalker / Ministra MAC Portals**, **Xtream Codes**, and **M3U** playlists.
 
 ## Download (Ready-to-Run EXE)
 
 Download the latest **Final** Windows `.exe` directly from the **[Releases](https://github.com/K3bOra/UltraStalker-PC/releases)** page:
-- **`UltraStalker-Setup-2.9.4.exe`** — Standard Windows installer (includes Start Menu/Desktop shortcuts and auto-updates).
-- **`UltraStalker-2.9.4-Portable.exe`** — Single-file portable EXE (run directly without installing).
+- **`UltraStalker-Setup-1.0.0.exe`** — Standard Windows installer (includes Start Menu/Desktop shortcuts and auto-updates).
+- **`UltraStalker-1.0.0-Portable.exe`** — Single-file portable EXE (run directly without installing).
 
 Both builds include **VLC 3.0.21** pre-bundled, so no extra setup is required.
 
@@ -24,7 +24,7 @@ This repository includes `.github/workflows/build-windows.yml`, which automatica
 
 1. Open the **Actions** tab on GitHub.
 2. Select **Build Windows Final EXE**.
-3. Click **Run workflow** (keep *Create/Update GitHub Release* checked) — or push a version tag like `v2.9.4`.
+3. Click **Run workflow** (keep *Create/Update GitHub Release* checked) — or push a version tag like `v1.0.0`.
 4. Once finished, the ready-to-download `.exe` files appear automatically under **Releases**.
 
 ## Local Development
