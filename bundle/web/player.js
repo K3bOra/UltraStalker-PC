@@ -388,6 +388,7 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
       return !video || video.paused;
     },
     async toggle() {
+      if (soundBlocked() || A.muted()) enableSound();
       if (current && current._halted) return resume();
       const live = current && current.live;
       // Live: pause holds the picture; play jumps back to what is on air now.
@@ -618,7 +619,7 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
       `<button type="button" class="usp-ic pip" aria-label="Picture in picture">${I.pip}</button>` +
       `<button type="button" class="usp-ic full" aria-label="Full screen (F)">${I.full}</button>` +
       "</div></div><div class=\"usp-menu\" role=\"menu\"></div></div>" +
-      '<button type="button" class="usp-unmute">' + I.mute.replace("<svg", '<svg width="16" height="16" style="fill:none;stroke:currentColor;stroke-width:2"') + " Tap for sound</button>" +
+      '<button type="button" class="usp-unmute">' + I.mute.replace("<svg", '<svg width="16" height="16" style="fill:none;stroke:currentColor;stroke-width:2"') + " " + L("Tap for sound", "اضغط لتشغيل الصوت") + "</button>" +
       "</div></div>";
     document.body.appendChild(box);
     stage = box.querySelector(".usp-stage");
@@ -835,7 +836,7 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
     }
     const muted = A.muted() || !!(current && current._noAudio);
     const blocked = !!current && !current._noAudio && soundBlocked();
-    unmuteBtn.classList.toggle("on", blocked && !muted && A.vol() > 0);
+    unmuteBtn.classList.toggle("on", !!current && !current._noAudio && (blocked || muted || A.vol() === 0));
     q(".mute").innerHTML = muted || blocked || !A.vol() ? I.mute : I.vol;
     const v = q(".usp-vol input");
     if (document.activeElement !== v) v.value = muted ? 0 : Math.round(A.vol() * 100);
@@ -1736,6 +1737,11 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
      opts.key: a stable id for remembering how this stream plays.
      opts.onPrev / opts.onNext: channel zapping for live. */
   async function play(ticket, o) {
+    if (isIOSDevice() || window.innerWidth <= 900) {
+      if (store.get("us-muted", "0") === "1") store.set("us-muted", "0");
+      if (!(Number(store.get("us-vol", "1")) > 0)) store.set("us-vol", "1");
+    }
+
     build();
     stop();
     o = o || {};

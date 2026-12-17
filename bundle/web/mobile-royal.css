@@ -3506,6 +3506,14 @@ html.us-app body.ph .series-cinematic .dk-person small {
   }
   html body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-vol,
   html.us-app body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-vol {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0 !important;
+    width: auto !important;
+    flex: 0 0 auto !important;
+  }
+  html body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-vol input,
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-vol input {
     display: none !important;
   }
   html body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-ic.pip,
@@ -3728,5 +3736,167 @@ html.us-app body.ph .series-cinematic .dk-person small {
   html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .item-copy {
     padding-inline-start: 6px !important;
     min-width: 0 !important;
+  }
+}
+
+/* =====================================================================
+   v24-FINAL:
+   1. KILL iOS Safari WebKit PageColorSampler Green Status Bar Leak on Detail Pages
+      (display:none + background:transparent on .dk-top when not scrolled!)
+   2. Live TV Cards: Compact Grid — Quality Capsule (HEVC/4K/HD) above Favorite Star beside Channel Title
+   3. Live TV Channel Names: Gleaming Champagne Metallic Gold (matching Movies & Series)
+   ===================================================================== */
+@layer cinema {
+  /* 1. True fix for iOS Safari top green strip: WebKit samples fixed top:0 elements even at opacity:0! */
+  html body.ph.us-detail-open:not(.us-detail-scrolled) .dk-top:not(#_):not(#__):not(#___),
+  html.us-app body.ph.us-detail-open:not(.us-detail-scrolled) .dk-top:not(#_):not(#__):not(#___) {
+    display: none !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  html body.ph.us-detail-open.us-detail-scrolled .dk-top:not(#_):not(#__):not(#___),
+  html.us-app body.ph.us-detail-open.us-detail-scrolled .dk-top:not(#_):not(#__):not(#___) {
+    display: flex !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 60 !important;
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    background: rgba(var(--us-adapt-scrim-rgb, 10, 12, 16), 0.88) !important;
+    background-image: none !important;
+  }
+
+  /* 2. Live TV Compact Card Grid: Quality Capsule (HEVC/4K/HD) above Favorite Star, beside Channel Title */
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) {
+    padding: 10px 12px 10px 8px !important;
+    align-items: center !important;
+  }
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-copy {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-rows: auto auto !important;
+    grid-template-areas:
+      "title tags"
+      "epg fav" !important;
+    align-items: center !important;
+    column-gap: 10px !important;
+    row-gap: 4px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    text-align: start !important;
+  }
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(.has-epg):not(#_):not(#__):not(#___):not(#____) .live-copy {
+    grid-template-columns: minmax(0, 1fr) auto auto !important;
+    grid-template-rows: auto !important;
+    grid-template-areas: "title tags fav" !important;
+  }
+
+  /* 3. Live TV Channel Names: Gleaming Champagne Metallic Gold */
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-copy .item-title {
+    grid-area: title !important;
+    justify-self: start !important;
+    align-self: center !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.01em !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    background: linear-gradient(180deg, #fffef8 0%, #f5e2b5 48%, #d5ac56 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55)) !important;
+  }
+
+  /* Quality Capsule (HEVC / 4K / HD / FHD) positioned right above the Favorite Star */
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-copy .us-live-tags {
+    grid-area: tags !important;
+    justify-self: center !important;
+    align-self: center !important;
+    display: inline-flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-copy .us-live-tags span {
+    font-size: 9.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.05em !important;
+    padding: 2px 7px !important;
+    border-radius: 999px !important;
+    line-height: 1.3 !important;
+    background: rgba(246, 225, 174, 0.14) !important;
+    border: 1px solid rgba(246, 225, 174, 0.34) !important;
+    color: #f6e1ae !important;
+    -webkit-text-fill-color: #f6e1ae !important;
+  }
+
+  /* Favorite Star directly under Quality Capsule */
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-copy .item-actions {
+    grid-area: fav !important;
+    justify-self: center !important;
+    align-self: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-copy .favorite-action.live-favorite {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+    border-radius: 11px !important;
+  }
+
+  /* EPG Programme + Time + Progress Bar cleanly in bottom-left */
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-copy .dk-live-epg {
+    grid-area: epg !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+
+@layer cinema {
+  /* Luxury In-Place Portal Card Icon (.dk-src-art) — Frosted Champagne-Gold Glass (Zero Black Box!) */
+  html body.ph #dkWelcome .dk-src:not(#_):not(#__):not(#___) .dk-src-art {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    border-radius: 13px !important;
+    background: linear-gradient(145deg, rgba(246, 225, 174, 0.16) 0%, rgba(216, 174, 94, 0.06) 100%) !important;
+    border: 1px solid rgba(246, 225, 174, 0.34) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 250, 232, 0.24), 0 8px 18px -10px rgba(0, 0, 0, 0.65) !important;
+    color: #f6e1ae !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+  html body.ph #dkWelcome .dk-src:not(#_):not(#__):not(#___) .dk-src-art svg {
+    width: 22px !important;
+    height: 22px !important;
+    color: #f6e1ae !important;
+    filter: drop-shadow(0 2px 6px rgba(216, 174, 94, 0.35)) !important;
+  }
+  html body.ph #dkWelcome .dk-src:not(#_):not(#__):not(#___) .dk-src-art img {
+    display: none !important;
   }
 }

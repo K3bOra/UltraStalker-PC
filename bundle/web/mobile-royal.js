@@ -689,17 +689,12 @@
   }
 
   /* C. NETFLIX FULL-BLEED EDGE-TO-EDGE BACKDROP + AUTO-HIDE/REVEAL TOPBAR ON DETAIL PAGES */
-  html body.ph.us-detail-open .dk-top,
-  html.us-app body.ph.us-detail-open .dk-top {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    z-index: 60 !important;
-    transform: translateY(-115%) !important;
-    opacity: 0 !important;
+  html body.ph.us-detail-open:not(.us-detail-scrolled) .dk-top,
+  html.us-app body.ph.us-detail-open:not(.us-detail-scrolled) .dk-top {
+    display: none !important;
+    background: transparent !important;
+    background-image: none !important;
     pointer-events: none !important;
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease !important;
   }
   html body.ph.us-detail-open.us-detail-scrolled .dk-top,
   html.us-app body.ph.us-detail-open.us-detail-scrolled .dk-top {
@@ -1161,27 +1156,7 @@
   window.addEventListener("load", ensureLastV13);
   setTimeout(ensureLastV13, 500);
 
-  // Keep iPhone status bar (<meta name="theme-color">) synced with adaptive backdrop color
-  function syncStatusBarColor() {
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (!meta) return;
-    const root = document.documentElement;
-    if (root.classList.contains("us-adaptive-detail")) {
-      const rgb = root.style.getPropertyValue("--us-adapt-scrim-rgb").trim();
-      if (rgb) {
-        const parts = rgb.split(",").map((n) => Math.max(0, Math.min(255, parseInt(n.trim(), 10) || 0)));
-        if (parts.length === 3) {
-          const hex = "#" + parts.map((n) => n.toString(16).padStart(2, "0")).join("");
-          meta.setAttribute("content", hex);
-        }
-      }
-    } else {
-      const t = root.getAttribute("data-us-theme") || "emerald";
-      meta.setAttribute("content", t === "obsidian" ? "#080a0d" : t === "sapphire" ? "#091324" : "#102c24");
-    }
-  }
-  const mo = new MutationObserver(syncStatusBarColor);
-  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style", "data-us-theme"] });
+  /* v24: old v13 syncStatusBarColor disabled — handled by single authoritative chromeMo */
 })();
 
 /* === v14 ZERO-GAP FULL-BLEED + CLEAN PORTAL SWITCHER INJECTOR === */
@@ -3065,7 +3040,19 @@
     const box = document.getElementById("dkWelcome");
     if (!box) return;
     box.querySelectorAll(".dk-src").forEach((card) => {
-      // 1) Keep original clean single-row portal icon untouched (no duplicate globe)
+      // 1) Replace the black-box .dk-src-art image IN PLACE with a sleek champagne-gold Server Hub icon
+      const art = card.querySelector(".dk-src-art");
+      if (art && art.dataset.v24Art !== "1") {
+        art.dataset.v24Art = "1";
+        art.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<rect x="3" y="4" width="18" height="6.5" rx="2"/>' +
+          '<rect x="3" y="13.5" width="18" height="6.5" rx="2"/>' +
+          '<circle cx="7.2" cy="7.25" r="1" fill="currentColor" stroke="none"/>' +
+          '<circle cx="7.2" cy="16.75" r="1" fill="currentColor" stroke="none"/>' +
+          '<path d="M11 7.25h6M11 16.75h6"/>' +
+          '</svg>';
+      }
       // 2) Add direct Delete button beside the chevron
       if (!card.querySelector(".us-mob-del-btn")) {
         const id = card.dataset.v || "";
