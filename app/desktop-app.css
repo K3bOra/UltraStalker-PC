@@ -1131,9 +1131,9 @@ html.us-app[data-us-theme="sapphire"] {
   /* 60FPS Grid Virtualization: skip offscreen layout/paint for 686+ movies & 2,000+ channels */
   html.us-app body.desk #browseItems .poster-card,
   html.us-app body.dk-vg-mode #browseItems .poster-card {
-    content-visibility: visible !important;
-    contain-intrinsic-size: none !important;
-    contain: layout style !important;
+    content-visibility: auto !important;
+    contain-intrinsic-size: auto 340px !important;
+    contain: layout style paint !important;
     background: var(--us-surface) !important;
     border: 1px solid var(--us-rim) !important;
     border-radius: 18px !important;
@@ -9874,18 +9874,12 @@ html.us-app dialog.us-pal .us-pal-foot kbd {
     mask-image: linear-gradient(180deg, #000 0%, #000 48%, rgba(0, 0, 0, 0.36) 76%, transparent 100%) !important;
   }
 }
-/* === CINEMA SLEEK FLOATING SCROLLBARS === */
+/* === CINEMA SLEEK FLOATING SCROLLBARS (ZERO-LAG, NO UNIVERSAL * OR :has()) === */
 @layer cinema {
-  /* Re-enable custom ::-webkit-scrollbar in modern Chromium/Electron (overrides scrollbar-width: thin) */
-  html.us-app,
-  html.us-app:has(body.desk),
-  html.us-app body.desk,
-  html.us-app body.desk *:not(.dk-side):not(.dk-rail-track):not(.dk-tv):not(.dk-tvc-list) {
+  html.us-app {
     scrollbar-width: auto !important;
     scrollbar-color: auto !important;
   }
-
-  /* Root viewport scrollbar — razor-slim, transparent track, subtle frosted pill */
   html.us-app::-webkit-scrollbar {
     width: 7px !important;
     height: 7px !important;
@@ -9918,38 +9912,31 @@ html.us-app dialog.us-pal .us-pal-foot kbd {
     background: transparent !important;
   }
 
-  /* Inner scrollable panels & lists (channels, cast, story box, modals) */
-  html.us-app body.desk *::-webkit-scrollbar {
+  /* Targeted inner scrollers only (never universal *) */
+  html.us-app :is(#dkTvList, .dk-sp-list, .us-srv-list, #movieOverview, #seriesOverview, .dk-cast-row, #dkTvCats .dk-tvc-list) {
+    scrollbar-width: auto !important;
+    scrollbar-color: auto !important;
+  }
+  html.us-app :is(#dkTvList, .dk-sp-list, .us-srv-list, #movieOverview, #seriesOverview, .dk-cast-row, #dkTvCats .dk-tvc-list)::-webkit-scrollbar {
     width: 6px !important;
     height: 6px !important;
     background: transparent !important;
   }
-  html.us-app body.desk *::-webkit-scrollbar-track {
+  html.us-app :is(#dkTvList, .dk-sp-list, .us-srv-list, #movieOverview, #seriesOverview, .dk-cast-row, #dkTvCats .dk-tvc-list)::-webkit-scrollbar-track {
     background: transparent !important;
     border: none !important;
   }
-  html.us-app body.desk *::-webkit-scrollbar-thumb {
+  html.us-app :is(#dkTvList, .dk-sp-list, .us-srv-list, #movieOverview, #seriesOverview, .dk-cast-row, #dkTvCats .dk-tvc-list)::-webkit-scrollbar-thumb {
     background: rgba(255, 255, 255, 0.14) !important;
     border: 1.5px solid transparent !important;
     background-clip: content-box !important;
     border-radius: 999px !important;
     min-height: 32px !important;
   }
-  html.us-app body.desk *::-webkit-scrollbar-thumb:hover {
+  html.us-app :is(#dkTvList, .dk-sp-list, .us-srv-list, #movieOverview, #seriesOverview, .dk-cast-row, #dkTvCats .dk-tvc-list)::-webkit-scrollbar-thumb:hover {
     background: rgba(234, 207, 154, 0.52) !important;
   }
-  html.us-app body.desk *::-webkit-scrollbar-corner,
-  html.us-app body.desk *::-webkit-scrollbar-button {
+  html.us-app :is(#dkTvList, .dk-sp-list, .us-srv-list, #movieOverview, #seriesOverview, .dk-cast-row, #dkTvCats .dk-tvc-list)::-webkit-scrollbar-button {
     display: none !important;
-    background: transparent !important;
-  }
-
-  /* Keep intentionally hidden scrollbars hidden */
-  html.us-app body.desk :is(.dk-side, .dk-rail-track, .dk-tv)::-webkit-scrollbar,
-  html.us-app body.desk.dk-vg-mode .dk-tvc-list::-webkit-scrollbar,
-  html.us-app body.desk.dk-tv-mode .dk-tvc-list::-webkit-scrollbar {
-    display: none !important;
-    width: 0 !important;
-    height: 0 !important;
   }
 }
