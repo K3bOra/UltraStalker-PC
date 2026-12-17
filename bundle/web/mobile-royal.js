@@ -1757,3 +1757,217 @@
   window.addEventListener("load", ensureLastV15);
   setTimeout(ensureLastV15, 600);
 })();
+
+/* === v16 dialog.usi POLISH + iOS SAFARI SCROLL-UNLOCK WATCHDOG === */
+(function () {
+  const CSS_V16 = `
+/* ============================================================================
+   ULTRASTALKER MOBILE v16 — dialog.usi FULL-WIDTH BACKDROP + 3-COL CLEAN CAST
+   + iOS SAFARI PERMANENT SCROLL-FREEZE FIX (overflow-x: clip, NEVER hidden on html/body!)
+   ============================================================================ */
+@layer cinema {
+  /* 1. iOS SAFARI SCROLL-FREEZE PERMANENT FIX:
+        Never use overflow-x: hidden on html/body (triggers WebKit touch scroll lock!).
+        Use overflow-x: clip + explicit overflow-y: auto + touch-action: pan-y! */
+  html:has(body.ph),
+  html body.ph,
+  html.us-app body.ph,
+  html body.ph.us-detail-open,
+  html.us-app body.ph.us-detail-open,
+  html body.ph.us-detail-open .wrap,
+  html.us-app body.ph.us-detail-open .wrap,
+  html body.ph.us-detail-open main.shell,
+  html.us-app body.ph.us-detail-open main.shell,
+  html body.ph.us-detail-open main.shell > .inner,
+  html.us-app body.ph.us-detail-open main.shell > .inner {
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+    touch-action: pan-y !important;
+  }
+  html:has(body.ph) {
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  /* 2. INFO MODAL (dialog.usi): FULL-WIDTH EDGE-TO-EDGE BACKDROP (ZERO TOP GAP!) */
+  html body.ph dialog.usi,
+  html.us-app body.ph dialog.usi,
+  html.us-app body.ph dialog.usi:not(#_):not(#__) {
+    width: 95vw !important;
+    max-width: 95vw !important;
+    max-height: 88dvh !important;
+    border-radius: 22px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+  html body.ph dialog.usi .usi-in,
+  html.us-app body.ph dialog.usi .usi-in {
+    position: relative !important;
+    max-height: 88dvh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior: contain !important;
+    padding: 0 !important;
+  }
+  html body.ph dialog.usi .usi-bg,
+  html.us-app body.ph dialog.usi .usi-bg {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+    width: 100% !important;
+    height: 275px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 22px 22px 0 0 !important;
+    background-size: cover !important;
+    background-position: center 22% !important;
+    background-repeat: no-repeat !important;
+    opacity: 0.78 !important;
+  }
+  html body.ph dialog.usi .usi-bg::after,
+  html.us-app body.ph dialog.usi .usi-bg::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.14) 0%,
+      rgba(0, 0, 0, 0.08) 38%,
+      rgba(12, 18, 16, 0.72) 78%,
+      var(--us-dialog-bg, #0d2a22) 100%
+    ) !important;
+  }
+  html body.ph dialog.usi .usi-top,
+  html.us-app body.ph dialog.usi .usi-top {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+    padding: 175px 18px 14px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  html body.ph dialog.usi .usi-x,
+  html.us-app body.ph dialog.usi .usi-x {
+    position: fixed !important;
+    top: calc(6dvh + 12px) !important;
+    inset-inline-end: calc(2.5vw + 12px) !important;
+    z-index: 20 !important;
+  }
+
+  /* 3. INFO MODAL FACTS GRID: CLEAN 2 COLUMNS (Fixes "Decembe / r 2026" word wrap!) */
+  html body.ph dialog.usi .usi-facts,
+  html.us-app body.ph dialog.usi .usi-facts {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px 14px !important;
+    padding: 16px !important;
+    margin-top: 10px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  html body.ph dialog.usi .usi-facts dd,
+  html.us-app body.ph dialog.usi .usi-facts dd {
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    font-size: 13.5px !important;
+  }
+
+  /* 4. INFO MODAL CAST (.usi-people): CLEAN 3-COLUMN GRID — ZERO OVERLAPPING FACES! */
+  html body.ph dialog.usi .usi-cast,
+  html.us-app body.ph dialog.usi .usi-cast {
+    padding: 10px 16px 28px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  html body.ph dialog.usi .usi-people,
+  html.us-app body.ph dialog.usi .usi-people {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px 10px !important;
+    width: 100% !important;
+    overflow: visible !important;
+    justify-items: center !important;
+    align-items: start !important;
+    padding: 4px 0 !important;
+  }
+  html body.ph dialog.usi .usi-people > *,
+  html.us-app body.ph dialog.usi .usi-people > * {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: none !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+  html body.ph dialog.usi .usi-people > * > :first-child,
+  html.us-app body.ph dialog.usi .usi-people > * > :first-child {
+    width: 74px !important;
+    height: 74px !important;
+    min-width: 74px !important;
+    min-height: 74px !important;
+    max-width: 74px !important;
+    max-height: 74px !important;
+    margin: 0 auto 8px !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    flex-shrink: 0 !important;
+  }
+  html body.ph dialog.usi .usi-people > * > :first-child img,
+  html.us-app body.ph dialog.usi .usi-people > * > :first-child img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center top !important;
+    display: block !important;
+  }
+  html body.ph dialog.usi .usi-people :is(b, strong, span, small, div),
+  html.us-app body.ph dialog.usi .usi-people :is(b, strong, span, small, div) {
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+    text-align: center !important;
+  }
+}
+`;
+  function ensureLastV16() {
+    const head = document.head || document.documentElement;
+    if (!head) return;
+    let el = document.getElementById("usMobFinalV16");
+    if (!el) {
+      el = document.createElement("style");
+      el.id = "usMobFinalV16";
+      el.textContent = CSS_V16;
+    }
+    if (head.lastElementChild !== el) head.appendChild(el);
+  }
+  ensureLastV16();
+  document.addEventListener("DOMContentLoaded", ensureLastV16);
+  window.addEventListener("load", ensureLastV16);
+  setTimeout(ensureLastV16, 650);
+
+  // iOS Safari Scroll-Unlock Watchdog: clears any stuck modal scroll lock immediately
+  function unlockScrollIfIdle() {
+    if (!document.body || !document.body.classList.contains("ph")) return;
+    const anyDialog = document.querySelector("dialog[open]");
+    const anyPlayer = document.querySelector(".usp.on, .usp.open");
+    if (anyDialog || anyPlayer) return;
+    const root = document.documentElement;
+    if (root.style.overflow === "hidden") root.style.overflow = "";
+    if (root.style.position === "fixed") root.style.position = "";
+    if (document.body.style.overflow === "hidden") document.body.style.overflow = "";
+    if (document.body.style.position === "fixed") document.body.style.position = "";
+    root.classList.remove("us-mini");
+    document.body.classList.remove("us-mini");
+  }
+  document.addEventListener("close", unlockScrollIfIdle, true);
+  document.addEventListener("cancel", unlockScrollIfIdle, true);
+  document.addEventListener("touchstart", unlockScrollIfIdle, { passive: true });
+  window.addEventListener("hashchange", unlockScrollIfIdle);
+})();
