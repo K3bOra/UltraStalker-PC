@@ -3553,12 +3553,17 @@ html.us-app body.ph .series-cinematic .dk-person small {
   }
   html body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-ic.full,
   html.us-app body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-ic.full {
-    display: grid !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     visibility: visible !important;
     opacity: 1 !important;
-    background: rgba(246, 225, 174, 0.14) !important;
-    border: 1px solid rgba(246, 225, 174, 0.28) !important;
-    color: #f6e1ae !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
   html body.ph .usp:not(#_):not(#__):not(#___) .usp-bar :is(.usp-live, .usp-eng, .usp-badge, .usp-pill, .usp-engine, .usp-qual),
   html.us-app body.ph .usp:not(#_):not(#__):not(#___) .usp-bar :is(.usp-live, .usp-eng, .usp-badge, .usp-pill, .usp-engine, .usp-qual) {
@@ -4121,7 +4126,25 @@ html.us-app body.ph .series-cinematic .dk-person small {
   html body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-ic.full,
   html.us-app body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-ic.full {
     display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     visibility: visible !important;
     flex-shrink: 0 !important;
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #ffffff !important;
+  }
+  html body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-ic.full svg,
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-ic.full svg {
+    width: 19px !important;
+    height: 19px !important;
+    display: block !important;
+    margin: 0 auto !important;
   }
 }
