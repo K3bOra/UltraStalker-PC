@@ -69,8 +69,8 @@ body.desk .category-title{font-size:15px!important}
 body.desk .items-head{margin-bottom:20px!important}
 body.desk .items-head h3{font-size:26px!important}
 body.desk .items.poster-grid,body.desk .poster-grid{grid-template-columns:repeat(auto-fill,minmax(188px,1fr))!important;gap:24px 20px!important}
-body.desk .poster-card{border-radius:20px!important;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease!important}
-body.desk .poster-card:hover{transform:translateY(-6px) scale(1.015)!important;box-shadow:0 22px 44px rgba(0,0,0,.45),0 0 0 1px rgba(214,172,73,.25)!important;filter:brightness(1.06)}
+body.desk .poster-card{border-radius:20px!important;transition:none!important}
+body.desk .poster-card:hover{transform:none!important;box-shadow:none!important;filter:none!important}
 body.desk .poster-card .item-title{font-size:14px!important}
 body.desk .items.live-grid{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))!important;gap:14px!important}
 body.desk .live-card{min-height:112px!important;transition:transform .16s ease}
@@ -129,7 +129,7 @@ body.ph .dk-start-actions .dk-btn{padding-inline:14px}
 body.desk #itemsTitle,body.desk #itemsSub{display:none!important}
 body.desk .items-head{align-items:center!important}
 /* Movement on hover (the receiver page switches transitions off). */
-body.desk .poster-card,body.desk .category,body.desk .live-card,.dk-src,.dk-nav>button,.dk-nav>a{transition:transform .2s ease,box-shadow .2s ease,filter .2s ease,background .2s ease!important}
+body.desk .poster-card,body.desk .category,body.desk .live-card,.dk-src,.dk-nav>button,.dk-nav>a{transition:none!important}
 /* The page's glowing edge is drawn by .shell:before; keep it on the content card. */
 body.desk .shell{position:relative!important}
 /* Live channels: compact rows, logo beside the name. */
@@ -279,7 +279,7 @@ body.app #seriesSeasonStack .series-season-btn{width:auto!important;max-width:no
    feel heavy on ordinary PCs. Keep the look with solid glass colours instead,
    and let the browser skip cards that are off screen. */
 body.desk *,body.desk *:before,body.desk *:after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-body.desk .poster-card,body.desk .category,body.desk .live-card,.dk-src,.dk-nav>button,.dk-nav>a,body.app #seriesOverview .inline-episode,body.app .series-cinematic .series-season-btn{transition:transform .18s ease,background-color .18s ease!important}
+body.desk .poster-card,body.desk .category,body.desk .live-card,.dk-src,.dk-nav>button,.dk-nav>a,body.app #seriesOverview .inline-episode,body.app .series-cinematic .series-season-btn{transition:none!important}
 body.desk .poster-card:hover,body.desk .category:hover,.dk-src:hover,body.app #seriesOverview .inline-episode:hover{filter:none!important}
 body.desk #browseItems .poster-card{content-visibility:auto;contain-intrinsic-size:auto 360px}
 body.desk #browseItems .item-card:not(.poster-card){content-visibility:auto;contain-intrinsic-size:auto 96px}
@@ -1136,9 +1136,9 @@ html body.desk.dk-vg-mode #browseItems .poster-card:not(#_):not(#__):not(#___)::
 html body.desk.dk-vg-mode #browseItems .poster-card .poster-frame:not(#_):not(#__){position:relative;width:100%;aspect-ratio:2/3;border-radius:18px!important;overflow:hidden;background:linear-gradient(160deg,#211d17,#0d0c0a)!important;border:0!important;box-shadow:0 22px 44px -22px rgba(0,0,0,.95),0 0 0 1px rgba(255,236,190,.09)!important;transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s ease!important;transform:translateZ(0)}
 html body.desk.dk-vg-mode #browseItems .poster-card .poster-frame:not(#_):not(#__)::after{content:""!important;display:block!important;position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(180deg,rgba(255,246,225,.10),transparent 28%,transparent 62%,rgba(0,0,0,.55))!important;box-shadow:inset 0 1px rgba(255,246,225,.16)!important;opacity:.9;transition:opacity .3s}
 html body.desk.dk-vg-mode #browseItems .poster-card .poster-frame:not(#_):not(#__)::before{content:""!important;display:block!important;position:absolute;z-index:2;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231a1306' d='M9 6.6v10.8a1 1 0 0 0 1.53.85l8.4-5.4a1 1 0 0 0 0-1.7l-8.4-5.4A1 1 0 0 0 9 6.6z'/%3E%3C/svg%3E") center/26px no-repeat,var(--foil);box-shadow:0 12px 30px -8px rgba(0,0,0,.8),0 0 0 6px rgba(226,192,124,.18);opacity:0;transform:scale(.82);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-html body.desk.dk-vg-mode #browseItems .poster-card .poster-image:not(#_):not(#__){width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.001);transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .3s!important}
-html body.desk.dk-vg-mode #browseItems .poster-card:hover .poster-frame:not(#_):not(#__),html body.desk.dk-vg-mode #browseItems .poster-card:focus-visible .poster-frame:not(#_):not(#__){transform:translateY(-7px);box-shadow:0 34px 60px -26px rgba(0,0,0,.95),0 0 0 1.5px rgba(232,203,140,.85),0 18px 50px -22px rgba(226,192,124,.55)!important}
-html body.desk.dk-vg-mode #browseItems .poster-card:hover .poster-image:not(#_):not(#__){transform:scale(1.045);filter:brightness(.82)}
+html body.desk.dk-vg-mode #browseItems .poster-card .poster-image:not(#_):not(#__){width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.001);transition:none!important}
+html body.desk.dk-vg-mode #browseItems .poster-card:hover .poster-frame:not(#_):not(#__),html body.desk.dk-vg-mode #browseItems .poster-card:focus-visible .poster-frame:not(#_):not(#__){transform:none!important;box-shadow:none!important}
+html body.desk.dk-vg-mode #browseItems .poster-card:hover .poster-image:not(#_):not(#__){transform:none!important;filter:none!important}
 html body.desk.dk-vg-mode #browseItems .poster-card:hover .poster-frame:not(#_):not(#__)::before{opacity:1;transform:scale(1)}
 
 /* favourite star: a small glass button, top corner, on hover (always when saved) */
@@ -1181,7 +1181,7 @@ html body.desk.dk-vg-mode .dk-tv-list:has(#browseItems:empty) .dk-vg-sk:not(#_){
 @keyframes dkVgPulse{0%,100%{opacity:.55}50%{opacity:1}}
 /* the picture fades in when it has arrived */
 html body.desk.dk-vg-mode #browseItems .poster-card .poster-image:not(#_):not(#__){opacity:0}
-html body.desk.dk-vg-mode #browseItems .poster-card .poster-image.dk-in:not(#_):not(#__){opacity:1;transition:opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1),filter .3s!important}
+html body.desk.dk-vg-mode #browseItems .poster-card .poster-image.dk-in:not(#_):not(#__){opacity:1;transition:none!important}
 /* the category list fades out at its ends instead of being cut */
 html body.desk.dk-vg-mode .dk-tvc-list:not(#_):not(#__){-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 34px),transparent);padding-bottom:26px}
 /* thin gold scrollbars on the computer (Windows otherwise shows its grey bar) */
