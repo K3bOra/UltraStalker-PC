@@ -2371,9 +2371,9 @@
     fresh.content = hex;
     head.appendChild(fresh);
   }
-  const mo = new MutationObserver(forceRepaintThemeColor);
+  /* v21 unified */ const mo = { observe(){} };
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style", "data-us-theme"] });
-  setTimeout(forceRepaintThemeColor, 150);
+  /* v21 unified */
 })();
 
 /* === v19 2-ROW PLAYER + BRIGHT POSTER BADGES + CLEAR PALETTE ICON + TOP-EDGE STATUS BAR === */
@@ -2711,4 +2711,397 @@
   document.addEventListener("DOMContentLoaded", ensureLastV20);
   window.addEventListener("load", ensureLastV20);
   setTimeout(ensureLastV20, 850);
+})();
+
+/* === v21 BEYOND-PREMIUM: UNIFIED TOP STATUS-BAR COLOR + LUXURY PORTAL ICON + DELETE + LONG-PRESS DRAG === */
+(function () {
+  const CSS_V21 = `
+/* ============================================================================
+   ULTRASTALKER MOBILE v21 — ZERO GREEN LEAKS ON OBSIDIAN/SAPPHIRE
+   + PURE FROSTED-GLASS BOTTOM DOCK + LUXURY PORTAL ICONS + DELETE & DRAG REORDER
+   ============================================================================ */
+@layer cinema {
+  /* 1. PURE TRANSLUCENT FROSTED-GLASS BOTTOM DOCK (.dk-side) — ZERO GREEN TINT EVER! */
+  html body.ph .dk-side,
+  html.us-app body.ph .dk-side,
+  html body.ph .dk-side:not(#_):not(#__),
+  html.us-app body.ph .dk-side:not(#_):not(#__) {
+    background: rgba(12, 16, 22, 0.56) !important;
+    background-color: rgba(12, 16, 22, 0.56) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    backdrop-filter: blur(26px) saturate(165%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(165%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 14px 36px -8px rgba(0, 0, 0, 0.62) !important;
+  }
+  html.us-adaptive-detail body.ph .dk-side,
+  html.us-app.us-adaptive-detail body.ph .dk-side,
+  html.us-adaptive-detail body.ph .dk-side:not(#_):not(#__),
+  html.us-app.us-adaptive-detail body.ph .dk-side:not(#_):not(#__) {
+    background: rgba(var(--us-adapt-scrim-rgb, 12, 16, 22), 0.62) !important;
+    background-color: rgba(var(--us-adapt-scrim-rgb, 12, 16, 22), 0.62) !important;
+    background-image: none !important;
+  }
+  html body.ph .dk-side #dkNav,
+  html.us-app body.ph .dk-side #dkNav {
+    background: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* 2. ZERO GREEN LEAKS ON OBSIDIAN (PURE BLACK) & SAPPHIRE (ROYAL BLUE) THEMES! */
+  html[data-us-theme="obsidian"],
+  html[data-us-theme="obsidian"] body.ph,
+  html.us-app[data-us-theme="obsidian"] body.ph {
+    --usm-bg-top: #090b0f !important;
+    --usm-bg-mid: #07090c !important;
+    --usm-bg-bot: #040507 !important;
+    --usm-dock: rgba(14, 17, 23, 0.62) !important;
+    --cinema-canvas: #080a0d !important;
+    --cinema-panel: #11151d !important;
+    --us-dialog-bg: #0c0f15 !important;
+    background: linear-gradient(180deg, #0b0e14 0%, #07090d 55%, #040507 100%) !important;
+    background-color: #080a0d !important;
+  }
+  html[data-us-theme="obsidian"] body.ph :is(.dk-top, .dk-hero, .dk-src, .poster-card, .live-card, .us-srv-hero, .us-srv-nav, .us-srv-sec) {
+    background-color: rgba(18, 22, 30, 0.78) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+  }
+  html[data-us-theme="obsidian"] body.ph .poster-frame :is(.usc-cap-bl, .usc-cap-br) {
+    background: rgba(10, 12, 18, 0.82) !important;
+  }
+
+  html[data-us-theme="sapphire"],
+  html[data-us-theme="sapphire"] body.ph,
+  html.us-app[data-us-theme="sapphire"] body.ph {
+    --usm-bg-top: #0c1b33 !important;
+    --usm-bg-mid: #091324 !important;
+    --usm-bg-bot: #050c18 !important;
+    --usm-dock: rgba(12, 26, 50, 0.62) !important;
+    --cinema-canvas: #091324 !important;
+    --cinema-panel: #10213d !important;
+    --us-dialog-bg: #0b182e !important;
+    background: linear-gradient(180deg, #0e203d 0%, #091428 55%, #050c18 100%) !important;
+    background-color: #091324 !important;
+  }
+  html[data-us-theme="sapphire"] body.ph :is(.dk-top, .dk-hero, .dk-src, .poster-card, .live-card, .us-srv-hero, .us-srv-nav, .us-srv-sec) {
+    background-color: rgba(15, 32, 60, 0.76) !important;
+    border-color: rgba(160, 198, 255, 0.16) !important;
+  }
+  html[data-us-theme="sapphire"] body.ph .poster-frame :is(.usc-cap-bl, .usc-cap-br) {
+    background: rgba(8, 20, 40, 0.82) !important;
+  }
+
+  /* Ensure adaptive detail page color ALWAYS beats Obsidian/Sapphire/Emerald on detail views */
+  html.us-adaptive-detail,
+  html.us-adaptive-detail body.ph,
+  html.us-app.us-adaptive-detail body.ph {
+    background: radial-gradient(ellipse 92% 52% at 50% 18%, var(--us-adapt-glow, rgba(30, 60, 90, 0.35)), transparent 74%),
+                linear-gradient(180deg, var(--us-adapt-bg, #0b0e14) 0%, var(--us-adapt-bg-deep, #05070a) 100%) !important;
+    background-color: var(--us-adapt-top, var(--us-adapt-bg, #0b0e14)) !important;
+  }
+
+  /* 3. ULTRA-PREMIUM PORTAL CARD ICON MEDALLION + DIRECT DELETE BUTTON + LONG-PRESS DRAG */
+  html body.ph #dkWelcome .dk-src,
+  html.us-app body.ph #dkWelcome .dk-src {
+    position: relative !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    -webkit-touch-callout: none !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease !important;
+  }
+  html body.ph #dkWelcome .dk-src .dk-src-ic,
+  html body.ph #dkWelcome .dk-src .dk-src-av,
+  html.us-app body.ph #dkWelcome .dk-src .dk-src-ic,
+  html.us-app body.ph #dkWelcome .dk-src .dk-src-av {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    border-radius: 14px !important;
+    background: linear-gradient(145deg, rgba(246, 225, 174, 0.20), rgba(212, 168, 87, 0.06)) !important;
+    border: 1px solid rgba(240, 215, 154, 0.38) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 248, 225, 0.28), 0 6px 14px -6px rgba(0, 0, 0, 0.55) !important;
+    color: #f3dcab !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+  }
+  html body.ph #dkWelcome .dk-src .dk-src-ic svg,
+  html body.ph #dkWelcome .dk-src .dk-src-av svg {
+    width: 22px !important;
+    height: 22px !important;
+    stroke: #f3dcab !important;
+    color: #f3dcab !important;
+  }
+
+  /* Direct Delete Trash Button on each Portal Card */
+  html body.ph #dkWelcome .dk-src .us-mob-del-btn {
+    position: relative !important;
+    z-index: 6 !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(255, 118, 118, 0.28) !important;
+    background: rgba(235, 76, 76, 0.14) !important;
+    color: #ff9c9c !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+    margin-inline-start: auto !important;
+    margin-inline-end: 6px !important;
+    padding: 0 !important;
+    transition: background 0.16s ease, transform 0.14s ease !important;
+  }
+  html body.ph #dkWelcome .dk-src .us-mob-del-btn:active {
+    transform: scale(0.90) !important;
+    background: rgba(235, 76, 76, 0.32) !important;
+  }
+  html body.ph #dkWelcome .dk-src .us-mob-del-btn svg {
+    width: 16px !important;
+    height: 16px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 2 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+  }
+
+  /* Long-Press Dragging State */
+  html body.ph #dkWelcome .dk-src.us-dragging {
+    transform: scale(1.03) !important;
+    z-index: 95 !important;
+    border-color: rgba(246, 225, 174, 0.85) !important;
+    box-shadow: 0 22px 48px -10px rgba(0, 0, 0, 0.78), 0 0 0 1.5px rgba(246, 225, 174, 0.72) !important;
+    opacity: 0.96 !important;
+  }
+}
+`;
+  function ensureLastV21() {
+    const head = document.head || document.documentElement;
+    if (!head) return;
+    let el = document.getElementById("usMobFinalV21");
+    if (!el) {
+      el = document.createElement("style");
+      el.id = "usMobFinalV21";
+      el.textContent = CSS_V21;
+    }
+    if (head.lastElementChild !== el) head.appendChild(el);
+  }
+  ensureLastV21();
+  document.addEventListener("DOMContentLoaded", ensureLastV21);
+  window.addEventListener("load", ensureLastV21);
+  setTimeout(ensureLastV21, 900);
+
+  // --- 1. SINGLE AUTHORITATIVE STATUS-BAR THEME-COLOR CONTROLLER (ZERO GREEN CONFLICTS!) ---
+  let activeMetaHex = "";
+  function paintSystemChrome(hex) {
+    if (!hex || hex === activeMetaHex) return;
+    activeMetaHex = hex;
+    const head = document.head || document.documentElement;
+    if (!head) return;
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.remove());
+    const m = document.createElement("meta");
+    m.name = "theme-color";
+    m.content = hex;
+    head.appendChild(m);
+  }
+
+  function computeAuthoritativeHex() {
+    const root = document.documentElement;
+    if (root.classList.contains("us-adaptive-detail")) {
+      const top = root.style.getPropertyValue("--us-adapt-top").trim();
+      if (/^#[0-9a-f]{6}$/i.test(top)) return top;
+      const rgb = root.style.getPropertyValue("--us-adapt-scrim-rgb").trim();
+      if (rgb) {
+        const p = rgb.split(",").map((n) => Math.max(0, Math.min(255, parseInt(n.trim(), 10) || 0)));
+        if (p.length === 3) return "#" + p.map((n) => n.toString(16).padStart(2, "0")).join("");
+      }
+    }
+    const t = root.getAttribute("data-us-theme") || localStorage.getItem("us-desk-theme") || "emerald";
+    return t === "obsidian" ? "#080a0d" : t === "sapphire" ? "#091324" : "#102c24";
+  }
+
+  function syncChromeNow() {
+    paintSystemChrome(computeAuthoritativeHex());
+  }
+  const chromeMo = new MutationObserver(syncChromeNow);
+  chromeMo.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style", "data-us-theme"] });
+  syncChromeNow();
+  setTimeout(syncChromeNow, 250);
+
+  // --- 2. LUXURY PORTAL ICON + DIRECT DELETE BUTTON + LONG-PRESS DRAG REORDER ---
+  const PORTAL_ICON_SVG =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<circle cx="12" cy="12" r="9"/>' +
+    '<path d="M3.6 9h16.8M3.6 15h16.8"/>' +
+    '<path d="M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/>' +
+    '</svg>';
+  const TRASH_SVG =
+    '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+    '<path d="M3 6h18"/>' +
+    '<path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>' +
+    '<path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>' +
+    '<path d="M10 11v6M14 11v6"/>' +
+    '</svg>';
+
+  const isAr = () => !!(window.USLang && window.USLang.ar) || document.documentElement.lang === "ar";
+
+  async function saveNewOrder(listEl) {
+    if (!listEl) return;
+    const ids = [...listEl.querySelectorAll(".dk-src[data-v]")].map((el) => el.dataset.v).filter(Boolean);
+    if (!ids.length) return;
+    try {
+      await fetch("api/connection-reorder", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ids }),
+      });
+      if (window.usMobToast) window.usMobToast(isAr() ? "تم حفظ ترتيب السيرفرات ✓" : "Server order saved ✓");
+    } catch (_) {}
+  }
+
+  function attachLongPressDrag(card) {
+    if (card.dataset.v21Drag === "1") return;
+    card.dataset.v21Drag = "1";
+    let timer = 0, dragging = false, startY = 0;
+
+    function startDrag(clientY) {
+      dragging = true;
+      startY = clientY;
+      card.classList.add("us-dragging");
+      card.dataset.justDragged = "1";
+      try { if (navigator.vibrate) navigator.vibrate(22); } catch (_) {}
+    }
+
+    function moveDrag(clientY) {
+      if (!dragging) return;
+      const parent = card.parentElement;
+      if (!parent) return;
+      const siblings = [...parent.querySelectorAll(":scope > .dk-src")];
+      for (const other of siblings) {
+        if (other === card) continue;
+        const r = other.getBoundingClientRect();
+        const mid = r.top + r.height / 2;
+        if (clientY < mid && card.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_PRECEDING) {
+          parent.insertBefore(card, other);
+          break;
+        } else if (clientY > mid && card.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING) {
+          parent.insertBefore(card, other.nextSibling);
+          break;
+        }
+      }
+    }
+
+    function endDrag() {
+      clearTimeout(timer);
+      if (!dragging) return;
+      dragging = false;
+      card.classList.remove("us-dragging");
+      saveNewOrder(card.parentElement);
+      setTimeout(() => { delete card.dataset.justDragged; }, 220);
+    }
+
+    card.addEventListener("touchstart", (e) => {
+      if (e.target.closest(".us-mob-del-btn, button")) return;
+      if (e.touches.length !== 1) return;
+      const y = e.touches[0].clientY;
+      startY = y;
+      clearTimeout(timer);
+      timer = setTimeout(() => startDrag(y), 380);
+    }, { passive: true });
+
+    card.addEventListener("touchmove", (e) => {
+      if (!e.touches.length) return;
+      const y = e.touches[0].clientY;
+      if (!dragging) {
+        if (Math.abs(y - startY) > 10) clearTimeout(timer);
+        return;
+      }
+      e.preventDefault();
+      moveDrag(y);
+    }, { passive: false });
+
+    card.addEventListener("touchend", endDrag);
+    card.addEventListener("touchcancel", endDrag);
+
+    // Block accidental portal open right after a drag drop
+    card.addEventListener("click", (e) => {
+      if (card.dataset.justDragged === "1") {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+  }
+
+  function enhancePortalCards() {
+    const box = document.getElementById("dkWelcome");
+    if (!box) return;
+    box.querySelectorAll(".dk-src").forEach((card) => {
+      // 1) Upgrade portal icon to luxury globe medallion
+      const ic = card.querySelector(".dk-src-ic, .dk-src-av");
+      if (ic && ic.dataset.v21Ic !== "1") {
+        ic.dataset.v21Ic = "1";
+        ic.innerHTML = PORTAL_ICON_SVG;
+      }
+      // 2) Add direct Delete button beside the chevron
+      if (!card.querySelector(".us-mob-del-btn")) {
+        const id = card.dataset.v || "";
+        if (id) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "us-mob-del-btn";
+          btn.setAttribute("aria-label", isAr() ? "حذف السيرفر" : "Delete server");
+          btn.title = isAr() ? "حذف السيرفر" : "Delete server";
+          btn.innerHTML = TRASH_SVG;
+          btn.addEventListener("click", async (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const nameEl = card.querySelector("b, strong, .dk-src-name");
+            const label = (nameEl && nameEl.textContent.trim()) || "this server";
+            const msg = isAr() ? `حذف السيرفر "${label}" نهائياً؟` : `Delete "${label}"?`;
+            if (!window.confirm(msg)) return;
+            btn.disabled = true;
+            try {
+              const res = await fetch("api/connection-delete-by-id", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ id }),
+              });
+              const data = await res.json().catch(() => ({}));
+              if (data && data.ok) {
+                card.style.transition = "opacity 0.2s ease, transform 0.2s ease";
+                card.style.opacity = "0";
+                card.style.transform = "scale(0.94)";
+                setTimeout(() => card.remove(), 210);
+                if (window.usMobToast) window.usMobToast(isAr() ? "تم حذف السيرفر" : "Server deleted");
+              } else {
+                btn.disabled = false;
+              }
+            } catch (_) {
+              btn.disabled = false;
+            }
+          });
+          const arrow = card.querySelector(".dk-src-go, .dk-go, em");
+          if (arrow && arrow.parentNode === card) card.insertBefore(btn, arrow);
+          else card.appendChild(btn);
+        }
+      }
+      // 3) Enable long-press drag-and-drop reordering
+      attachLongPressDrag(card);
+    });
+  }
+
+  function bootV21() {
+    enhancePortalCards();
+    const obs = new MutationObserver(() => enhancePortalCards());
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootV21);
+  else bootV21();
 })();

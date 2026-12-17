@@ -3,8 +3,8 @@
   "short_name": "Ultra Stalker",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#102c24",
-  "theme_color": "#102c24",
+  "background_color": "#080a0d",
+  "theme_color": "#080a0d",
   "icons": [
     {
       "src": "icons/emerald-192.png",

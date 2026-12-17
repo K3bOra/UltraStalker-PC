@@ -712,6 +712,8 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
     };
     q(".full").onclick = fullscreen;
     document.addEventListener("fullscreenchange", updateFullscreenButton);
+    video.addEventListener("webkitbeginfullscreen", updateFullscreenButton);
+    video.addEventListener("webkitendfullscreen", updateFullscreenButton);
     if (window.ResizeObserver) new ResizeObserver(resizeEngine).observe(stage);
     unmuteBtn.onclick = (e) => {
       e.stopPropagation();
@@ -1540,25 +1542,14 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
     if (msg && msg.style.display !== "none" && msg.classList.contains("err")) return null;
     const r = stage.getBoundingClientRect();
     if (r.width < 40 || r.height < 40) return null;
-    let left = r.left, right = r.right, bottom = r.bottom;
+    let right = r.right, bottom = r.bottom;
     const b = bar.getBoundingClientRect();
     if (b.height && b.top > r.top && !stage.classList.contains("idle")) bottom = Math.min(bottom, b.top - 2);
     if (menu.classList.contains("on")) {
       const m = menu.getBoundingClientRect();
-      if (m.width) {
-        if (m.left > r.left + r.width / 2) right = Math.min(right, m.left - 6);
-        else left = Math.max(left, m.right + 6);
-      }
+      if (m.width) right = Math.min(right, m.left - 6);
     }
-    const drawer = stage.querySelector(".usx-drawer.on");
-    if (drawer) {
-      const d = drawer.getBoundingClientRect();
-      if (d.width) {
-        if (d.left > r.left + r.width / 2) right = Math.min(right, d.left - 6);
-        else left = Math.max(left, d.right + 6);
-      }
-    }
-    const x = Math.max(left, 0), y = Math.max(r.top, 0);
+    const x = Math.max(r.left, 0), y = Math.max(r.top, 0);
     right = Math.min(right, innerWidth);
     bottom = Math.min(bottom, innerHeight);
     if (right - x < 40 || bottom - y < 40) return null;
@@ -1567,7 +1558,7 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
     for (const [px, py] of pts) {
       const el = document.elementFromPoint(px, py);
       if (el && !stage.contains(el)) return null;
-      if (el && el.closest(".usp-menu,.usx-drawer,.usp-note,.usp-unmute")) return null;
+      if (el && el.closest(".usp-menu,.usp-note,.usp-unmute")) return null;
     }
     return { x: Math.round(x), y: Math.round(y), w: Math.round(right - x), h: Math.round(bottom - y) };
   }
@@ -1899,16 +1890,35 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
     };
   }
   function updateFullscreenButton() {
-    const active = box.classList.contains("expanded") || document.fullscreenElement === stage;
+    const active = box.classList.contains("expanded") || document.fullscreenElement === stage || !!(video && video.webkitDisplayingFullscreen);
     const button = bar.querySelector(".full");
+    if (!button) return;
     button.innerHTML = active ? I.exitFull : I.full;
     button.setAttribute("aria-label", active ? "Exit full screen" : "Full screen (F)");
     button.setAttribute("aria-pressed", String(active));
   }
   async function fullscreen() {
     if (!box || box.classList.contains("hidden")) return;
+    // iPhone / iOS Safari native AVPlayer fullscreen (landscape rotation, native scrub, AirPlay, PiP)
+    if (video && video.webkitDisplayingFullscreen) {
+      try { video.webkitExitFullscreen(); } catch (_) {}
+      updateFullscreenButton();
+      return;
+    }
+    if (!isEngine() && !isVlc() && video && (typeof video.webkitEnterFullscreen === "function" || typeof video.webkitEnterFullScreen === "function")) {
+      try {
+        if (video.paused && video.readyState >= 1) video.play().catch(() => {});
+        if (typeof video.webkitEnterFullscreen === "function") video.webkitEnterFullscreen();
+        else video.webkitEnterFullScreen();
+        updateFullscreenButton();
+        return;
+      } catch (_) {
+        // Fall through to standard fullscreen / expanded viewport if iOS declines
+      }
+    }
     if (box.classList.contains("expanded")) {
       box.classList.remove("expanded");
+      try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (_) {}
       updateFullscreenButton();
       return;
     }
@@ -1923,6 +1933,7 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
     }
     if (box.classList.contains("hidden")) return;
     box.classList.add("expanded");
+    try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {}); } catch (_) {}
     updateFullscreenButton();
   }
   function _vlcClick(kind) {

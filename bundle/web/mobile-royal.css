@@ -3293,3 +3293,347 @@ html.us-app body.ph .series-cinematic .dk-person small {
     white-space: normal !important;
   }
 }
+
+/* ============================================================================
+   ULTRASTALKER MOBILE v21 — ZERO GREEN LEAKS ON OBSIDIAN/SAPPHIRE
+   + PURE FROSTED-GLASS BOTTOM DOCK + LUXURY PORTAL ICONS + DELETE & DRAG REORDER
+   ============================================================================ */
+@layer cinema {
+  /* 1. PURE TRANSLUCENT FROSTED-GLASS BOTTOM DOCK (.dk-side) — ZERO GREEN TINT EVER! */
+  html body.ph .dk-side,
+  html.us-app body.ph .dk-side,
+  html body.ph .dk-side:not(#_):not(#__),
+  html.us-app body.ph .dk-side:not(#_):not(#__) {
+    background: rgba(12, 16, 22, 0.56) !important;
+    background-color: rgba(12, 16, 22, 0.56) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    backdrop-filter: blur(26px) saturate(165%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(165%) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 14px 36px -8px rgba(0, 0, 0, 0.62) !important;
+  }
+  html.us-adaptive-detail body.ph .dk-side,
+  html.us-app.us-adaptive-detail body.ph .dk-side,
+  html.us-adaptive-detail body.ph .dk-side:not(#_):not(#__),
+  html.us-app.us-adaptive-detail body.ph .dk-side:not(#_):not(#__) {
+    background: rgba(var(--us-adapt-scrim-rgb, 12, 16, 22), 0.62) !important;
+    background-color: rgba(var(--us-adapt-scrim-rgb, 12, 16, 22), 0.62) !important;
+    background-image: none !important;
+  }
+  html body.ph .dk-side #dkNav,
+  html.us-app body.ph .dk-side #dkNav {
+    background: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* 2. ZERO GREEN LEAKS ON OBSIDIAN (PURE BLACK) & SAPPHIRE (ROYAL BLUE) THEMES! */
+  html[data-us-theme="obsidian"],
+  html[data-us-theme="obsidian"] body.ph,
+  html.us-app[data-us-theme="obsidian"] body.ph {
+    --usm-bg-top: #090b0f !important;
+    --usm-bg-mid: #07090c !important;
+    --usm-bg-bot: #040507 !important;
+    --usm-dock: rgba(14, 17, 23, 0.62) !important;
+    --cinema-canvas: #080a0d !important;
+    --cinema-panel: #11151d !important;
+    --us-dialog-bg: #0c0f15 !important;
+    background: linear-gradient(180deg, #0b0e14 0%, #07090d 55%, #040507 100%) !important;
+    background-color: #080a0d !important;
+  }
+  html[data-us-theme="obsidian"] body.ph :is(.dk-top, .dk-hero, .dk-src, .poster-card, .live-card, .us-srv-hero, .us-srv-nav, .us-srv-sec) {
+    background-color: rgba(18, 22, 30, 0.78) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+  }
+  html[data-us-theme="obsidian"] body.ph .poster-frame :is(.usc-cap-bl, .usc-cap-br) {
+    background: rgba(10, 12, 18, 0.82) !important;
+  }
+
+  html[data-us-theme="sapphire"],
+  html[data-us-theme="sapphire"] body.ph,
+  html.us-app[data-us-theme="sapphire"] body.ph {
+    --usm-bg-top: #0c1b33 !important;
+    --usm-bg-mid: #091324 !important;
+    --usm-bg-bot: #050c18 !important;
+    --usm-dock: rgba(12, 26, 50, 0.62) !important;
+    --cinema-canvas: #091324 !important;
+    --cinema-panel: #10213d !important;
+    --us-dialog-bg: #0b182e !important;
+    background: linear-gradient(180deg, #0e203d 0%, #091428 55%, #050c18 100%) !important;
+    background-color: #091324 !important;
+  }
+  html[data-us-theme="sapphire"] body.ph :is(.dk-top, .dk-hero, .dk-src, .poster-card, .live-card, .us-srv-hero, .us-srv-nav, .us-srv-sec) {
+    background-color: rgba(15, 32, 60, 0.76) !important;
+    border-color: rgba(160, 198, 255, 0.16) !important;
+  }
+  html[data-us-theme="sapphire"] body.ph .poster-frame :is(.usc-cap-bl, .usc-cap-br) {
+    background: rgba(8, 20, 40, 0.82) !important;
+  }
+
+  /* Ensure adaptive detail page color ALWAYS beats Obsidian/Sapphire/Emerald on detail views */
+  html.us-adaptive-detail,
+  html.us-adaptive-detail body.ph,
+  html.us-app.us-adaptive-detail body.ph {
+    background: radial-gradient(ellipse 92% 52% at 50% 18%, var(--us-adapt-glow, rgba(30, 60, 90, 0.35)), transparent 74%),
+                linear-gradient(180deg, var(--us-adapt-bg, #0b0e14) 0%, var(--us-adapt-bg-deep, #05070a) 100%) !important;
+    background-color: var(--us-adapt-top, var(--us-adapt-bg, #0b0e14)) !important;
+  }
+
+  /* 3. ULTRA-PREMIUM PORTAL CARD ICON MEDALLION + DIRECT DELETE BUTTON + LONG-PRESS DRAG */
+  html body.ph #dkWelcome .dk-src,
+  html.us-app body.ph #dkWelcome .dk-src {
+    position: relative !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    -webkit-touch-callout: none !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease !important;
+  }
+  html body.ph #dkWelcome .dk-src .dk-src-ic,
+  html body.ph #dkWelcome .dk-src .dk-src-av,
+  html.us-app body.ph #dkWelcome .dk-src .dk-src-ic,
+  html.us-app body.ph #dkWelcome .dk-src .dk-src-av {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    border-radius: 14px !important;
+    background: linear-gradient(145deg, rgba(246, 225, 174, 0.20), rgba(212, 168, 87, 0.06)) !important;
+    border: 1px solid rgba(240, 215, 154, 0.38) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 248, 225, 0.28), 0 6px 14px -6px rgba(0, 0, 0, 0.55) !important;
+    color: #f3dcab !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+  }
+  html body.ph #dkWelcome .dk-src .dk-src-ic svg,
+  html body.ph #dkWelcome .dk-src .dk-src-av svg {
+    width: 22px !important;
+    height: 22px !important;
+    stroke: #f3dcab !important;
+    color: #f3dcab !important;
+  }
+
+  /* Direct Delete Trash Button on each Portal Card */
+  html body.ph #dkWelcome .dk-src .us-mob-del-btn {
+    position: relative !important;
+    z-index: 6 !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(255, 118, 118, 0.28) !important;
+    background: rgba(235, 76, 76, 0.14) !important;
+    color: #ff9c9c !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+    margin-inline-start: auto !important;
+    margin-inline-end: 6px !important;
+    padding: 0 !important;
+    transition: background 0.16s ease, transform 0.14s ease !important;
+  }
+  html body.ph #dkWelcome .dk-src .us-mob-del-btn:active {
+    transform: scale(0.90) !important;
+    background: rgba(235, 76, 76, 0.32) !important;
+  }
+  html body.ph #dkWelcome .dk-src .us-mob-del-btn svg {
+    width: 16px !important;
+    height: 16px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 2 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+  }
+
+  /* Long-Press Dragging State */
+  html body.ph #dkWelcome .dk-src.us-dragging {
+    transform: scale(1.03) !important;
+    z-index: 95 !important;
+    border-color: rgba(246, 225, 174, 0.85) !important;
+    box-shadow: 0 22px 48px -10px rgba(0, 0, 0, 0.78), 0 0 0 1.5px rgba(246, 225, 174, 0.72) !important;
+    opacity: 0.96 !important;
+  }
+}
+
+/* =====================================================================
+   v22-FINAL:
+   1. Player Control Bar (.usp-bar) — Zero right-edge clipping, Fullscreen ALWAYS visible
+   2. Player Modal Theme Parity (Obsidian & Sapphire zero green tint)
+   3. Expanded Cinema Fullscreen Mode (100vw x 100dvh, landscape-ready)
+   4. Live TV Default Picon (.live-picon-placeholder) — Full matching size
+   ===================================================================== */
+@layer cinema {
+  /* 1. Compact Mobile Player Bar — Every button fits inside 340px with zero clipping */
+  html body.ph .usp:not(#_):not(#__):not(#___) .usp-bar,
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___) .usp-bar {
+    padding: 14px 8px 9px !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    background: linear-gradient(0deg, rgba(6, 8, 12, 0.94) 0%, rgba(6, 8, 12, 0.68) 60%, rgba(6, 8, 12, 0) 100%) !important;
+  }
+  html body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-seek,
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-seek {
+    width: 100% !important;
+    margin: 0 0 8px 0 !important;
+    gap: 8px !important;
+    padding: 0 2px !important;
+    box-sizing: border-box !important;
+  }
+  html body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-row,
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 3px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  html body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-row .sp,
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-row .sp {
+    flex: 0 1 6px !important;
+    min-width: 0 !important;
+  }
+  html body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-vol,
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-vol {
+    display: none !important;
+  }
+  html body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-ic.pip,
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-ic.pip {
+    display: none !important;
+  }
+  html body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-ic,
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-ic {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    max-width: 32px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 9px !important;
+    flex: 0 0 32px !important;
+  }
+  html body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-ic.pp,
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-ic.pp {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    flex: 0 0 38px !important;
+  }
+  html body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-ic svg,
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-ic svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+  html body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-ic.skip-back svg,
+  html body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-ic.skip-forward svg,
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-ic.skip-back svg,
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-ic.skip-forward svg {
+    width: 22px !important;
+    height: 22px !important;
+  }
+  html body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-ic.full,
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___) .usp-bar .usp-ic.full {
+    display: grid !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: rgba(246, 225, 174, 0.14) !important;
+    border: 1px solid rgba(246, 225, 174, 0.28) !important;
+    color: #f6e1ae !important;
+  }
+  html body.ph .usp:not(#_):not(#__):not(#___) .usp-bar :is(.usp-live, .usp-eng, .usp-badge, .usp-pill, .usp-engine, .usp-qual),
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___) .usp-bar :is(.usp-live, .usp-eng, .usp-badge, .usp-pill, .usp-engine, .usp-qual) {
+    padding: 3px 7px !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.04em !important;
+    gap: 4px !important;
+    white-space: nowrap !important;
+    flex-shrink: 1 !important;
+    min-width: 0 !important;
+  }
+
+  /* 2. Theme-Matched Player Modal (Zero green leak on Obsidian & Sapphire) */
+  html[data-us-theme="obsidian"] body.ph .usp-card:not(#_):not(#__):not(#___),
+  html[data-us-theme="obsidian"] body.ph .usp-head:not(#_):not(#__):not(#___) {
+    background: linear-gradient(180deg, rgba(16, 20, 27, 0.96) 0%, rgba(10, 13, 18, 0.98) 100%) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+  }
+  html[data-us-theme="sapphire"] body.ph .usp-card:not(#_):not(#__):not(#___),
+  html[data-us-theme="sapphire"] body.ph .usp-head:not(#_):not(#__):not(#___) {
+    background: linear-gradient(180deg, rgba(13, 27, 52, 0.96) 0%, rgba(8, 17, 36, 0.98) 100%) !important;
+    border-color: rgba(145, 185, 255, 0.22) !important;
+  }
+
+  /* 3. Expanded Cinema Fullscreen Mode (Edge-to-edge on Ultra engine + landscape ready) */
+  html body.ph .usp.expanded:not(#_):not(#__):not(#___) {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    z-index: 999999 !important;
+    background: #000 !important;
+  }
+  html body.ph .usp.expanded:not(#_):not(#__):not(#___) .usp-card {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    border-radius: 0 !important;
+    border: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    background: #000 !important;
+  }
+  html body.ph .usp.expanded:not(#_):not(#__):not(#___) .usp-stage {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+  }
+  html body.ph .usp.expanded:not(#_):not(#__):not(#___) .usp-bar {
+    padding-bottom: max(12px, env(safe-area-inset-bottom)) !important;
+    padding-left: max(12px, env(safe-area-inset-left)) !important;
+    padding-right: max(12px, env(safe-area-inset-right)) !important;
+  }
+
+  /* 4. Live TV Default Picon (.live-picon-placeholder) — Full matching size */
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-picon-frame {
+    position: relative !important;
+    width: 64px !important;
+    min-width: 64px !important;
+    max-width: 64px !important;
+    height: 46px !important;
+    flex: 0 0 64px !important;
+    overflow: hidden !important;
+  }
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-picon-placeholder {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    background-image: url("live-placeholder.png") !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-size: 148px auto !important;
+    opacity: 0.94 !important;
+    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.50)) !important;
+    pointer-events: none !important;
+  }
+}

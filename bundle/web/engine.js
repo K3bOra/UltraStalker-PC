@@ -528,14 +528,17 @@
         try {
           out = await this.raw(this.endpoint, params, this.token);
         } catch (e) {
-          if (e.status === 401 && attempt === 0) {
+          const transient = !e.status || e.status === 401 || e.status === 403 || e.status === 429 || e.status >= 500;
+          if (transient && attempt === 0) {
+            await new Promise((r) => setTimeout(r, 350));
             await this.authorize(true);
             continue;
           }
           throw e;
         }
-        const bad = out.js == null && /authoriz|invalid token|access denied/i.test(out.text);
+        const bad = out.js == null || (typeof out.js === "string" && !out.js.trim());
         if (bad && attempt === 0) {
+          await new Promise((r) => setTimeout(r, 350));
           await this.authorize(true);
           continue;
         }
@@ -583,9 +586,19 @@
         rows = await this.categoryRows(media, "get_categories");
         if (!rows.length) rows = await this.categoryRows(media, "get_genres");
       }
-      return rows
+      let mapped = rows
         .map((r) => ({ id: str(r.id ?? r.category_id ?? r.genre_id), title: label(r), censored: String(r.censored ?? "") === "1" || r.censored === true }))
         .filter((r) => r.id !== "" && r.title);
+      if (!mapped.length && !this._catRetry) {
+        this._catRetry = true;
+        try {
+          await new Promise((r) => setTimeout(r, 400));
+          await this.authorize(true);
+          mapped = await this.categories(media);
+        } catch (_) {}
+        this._catRetry = false;
+      }
+      return mapped;
     }
     listParams(media, category, page) {
       const params = { type: media, action: "get_ordered_list", p: String(page), JsHttpRequest: "1-xml" };
@@ -603,6 +616,18 @@
         js = await this.call(params);
         rows = Stalker.rows(js);
         if (rows.length || search) break;
+      }
+      if (!rows.length && !search && page === 1 && !this._pageRetry) {
+        this._pageRetry = true;
+        try {
+          await new Promise((r) => setTimeout(r, 380));
+          await this.authorize(true);
+          const retryRes = await this.page(media, category, page, search);
+          this._pageRetry = false;
+          if (retryRes && retryRes.rows && retryRes.rows.length) return retryRes;
+        } catch (_) {
+          this._pageRetry = false;
+        }
       }
       const meta = js && typeof js === "object" && !Array.isArray(js) ? js : {};
       const total = Number(meta.total_items || meta.total || 0) || 0;
@@ -1009,12 +1034,28 @@
       const k = key || action + JSON.stringify(extra);
       if (this.cache.has(k)) return this.cache.get(k);
       const q = new URLSearchParams(Object.assign({ username: this.c.user, password: this.c.pass }, action ? { action } : {}, extra));
-      const res = await this.transport(this.c.base + "/player_api.php?" + q.toString(), { "User-Agent": ua || this.ua || "VLC/3.0.20 LibVLC/3.0.20" }, { timeout: 45000 });
-      const text = await res.text();
-      if (this.transport !== relayFetch && !res.ok) throw new WebError("Server answered " + res.status, res.status);
-      const js = parseJsonText(text);
-      if (js === undefined) throw new WebError(res.ok ? "Server sent an unreadable answer" : "Server answered " + res.status, 502);
-      if (action && !/info$/.test(action)) this.cache.set(k, js);
+      const url = this.c.base + "/player_api.php?" + q.toString();
+      const hdr = { "User-Agent": ua || this.ua || "VLC/3.0.20 LibVLC/3.0.20" };
+      let js, lastErr = null;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const res = await this.transport(url, hdr, { timeout: 45000 });
+          const text = await res.text();
+          if (this.transport !== relayFetch && !res.ok) throw new WebError("Server answered " + res.status, res.status);
+          const parsed = parseJsonText(text);
+          if (parsed === undefined) throw new WebError(res.ok ? "Server sent an unreadable answer" : "Server answered " + res.status, 502);
+          js = parsed;
+          const nonEmpty = Array.isArray(js) ? js.length > 0 : (js && typeof js === "object" && Object.keys(js).length > 0);
+          if (nonEmpty || !action || attempt === 1) break;
+        } catch (e) {
+          lastErr = e;
+          if (attempt === 1) throw e;
+        }
+        await new Promise((r) => setTimeout(r, 450));
+      }
+      if (js === undefined && lastErr) throw lastErr;
+      const shouldCache = action && !/info$/.test(action) && (Array.isArray(js) ? js.length > 0 : (js && typeof js === "object" && Object.keys(js).length > 0));
+      if (shouldCache) this.cache.set(k, js);
       return js;
     }
     streamUrl(kind, sid, ext) {
@@ -1106,8 +1147,15 @@
       const extra = category && category !== "*" ? { category_id: category } : {};
       const key = "list:" + media + ":" + (extra.category_id || "*");
       if (this.cache.has(key)) return this.cache.get(key);
-      const rows = this.normalise(media, await this.api(action, extra, "raw:" + key), extra.category_id);
-      this.cache.set(key, rows);
+      let rows = this.normalise(media, await this.api(action, extra, "raw:" + key), extra.category_id);
+      if (!rows.length) {
+        this.cache.delete("raw:" + key);
+        await new Promise((r) => setTimeout(r, 450));
+        try {
+          rows = this.normalise(media, await this.api(action, extra, "raw:" + key), extra.category_id);
+        } catch (_) {}
+      }
+      if (rows.length) this.cache.set(key, rows);
       return rows;
     }
     async page(media, category, page) {
@@ -1635,7 +1683,12 @@
     const p = findProfile(account);
     const media = q(url, "type");
     if (!MEDIA.includes(media)) throw new WebError("invalid media type");
-    const rows = (await client(p).categories(media)).slice();
+    let rows = (await client(p).categories(media)).slice();
+    if (!rows.length) {
+      CLIENTS.delete(accountId(p));
+      await new Promise((r) => setTimeout(r, 450));
+      try { rows = (await client(p).categories(media)).slice(); } catch (_) {}
+    }
     const special = [];
     if (media !== "itv" && profileKind(p) !== "m3u") {
       const own = rows.findIndex((r) => ADDED_LABELS.has(labelKey(r.title)));
@@ -3239,6 +3292,49 @@ async function checkPortalExpiry(profile, signal) {
   };
 
   
+
+  API["connection-delete-by-id"] = (url, body) => {
+    const id = String((body && body.id) || "").trim();
+    if (!id) throw new WebError("missing connection id");
+    const all = activeProfiles();
+    const match = all.find((p) => accountId(p) === id);
+    if (!match) return { ok: false, removed: 0, message: "Connection not found" };
+    const key = keyText(profileKey(match));
+    const before = store.profiles();
+    const rows = before.filter((x) => { const n = normalizeProfile(x); return !(n && keyText(profileKey(n)) === key); });
+    store.setProfiles(rows);
+    if (store.textProfiles().some((x) => { const n = normalizeProfile(x); return n && keyText(profileKey(n)) === key; })) {
+      const dis = store.disabled();
+      if (!dis.some((d) => keyText(d) === key)) dis.push(profileKey(match));
+      store.setDisabled(dis);
+    }
+    return { ok: true, removed: 1, message: "Connection removed" };
+  };
+
+  API["connection-reorder"] = (url, body) => {
+    const ids = Array.isArray(body && body.ids) ? body.ids.map(String) : [];
+    if (!ids.length) return { ok: false };
+    const rank = new Map(ids.map((id, i) => [id, i]));
+    const saved = store.profiles().slice();
+    const text = store.textProfiles().slice();
+    // Promote any reordered text profiles into saved profiles so order persists cleanly
+    const merged = saved.concat(text.filter((t) => {
+      const nt = normalizeProfile(t);
+      if (!nt) return false;
+      const kt = keyText(profileKey(nt));
+      return !saved.some((s) => { const ns = normalizeProfile(s); return ns && keyText(profileKey(ns)) === kt; });
+    }));
+    merged.sort((a, b) => {
+      const na = normalizeProfile(a), nb = normalizeProfile(b);
+      const ia = na ? accountId(na) : "", ib = nb ? accountId(nb) : "";
+      const ra = rank.has(ia) ? rank.get(ia) : 999999;
+      const rb = rank.has(ib) ? rank.get(ib) : 999999;
+      return ra - rb;
+    });
+    store.setProfiles(merged);
+    return { ok: true, count: merged.length };
+  };
+
   const originalDesktopCategories = API["browse/categories"];
   if (typeof originalDesktopCategories !== "function") throw new Error("Missing categories API");
   API["browse/categories"] = async (url, body) => {
