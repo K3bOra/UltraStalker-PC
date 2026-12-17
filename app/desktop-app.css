@@ -9979,3 +9979,59 @@ html.us-app dialog.us-pal .us-pal-foot kbd {
     -webkit-backdrop-filter: none !important;
   }
 }
+/* === ZERO POSTER HOVER ANIMATION / ZERO LAG (KILLS .poster-frame JUMP, 60px SHADOW & PLAY CIRCLE) === */
+@layer cinema {
+  html.us-app body.desk :is(#browseItems, #favoritesResults, #searchResults, #localResults) .poster-card:not(#_):not(#__):not(#___):not(#____),
+  html.us-app body.desk :is(#browseItems, #favoritesResults, #searchResults, #localResults) .poster-card:not(#_):not(#__):not(#___):not(#____):is(:hover, :focus-visible, :focus-within) {
+    transform: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+
+  /* Clean instant gold border on hover — zero animation lag */
+  html.us-app body.desk :is(#browseItems, #favoritesResults, #searchResults, #localResults) .poster-card:not(#_):not(#__):not(#___):not(#____):is(:hover, :focus-visible) {
+    border-color: rgba(234, 207, 154, 0.88) !important;
+  }
+
+  /* Kill .poster-frame translateY(-7px), triple 60px box-shadow, and transitions from desktop.css */
+  html.us-app body.desk :is(#browseItems, #favoritesResults, #searchResults, #localResults) .poster-card .poster-frame:not(#_):not(#__):not(#___):not(#____),
+  html.us-app body.desk :is(#browseItems, #favoritesResults, #searchResults, #localResults) .poster-card:is(:hover, :focus-visible, :focus-within) .poster-frame:not(#_):not(#__):not(#___):not(#____) {
+    transform: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+
+  /* Keep the gold play circle (::before) crisp & instant (0ms, no scale/shadow lag); kill sheen (::after) & .poster-glow */
+  html.us-app body.desk :is(#browseItems, #favoritesResults, #searchResults, #localResults) .poster-card .poster-frame:not(#_):not(#__):not(#___):not(#____)::before {
+    transition: none !important;
+    transform: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+  }
+  html.us-app body.desk :is(#browseItems, #favoritesResults, #searchResults, #localResults) .poster-card:is(:hover, :focus-visible) .poster-frame:not(#_):not(#__):not(#___):not(#____)::before {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  html.us-app body.desk :is(#browseItems, #favoritesResults, #searchResults, #localResults) .poster-card .poster-frame:not(#_):not(#__):not(#___):not(#____)::after,
+  html.us-app body.desk :is(#browseItems, #favoritesResults, #searchResults, #localResults) .poster-card .poster-glow {
+    display: none !important;
+    content: none !important;
+    opacity: 0 !important;
+  }
+
+  /* Kill poster image scale(1.045), brightness(.82), and 500ms transitions */
+  html.us-app body.desk :is(#browseItems, #favoritesResults, #searchResults, #localResults) .poster-card :is(.poster-image, .poster-frame img):not(#_):not(#__):not(#___):not(#____),
+  html.us-app body.desk :is(#browseItems, #favoritesResults, #searchResults, #localResults) .poster-card:is(:hover, :focus-visible) :is(.poster-image, .poster-frame img):not(#_):not(#__):not(#___):not(#____) {
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+
+  /* Instant favorite star visibility (no scale/fade transition) */
+  html.us-app body.desk :is(#browseItems, #favoritesResults, #searchResults, #localResults) .poster-card .poster-frame .favorite-action:not(#_):not(#__):not(#___):not(#____) {
+    transition: none !important;
+    box-shadow: none !important;
+  }
+}
