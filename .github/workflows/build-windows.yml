@@ -99,7 +99,7 @@ jobs:
           }
           Write-Host "Bundled VLC ready at .\vlc\vlc.exe"
 
-      - name: Build Windows Setup & Portable EXE
+      - name: Build Windows Setup EXE
         run: npm run build:win
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: false
@@ -117,7 +117,6 @@ jobs:
           name: UltraStalker-v${{ steps.meta.outputs.version }}-Windows-EXE
           path: |
             dist/UltraStalker-Setup-*.exe
-            dist/UltraStalker-*-Portable.exe
             dist/latest.yml
           retention-days: 30
 
@@ -134,11 +133,9 @@ jobs:
             ## UltraStalker PC FINAL v${{ steps.meta.outputs.version }}
 
             - **Setup Installer (`UltraStalker-Setup-${{ steps.meta.outputs.version }}.exe`)**: Full Windows installer with Start Menu/Desktop shortcuts and automatic updates.
-            - **Portable (`UltraStalker-${{ steps.meta.outputs.version }}-Portable.exe`)**: Single-file portable version — no installation required.
             - **VLC 3.0.21 Bundled**: Works out of the box with hardware decoding and Live TV MPEG-TS fixes.
           files: |
             dist/UltraStalker-Setup-*.exe
-            dist/UltraStalker-*-Portable.exe
             dist/*.blockmap
             dist/latest.yml
         env:
