@@ -790,13 +790,13 @@ html.us-web body.ph .us-recent-live-row {
    ===================================================================== */
 
 /* 1. LIVE TV: Clean spacing between frameless picon and channel title */
-html.us-app body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) {
+html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) {
   gap: 18px !important;
   column-gap: 18px !important;
   padding: 12px 14px !important;
   align-items: center !important;
 }
-html.us-app body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-picon-frame {
+html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-picon-frame {
   width: 64px !important;
   min-width: 64px !important;
   max-width: 64px !important;
@@ -805,14 +805,14 @@ html.us-app body.ph :is(#browseItems, #favoritesResults, #searchResults, #localR
   overflow: hidden !important;
   flex: 0 0 64px !important;
 }
-html.us-app body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card .live-copy,
-html.us-app body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card .item-copy {
+html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card .live-copy,
+html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card .item-copy {
   padding-inline-start: 4px !important;
   min-width: 0 !important;
 }
 
 /* 2. CHAMPAGNE METALLIC GOLD DETAIL TITLES (Exact PC Foil Look) */
-html.us-app body.ph :is(#movieTitle, #seriesTitle):not(:has(img)):not(#_):not(#__):not(#___) {
+html body.ph :is(#movieTitle, #seriesTitle):not(:has(img)):not(#_):not(#__):not(#___) {
   background: linear-gradient(180deg, #fffef8 0%, #f5e2b5 46%, #d5ac56 100%) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
@@ -822,7 +822,7 @@ html.us-app body.ph :is(#movieTitle, #seriesTitle):not(:has(img)):not(#_):not(#_
   letter-spacing: -0.015em !important;
   font-weight: 800 !important;
 }
-html.us-app body.ph :is(#movieTitle, #seriesTitle) img.us-title-logo {
+html body.ph :is(#movieTitle, #seriesTitle) img.us-title-logo {
   max-width: min(82vw, 320px) !important;
   max-height: 92px !important;
   width: auto !important;
@@ -834,7 +834,7 @@ html.us-app body.ph :is(#movieTitle, #seriesTitle) img.us-title-logo {
 }
 
 /* 3. FIX DOUBLED FLOATING BACK BUTTON -> Single Clean Inline Frosted Pill */
-html.us-app body.ph .series-cinematic :is(.detail-back, #backMovieItems, #backSeriesItems):not(#_):not(#__):not(#___):not(#____) {
+html body.ph .series-cinematic :is(.detail-back, #backMovieItems, #backSeriesItems):not(#_):not(#__):not(#___):not(#____) {
   position: relative !important;
   top: auto !important;
   left: auto !important;
@@ -858,20 +858,20 @@ html.us-app body.ph .series-cinematic :is(.detail-back, #backMovieItems, #backSe
   -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
   box-shadow: 0 8px 22px -12px rgba(0, 0, 0, 0.65), inset 0 1px rgba(255, 252, 240, 0.18) !important;
 }
-html.us-app.lang-ar body.ph .series-cinematic :is(.detail-back, #backMovieItems, #backSeriesItems):not(#_):not(#__):not(#___):not(#____) {
+html.lang-ar body.ph .series-cinematic :is(.detail-back, #backMovieItems, #backSeriesItems):not(#_):not(#__):not(#___):not(#____) {
   padding: 0 6px 0 18px !important;
 }
-html.us-app.lang-ar body.ph .series-cinematic :is(.detail-back, #backMovieItems, #backSeriesItems):not(#_):not(#__):not(#___):not(#____)::after {
+html.lang-ar body.ph .series-cinematic :is(.detail-back, #backMovieItems, #backSeriesItems):not(#_):not(#__):not(#___):not(#____)::after {
   content: "رجوع" !important;
 }
-html.us-app body.ph .series-cinematic :is(.detail-back, #backMovieItems, #backSeriesItems):not(#_):not(#__):not(#___):not(#____)::after {
+html body.ph .series-cinematic :is(.detail-back, #backMovieItems, #backSeriesItems):not(#_):not(#__):not(#___):not(#____)::after {
   font-size: 13.5px !important;
   font-weight: 700 !important;
   color: #f7efe0 !important;
 }
 
 /* 4. TRUE TRANSLUCENT FROSTED GLASS CAPSULES ON DETAIL PAGES (Zero Black/Dark-Brown Pills) */
-html.us-app body.ph .series-cinematic :is(.series-kicker, .series-chip:not(.dk-year):not(.dk-gold), .favorite-action, .usi-btn):not(#_):not(#__):not(#___):not(#____) {
+html body.ph .series-cinematic :is(.series-kicker, .series-chip:not(.dk-year):not(.dk-gold), .favorite-action, .usi-btn):not(#_):not(#__):not(#___):not(#____) {
   background: rgba(255, 255, 255, 0.10) !important;
   background-color: rgba(255, 255, 255, 0.10) !important;
   background-image: none !important;
@@ -882,7 +882,7 @@ html.us-app body.ph .series-cinematic :is(.series-kicker, .series-chip:not(.dk-y
   -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
   box-shadow: 0 6px 18px -10px rgba(0, 0, 0, 0.55), inset 0 1px rgba(255, 252, 240, 0.16) !important;
 }
-html.us-app body.ph .series-cinematic .series-chip.dk-gold:not(#_):not(#__):not(#___):not(#____) {
+html body.ph .series-cinematic .series-chip.dk-gold:not(#_):not(#__):not(#___):not(#____) {
   background: rgba(232, 201, 134, 0.16) !important;
   background-color: rgba(232, 201, 134, 0.16) !important;
   background-image: none !important;
@@ -891,7 +891,7 @@ html.us-app body.ph .series-cinematic .series-chip.dk-gold:not(#_):not(#__):not(
   backdrop-filter: blur(16px) saturate(145%) !important;
   -webkit-backdrop-filter: blur(16px) saturate(145%) !important;
 }
-html.us-app body.ph .series-cinematic :is(.favorite-action, .usi-btn, .us-trailer) {
+html body.ph .series-cinematic :is(.favorite-action, .usi-btn, .us-trailer) {
   min-height: 44px !important;
   padding: 0 18px !important;
   border-radius: 999px !important;
@@ -902,15 +902,15 @@ html.us-app body.ph .series-cinematic :is(.favorite-action, .usi-btn, .us-traile
   font-weight: 700 !important;
   font-size: 13.5px !important;
 }
-html.us-app body.ph .series-cinematic .usi-btn svg {
+html body.ph .series-cinematic .usi-btn svg {
   width: 17px !important;
   height: 17px !important;
   stroke: #f3dca4 !important;
   fill: none !important;
   stroke-width: 2 !important;
 }
-html.us-app body.ph .series-cinematic .detail-actions,
-html.us-app body.ph .series-cinematic .trailer-actions {
+html body.ph .series-cinematic .detail-actions,
+html body.ph .series-cinematic .trailer-actions {
   display: flex !important;
   flex-wrap: wrap !important;
   align-items: center !important;
@@ -919,7 +919,7 @@ html.us-app body.ph .series-cinematic .trailer-actions {
 }
 
 /* 5. ARABIC / ENGLISH STORY LANGUAGE TOGGLE (.us-story-head) */
-html.us-app body.ph .series-cinematic :is(.series-overview, .movie-overview) {
+html body.ph .series-cinematic :is(.series-overview, .movie-overview) {
   background: rgba(255, 255, 255, 0.065) !important;
   border: 1px solid rgba(232, 207, 148, 0.24) !important;
   border-radius: 22px !important;
@@ -927,20 +927,20 @@ html.us-app body.ph .series-cinematic :is(.series-overview, .movie-overview) {
   -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
   padding: 18px 18px 20px !important;
 }
-html.us-app body.ph .series-cinematic .us-story-head {
+html body.ph .series-cinematic .us-story-head {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
   gap: 10px !important;
   margin-bottom: 12px !important;
 }
-html.us-app body.ph .series-cinematic .us-story-head strong {
+html body.ph .series-cinematic .us-story-head strong {
   color: #f0d79a !important;
   font-size: 15px !important;
   font-weight: 800 !important;
   letter-spacing: 0.02em !important;
 }
-html.us-app body.ph .series-cinematic .us-story-head [role="group"] {
+html body.ph .series-cinematic .us-story-head [role="group"] {
   display: inline-flex !important;
   gap: 3px !important;
   padding: 3px !important;
@@ -950,7 +950,7 @@ html.us-app body.ph .series-cinematic .us-story-head [role="group"] {
   backdrop-filter: blur(14px) !important;
   -webkit-backdrop-filter: blur(14px) !important;
 }
-html.us-app body.ph .series-cinematic .us-story-head button {
+html body.ph .series-cinematic .us-story-head button {
   border: 0 !important;
   border-radius: 999px !important;
   padding: 5px 12px !important;
@@ -959,19 +959,19 @@ html.us-app body.ph .series-cinematic .us-story-head button {
   background: transparent !important;
   color: #e9e2d2 !important;
 }
-html.us-app body.ph .series-cinematic .us-story-head button[aria-pressed="true"] {
+html body.ph .series-cinematic .us-story-head button[aria-pressed="true"] {
   background: linear-gradient(135deg, #f6e1ae 0%, #d8ae5e 100%) !important;
   color: #161108 !important;
   -webkit-text-fill-color: #161108 !important;
 }
-html.us-app body.ph .series-cinematic .us-story-copy {
+html body.ph .series-cinematic .us-story-copy {
   color: rgba(244, 240, 232, 0.92) !important;
   font-size: 14.5px !important;
   line-height: 1.75 !important;
 }
 
 /* 6. PC 4-CORNER POSTER CAPSULES (.usc-cap) ON MOBILE (Year/Quality TL, ★ Rating TR, Seasons/Runtime BL, Age BR) */
-html.us-app body.ph .poster-frame .usc-cap {
+html body.ph .poster-frame .usc-cap {
   position: absolute !important;
   z-index: 4 !important;
   display: inline-flex !important;
@@ -993,7 +993,7 @@ html.us-app body.ph .poster-frame .usc-cap {
   overflow: hidden !important;
   text-overflow: ellipsis !important;
 }
-html.us-app body.ph .poster-frame .usc-cap svg {
+html body.ph .poster-frame .usc-cap svg {
   width: 10.5px !important;
   height: 10.5px !important;
   flex: 0 0 auto !important;
@@ -1001,39 +1001,39 @@ html.us-app body.ph .poster-frame .usc-cap svg {
   fill: none !important;
   stroke-width: 2.1 !important;
 }
-html.us-app body.ph .poster-frame .usc-cap-rate svg {
+html body.ph .poster-frame .usc-cap-rate svg {
   fill: #f3ca65 !important;
   stroke: none !important;
 }
-html.us-app body.ph .poster-frame .usc-cap-tl { top: 7px !important; left: 7px !important; }
-html.us-app body.ph .poster-frame .usc-cap-tr {
+html body.ph .poster-frame .usc-cap-tl { top: 7px !important; left: 7px !important; }
+html body.ph .poster-frame .usc-cap-tr {
   top: 7px !important;
   right: 7px !important;
   color: #f8e2a8 !important;
   border-color: rgba(245, 222, 168, 0.38) !important;
 }
-html.us-app body.ph .poster-frame .usc-cap-bl {
+html body.ph .poster-frame .usc-cap-bl {
   bottom: 7px !important;
   left: 7px !important;
   color: #f1e6c9 !important;
   border-color: rgba(232, 207, 148, 0.30) !important;
 }
-html.us-app body.ph .poster-frame .usc-cap-br {
+html body.ph .poster-frame .usc-cap-br {
   bottom: 7px !important;
   right: 7px !important;
   color: #e4ede9 !important;
 }
-html.us-app body.ph .poster-frame .usc-cap-age.mature {
+html body.ph .poster-frame .usc-cap-age.mature {
   background: rgba(155, 36, 44, 0.80) !important;
   border-color: rgba(255, 165, 165, 0.36) !important;
   color: #fff !important;
 }
-html.us-app body.ph .poster-frame .usc-cap-qtxt.gold {
+html body.ph .poster-frame .usc-cap-qtxt.gold {
   color: #f5d88d !important;
 }
 
 /* 7. MOBILE-RESPONSIVE PC INFO DIALOG (dialog.usi) */
-html.us-app body.ph dialog.usi {
+html body.ph dialog.usi {
   width: min(94vw, 640px) !important;
   max-width: 94vw !important;
   max-height: 88dvh !important;
@@ -1042,10 +1042,44 @@ html.us-app body.ph dialog.usi {
   overflow: auto !important;
   -webkit-overflow-scrolling: touch !important;
 }
-html.us-app body.ph dialog.usi .usi-in {
+html body.ph dialog.usi .usi-in {
   padding: 18px 16px 24px !important;
 }
-html.us-app body.ph dialog.usi .usi-facts {
+html body.ph dialog.usi .usi-facts {
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 10px !important;
+}
+
+
+/* 8. CIRCULAR GOLDEN FAVORITE STAR BUTTON ON POSTER CARDS (Exact PC Style) */
+html body.ph .poster-card .poster-copy .favorite-action.usm-fav-circle:not(#_):not(#__):not(#___) {
+  flex: 0 0 32px !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(255, 255, 255, 0.09) !important;
+  border: 1px solid rgba(232, 207, 148, 0.34) !important;
+  color: #f3dca4 !important;
+  font-size: 15px !important;
+  line-height: 1 !important;
+  box-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.7), inset 0 1px rgba(255, 252, 240, 0.16) !important;
+  overflow: hidden !important;
+}
+html body.ph .poster-card .poster-copy .favorite-action.usm-fav-circle.active,
+html body.ph .poster-card .poster-copy .favorite-action.usm-fav-circle.is-favorite,
+html body.ph .poster-card .poster-copy .favorite-action.usm-fav-circle[aria-pressed="true"] {
+  background: linear-gradient(135deg, #f6e1ae 0%, #d8ae5e 100%) !important;
+  border-color: transparent !important;
+  color: #161108 !important;
+  -webkit-text-fill-color: #161108 !important;
+}
+html body.ph .poster-card .poster-copy .favorite-action.usm-fav-circle span:not(.fav-icon):not(.star) {
+  display: none !important;
 }

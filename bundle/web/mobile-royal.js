@@ -157,6 +157,13 @@
       const cleaned = cleanTitle(orig);
       if (cleaned && cleaned !== orig) titleEl.textContent = cleaned;
     }
+    // Move Favorite star button out of poster corner into title row as a sleek circular gold star
+    const copy = card.querySelector(".poster-copy");
+    const fav = card.querySelector(".poster-frame .favorite-action, .item-actions .favorite-action");
+    if (copy && fav && fav.parentNode !== copy) {
+      fav.classList.add("usm-fav-circle");
+      copy.appendChild(fav);
+    }
   }
 
   function cleanDetailHeadings() {
