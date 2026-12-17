@@ -125,97 +125,37 @@
     return u;
   }
 
+  function stripJunkTitle(s) {
+    return String(s || "")
+      .replace(/[\u2705\u2714\u2B50\u{1F300}-\u{1FAFF}\uFE0F]/gu, " ")
+      .replace(/\b\d{1,2}[.\/-]\d{1,2}[.\/-](?:19|20)\d{2}\b/g, " ")
+      .replace(/\b(?:19|20)\d{2}[.\/-]\d{1,2}[.\/-]\d{1,2}\b/g, " ")
+      .replace(/\s+/g, " ")
+      .replace(/[\s\-|:•]+$/, "")
+      .trim();
+  }
+
   function cleanTitle(raw) {
     let s = String(raw || "").trim();
     if (!s) return s;
     const tc = window.usTitleClean;
     if (tc && typeof tc.displayTitle === "function") s = tc.displayTitle(s) || s;
-    const stripped = s.replace(TRAIL_LANG_RE, "").trim();
+    const stripped = stripJunkTitle(s.replace(TRAIL_LANG_RE, "").trim());
     if (stripped.length >= 2) s = stripped;
     return s;
   }
 
   function syncCardBadges(card) {
-    const frame = card.querySelector(".poster-frame");
-    if (!frame) return;
-
-    const raw = card.dataset.providerTitle || "";
+    if (!card) return;
+    // Let pc/cards.js own the 4-corner .usc-cap capsules (Year/Quality, Rating, lazy Seasons/Runtime, Age)
+    card.querySelectorAll(".usm-pill").forEach((n) => n.remove());
     const titleEl = card.querySelector(".item-title");
     if (titleEl && !card.dataset.usmTitleCleaned) {
       card.dataset.usmTitleCleaned = "1";
       const orig = titleEl.textContent.trim();
       card.dataset.usmOrigTitle = orig;
-      titleEl.textContent = cleanTitle(orig);
-    }
-    const origTitle = card.dataset.usmOrigTitle || (titleEl ? titleEl.textContent.trim() : "");
-
-    let year = "";
-    let rating = "";
-    let seasons = "";
-    let age = "";
-
-    card.querySelectorAll(".poster-fact").forEach((f) => {
-      const txt = f.textContent.trim();
-      if (!txt) return;
-      if (f.classList.contains("rating") || /★/.test(txt)) {
-        const m = txt.match(/(\d+(?:\.\d+)?)/);
-        if (m && parseFloat(m[1]) > 0) rating = parseFloat(m[1]).toFixed(1);
-      } else if (/^(19|20)\d{2}$/.test(txt)) {
-        year = txt;
-      } else if (/^\d+\+$|^(PG-?13|TV-MA|TV-14|TV-PG|R|G|NC-17)$/i.test(txt)) {
-        age = txt;
-      } else if (/\d+\s*(?:season|موسم|مواسم|ep|حلقة|h|m|min|د)/i.test(txt)) {
-        seasons = txt;
-      }
-    });
-
-    if (!year) {
-      const tc = window.usTitleClean;
-      if (tc && typeof tc.extractYear === "function") year = tc.extractYear(raw || origTitle) || "";
-      if (!year) {
-        const ym = (origTitle + " " + raw).match(YEAR_RE);
-        if (ym) year = ym[1];
-      }
-    }
-
-    let qual = "";
-    const qm = (raw + " " + origTitle).match(QUALITY_RE);
-    if (qm) qual = normQuality(qm[1]);
-
-    const sig = [year, rating, seasons, age, qual].join("|");
-    if (card.dataset.usmSig === sig) return;
-    card.dataset.usmSig = sig;
-
-    frame.querySelectorAll(".usm-pill").forEach((n) => n.remove());
-
-    if (year) {
-      const yEl = document.createElement("span");
-      yEl.className = "usm-pill usm-pill-year";
-      yEl.textContent = year;
-      frame.appendChild(yEl);
-    }
-    if (rating) {
-      const rEl = document.createElement("span");
-      rEl.className = "usm-pill usm-pill-rating";
-      rEl.innerHTML = '<span class="usm-star">★</span>' + rating;
-      frame.appendChild(rEl);
-    }
-    if (seasons) {
-      const bl = document.createElement("span");
-      bl.className = "usm-pill usm-pill-bl";
-      bl.innerHTML = LAYERS_SVG + "<span>" + seasons + "</span>";
-      frame.appendChild(bl);
-    } else if (qual) {
-      const bl = document.createElement("span");
-      bl.className = "usm-pill usm-pill-bl is-qual";
-      bl.textContent = qual;
-      frame.appendChild(bl);
-    }
-    if (age) {
-      const aEl = document.createElement("span");
-      aEl.className = "usm-pill usm-pill-age";
-      aEl.textContent = age;
-      frame.appendChild(aEl);
+      const cleaned = cleanTitle(orig);
+      if (cleaned && cleaned !== orig) titleEl.textContent = cleaned;
     }
   }
 
