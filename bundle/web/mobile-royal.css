@@ -4760,3 +4760,99 @@ html.us-app body.ph .series-cinematic .dk-person small {
     color: #fce7b0 !important;
   }
 }
+
+
+/* =====================================================================
+   v37-FINAL:
+   Edge-to-Edge Luxury Live TV Cards —
+   1. Reclaim wasted double outer side margins (+50px card width!)
+   2. Unified stacked right column (Quality micro-pills ABOVE compact Favorite
+      star on ALL Live TV cards, with or without EPG) so channel titles get
+      ~110px MORE width and NEVER truncate unnecessarily!
+   3. Sleeker proportions: 15px radius, subtle top highlight, crisp 14.5px
+      Champagne Gold channel names, 30px Favorite star, compact micro-pills.
+   ===================================================================== */
+@layer cinema {
+  /* 1. Reclaim wasted outer side margins when browsing Live TV / Categories / Items */
+  html body.ph .wrap:not(#_):not(#__):not(#___):not(#____) {
+    padding-inline: 6px !important;
+  }
+  html body.ph :is(#browsePanel, .panel):not(#_):not(#__):not(#___):not(#____) {
+    padding-inline: 8px !important;
+  }
+  html body.ph #itemsStage:not(#_):not(#__):not(#___):not(#____) {
+    padding-inline: 0 !important;
+  }
+
+  /* 2. Full-width sleek Live TV cards */
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) {
+    padding: 8px 10px 8px 8px !important;
+    min-height: 62px !important;
+    border-radius: 15px !important;
+    gap: 8px !important;
+    box-shadow: 0 10px 22px -16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 248, 224, 0.11) !important;
+  }
+
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-picon-frame {
+    width: 50px !important;
+    min-width: 50px !important;
+    max-width: 50px !important;
+    height: 40px !important;
+    flex: 0 0 50px !important;
+    margin-inline-end: 2px !important;
+  }
+
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-copy {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-rows: auto auto !important;
+    grid-template-areas:
+      "title tags"
+      "epg fav" !important;
+    column-gap: 8px !important;
+    row-gap: 3px !important;
+    padding-inline-start: 2px !important;
+  }
+
+  /* Non-EPG cards: keep title vertically centered across full left width, with tags stacked above star on the right! */
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(.has-epg):not(#_):not(#__):not(#___):not(#____) .live-copy {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-rows: auto auto !important;
+    grid-template-areas:
+      "title tags"
+      "title fav" !important;
+    column-gap: 8px !important;
+    row-gap: 4px !important;
+  }
+
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-copy .item-title {
+    font-size: 14.5px !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.01em !important;
+    max-width: 100% !important;
+  }
+
+  /* Sleek compact quality micro-pills neatly stacked above Favorite star */
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-copy .us-live-tags {
+    justify-self: end !important;
+    gap: 3px !important;
+  }
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-copy .us-live-tags span {
+    font-size: 8.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.04em !important;
+    padding: 1.5px 5.5px !important;
+    line-height: 1.25 !important;
+  }
+
+  /* Compact right-aligned Favorite star directly under quality pills */
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-copy .item-actions {
+    justify-self: end !important;
+  }
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-copy .favorite-action.live-favorite {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
+    border-radius: 10px !important;
+  }
+}
