@@ -4761,92 +4761,186 @@ html.us-app body.ph .series-cinematic .dk-person small {
   }
 }
 
-
 /* =====================================================================
-   v37-FINAL:
-   Edge-to-Edge Luxury Live TV Cards —
-   1. Reclaim wasted double outer side margins (+50px card width!)
-   2. Unified stacked right column (Quality micro-pills ABOVE compact Favorite
-      star on ALL Live TV cards, with or without EPG) so channel titles get
-      ~110px MORE width and NEVER truncate unnecessarily!
-   3. Sleeker proportions: 15px radius, subtle top highlight, crisp 14.5px
-      Champagne Gold channel names, 30px Favorite star, compact micro-pills.
+   v38-FINAL:
+   True Edge-to-Edge Premium Live TV Cards & Zero-Collision Picon Frame
+   1. Reclaim the REAL wasted outer side margins on main.shell & .shell > .inner
+      when browsing items (#itemsStage) so cards stretch cleanly across the
+      screen with a crisp 8px edge margin (+40px usable width!).
+   2. Guaranteed Zero-Collision Picon Safe Zone: explicit CSS Grid
+      (60px minmax(0, 1fr)) with 14px column-gap + contained 60x44px subtle
+      frosted emblem tile (5px 7px inner padding, overflow: hidden) = 21px
+      guaranteed visual breathing room so wide logos (arte, W9, FRANCE 3/4/5)
+      NEVER touch channel titles, and dark logos pop cleanly!
+   3. Full-title visibility: 2-line wrap support with uniform Champagne Gold
+      diagonal foil, stacked right column (micro quality pills above 30px
+      Favorite star), and aligned edge-to-edge folder header bar.
    ===================================================================== */
 @layer cinema {
-  /* 1. Reclaim wasted outer side margins when browsing Live TV / Categories / Items */
+  /* 1. Reclaim REAL outer container padding on mobile (main.shell & .inner!) */
   html body.ph .wrap:not(#_):not(#__):not(#___):not(#____) {
-    padding-inline: 6px !important;
+    padding-inline: 4px !important;
   }
-  html body.ph :is(#browsePanel, .panel):not(#_):not(#__):not(#___):not(#____) {
+
+  /* When inside a category folder (#itemsStage visible), remove redundant double-box chrome on main.shell */
+  html body.ph main.shell:has(#itemsStage:not(.hidden)):not(#_):not(#__):not(#___):not(#____),
+  html.us-app body.ph main.shell:has(#itemsStage:not(.hidden)):not(#_):not(#__):not(#___):not(#____) {
+    background: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding-inline: 0 !important;
+    margin-inline: 0 !important;
+  }
+  html body.ph main.shell:has(#itemsStage:not(.hidden)):not(#_):not(#__):not(#___):not(#____)::before,
+  html.us-app body.ph main.shell:has(#itemsStage:not(.hidden)):not(#_):not(#__):not(#___):not(#____)::before {
+    display: none !important;
+  }
+  html body.ph main.shell:has(#itemsStage:not(.hidden)) > .inner:not(#_):not(#__):not(#___):not(#____),
+  html.us-app body.ph main.shell:has(#itemsStage:not(.hidden)) > .inner:not(#_):not(#__):not(#___):not(#____) {
+    padding: 4px 4px 16px !important;
+  }
+
+  /* Tighten .inner padding slightly on other mobile views too so nothing feels squeezed */
+  html body.ph main.shell > .inner:not(#_):not(#__):not(#___):not(#____),
+  html.us-app body.ph main.shell > .inner:not(#_):not(#__):not(#___):not(#____) {
     padding-inline: 8px !important;
   }
-  html body.ph #itemsStage:not(#_):not(#__):not(#___):not(#____) {
+  html body.ph #itemsStage:not(#_):not(#__):not(#___):not(#____),
+  html body.ph #browseItems:not(#_):not(#__):not(#___):not(#____) {
     padding-inline: 0 !important;
+    margin-inline: 0 !important;
+  }
+  html body.ph #browseItems:has(.live-card):not(#_):not(#__):not(#___):not(#____) {
+    gap: 10px !important;
+    row-gap: 10px !important;
   }
 
-  /* 2. Full-width sleek Live TV cards */
+  /* Align folder header card cleanly with edge-to-edge Live TV cards */
+  html body.ph #itemsStage .items-head:not(#_):not(#__):not(#___):not(#____) {
+    margin-inline: 0 !important;
+    margin-bottom: 12px !important;
+    border-radius: 16px !important;
+  }
+
+  /* 2. True Edge-to-Edge Premium Live TV Card with Explicit Grid Layout */
   html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) {
-    padding: 8px 10px 8px 8px !important;
-    min-height: 62px !important;
-    border-radius: 15px !important;
-    gap: 8px !important;
-    box-shadow: 0 10px 22px -16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 248, 224, 0.11) !important;
+    display: grid !important;
+    grid-template-columns: 60px minmax(0, 1fr) !important;
+    column-gap: 14px !important;
+    row-gap: 0 !important;
+    align-items: center !important;
+    justify-content: stretch !important;
+    width: 100% !important;
+    padding: 10px 12px 10px 10px !important;
+    min-height: 66px !important;
+    border-radius: 16px !important;
+    text-align: start !important;
+    border: 1px solid rgba(234, 207, 154, 0.22) !important;
+    box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 248, 224, 0.14) !important;
+    transition: transform 0.16s ease, border-color 0.18s ease, box-shadow 0.18s ease !important;
+  }
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:active:not(#_):not(#__):not(#___):not(#____) {
+    transform: scale(0.988) !important;
   }
 
+  /* 3. Contained Soft-Glass Picon Emblem Tile — Zero Bleed, Dark Logos Pop Cleanly */
   html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-picon-frame {
-    width: 50px !important;
-    min-width: 50px !important;
-    max-width: 50px !important;
-    height: 40px !important;
-    flex: 0 0 50px !important;
-    margin-inline-end: 2px !important;
+    position: relative !important;
+    width: 60px !important;
+    min-width: 60px !important;
+    max-width: 60px !important;
+    height: 44px !important;
+    flex: 0 0 60px !important;
+    padding: 5px 7px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    border-radius: 11px !important;
+    background: linear-gradient(145deg, rgba(255, 250, 236, 0.08) 0%, rgba(255, 255, 255, 0.025) 100%) !important;
+    border: 1px solid rgba(234, 207, 154, 0.16) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 250, 235, 0.12) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-picon-frame img,
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-picon {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    object-fit: contain !important;
+    filter: none !important;
+    display: block !important;
   }
 
+  /* 4. Balanced Live Copy Grid: Full-Width Channel Title + Stacked Right Column */
   html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-copy {
+    display: grid !important;
     grid-template-columns: minmax(0, 1fr) auto !important;
     grid-template-rows: auto auto !important;
     grid-template-areas:
       "title tags"
       "epg fav" !important;
-    column-gap: 8px !important;
-    row-gap: 3px !important;
-    padding-inline-start: 2px !important;
+    column-gap: 10px !important;
+    row-gap: 4px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    align-items: center !important;
   }
 
-  /* Non-EPG cards: keep title vertically centered across full left width, with tags stacked above star on the right! */
+  /* Non-EPG cards: title vertically centered across both rows, tags stacked above star on the right */
   html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(.has-epg):not(#_):not(#__):not(#___):not(#____) .live-copy {
     grid-template-columns: minmax(0, 1fr) auto !important;
     grid-template-rows: auto auto !important;
     grid-template-areas:
       "title tags"
       "title fav" !important;
-    column-gap: 8px !important;
-    row-gap: 4px !important;
+    column-gap: 10px !important;
+    row-gap: 5px !important;
   }
 
+  /* Full channel title visibility (up to 2 crisp lines, no unnecessary truncation) */
   html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-copy .item-title {
     font-size: 14.5px !important;
-    line-height: 1.25 !important;
+    font-weight: 800 !important;
+    line-height: 1.26 !important;
     letter-spacing: -0.01em !important;
     max-width: 100% !important;
+    white-space: normal !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    word-break: break-word !important;
+    text-align: start !important;
   }
 
-  /* Sleek compact quality micro-pills neatly stacked above Favorite star */
+  /* Crisp compact quality micro-pills neatly stacked above Favorite star */
   html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-copy .us-live-tags {
     justify-self: end !important;
+    align-self: center !important;
     gap: 3px !important;
   }
   html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-copy .us-live-tags span {
     font-size: 8.5px !important;
     font-weight: 800 !important;
     letter-spacing: 0.04em !important;
-    padding: 1.5px 5.5px !important;
-    line-height: 1.25 !important;
+    padding: 2px 6px !important;
+    line-height: 1.2 !important;
   }
 
   /* Compact right-aligned Favorite star directly under quality pills */
   html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-copy .item-actions {
     justify-self: end !important;
+    align-self: center !important;
   }
   html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-copy .favorite-action.live-favorite {
     width: 30px !important;
