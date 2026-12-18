@@ -2505,7 +2505,7 @@ body.us-mini .us-update{display:none}`;
     };
   }
   setInterval(() => {
-    if (!playing || typeof window.usxState !== "function") return;
+    if (window.__usContinueWatchingV50 || !playing || typeof window.usxState !== "function") return;
     const s = window.usxState();
     if (!s || s.live || !(s.d > 60) || !(s.t > 0)) return;
     const all = watched();
@@ -5856,7 +5856,7 @@ const usX = (() => {
   const isLive = () => !!(current && current.live);
   const playing = () => !!(current && (current.stream || current.url) && !current._halted);
   // the cards remember how far a movie or an episode got
-  window.usxState = () => (playing() ? { t: A.time() || 0, d: A.duration() || 0, live: isLive() } : null);
+  if (typeof window.usxState !== "function") window.usxState = () => (playing() ? { t: A.time() || 0, d: A.duration() || 0, live: isLive() } : null);
   const nextInfo = () => {
     if (isLive() || !window.usDesktopNext) return null;
     try {
@@ -7045,17 +7045,20 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
 })();
 
 
-/* === LUXURY CONTINUE WATCHING & RESUME ENGINE (v48 — Web + Android Parity) === */
+/* === LUXURY CONTINUE WATCHING & RESUME ENGINE (v50 — 100% PC-Parity Web + Android) === */
 (function () {
   "use strict";
-  if (window.__usContinueWatchingV48) return;
-  window.__usContinueWatchingV48 = true;
+  if (window.__usContinueWatchingV50) return;
+  window.__usContinueWatchingV50 = true;
 
   const WATCH_KEY = "us-desk-watching";
 
   function getActiveMovie() { try { return typeof activeMovie !== "undefined" ? activeMovie : null; } catch (_) { return null; } }
   function getActiveSeries() { try { return typeof activeSeries !== "undefined" ? activeSeries : null; } catch (_) { return null; } }
   function getActiveSeason() { try { return typeof activeSeason !== "undefined" ? activeSeason : null; } catch (_) { return null; } }
+  function getAccount() {
+    try { return (document.getElementById("browseAccount") && document.getElementById("browseAccount").value) || ""; } catch (_) { return ""; }
+  }
 
   function readWatchMap() {
     try { return JSON.parse(localStorage.getItem(WATCH_KEY) || "{}") || {}; } catch (_) { return {}; }
@@ -7063,13 +7066,19 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
   function writeWatchMap(map) {
     try { localStorage.setItem(WATCH_KEY, JSON.stringify(map)); } catch (_) {}
   }
-  function normKey(s) {
+  function normTitle(s) {
     return String(s || "")
       .replace(/\b(?:19|20)\d{2}\b/g, " ")
       .replace(/\[[^\]]*\]|\([^)]*\)/g, " ")
       .replace(/[^\p{L}\p{N}]+/gu, " ")
       .trim()
       .toLowerCase();
+  }
+  function pcKey(title, acc) {
+    const t = normTitle(title);
+    if (!t) return "";
+    const a = acc != null ? String(acc) : getAccount();
+    return a ? `${a}|${t}` : t;
   }
   function fmtClock(sec) {
     const t = Math.max(0, Math.floor(Number(sec) || 0));
@@ -7102,24 +7111,33 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
   function getWatchProgress(row) {
     if (!row) return null;
     const map = readWatchMap();
+    const acc = row.account || getAccount();
     const ep = parseEpNums(row);
-    const seriesObj = row.watchSeries || getActiveSeries();
-    const isEp = !!(ep.code || row.media_type === "episode" || (seriesObj && (row.season || row.episode)));
+    const seriesObj = row.watchSeries || ((row.media_type === "episode" || row.season || row.episode) ? getActiveSeries() : null);
+    const isEp = !!(ep.code || row.media_type === "episode");
 
     const candidates = [];
     if (isEp) {
       const sTitle = row.seriesTitle || (seriesObj && (seriesObj.title || seriesObj.raw_title || seriesObj.name)) || "";
-      const sKey = normKey(sTitle);
-      if (sKey && ep.code) candidates.push(`ep::${sKey}::${ep.code}`);
+      const kPc = pcKey(sTitle, acc);
+      const kPlain = normTitle(sTitle);
+      if (kPc && ep.code) candidates.push(`ep::${kPc}::${ep.code}`);
+      if (kPlain && ep.code) candidates.push(`ep::${kPlain}::${ep.code}`);
       if (row.id) candidates.push(`id::${row.id}`);
     } else if (row.media_type === "series") {
-      const sKey = normKey(row.title || row.raw_title || row.name || "");
-      if (sKey) candidates.push(sKey);
+      const t = row.title || row.raw_title || row.name || "";
+      const kPc = pcKey(t, acc);
+      const kPlain = normTitle(t);
+      if (kPc) candidates.push(kPc);
+      if (kPlain) candidates.push(kPlain);
       if (row.id) candidates.push(`id::${row.id}`);
     } else {
+      const t = row.title || row.raw_title || row.name || "";
+      const kPc = pcKey(t, acc);
+      const kPlain = normTitle(t);
       if (row.id) candidates.push(`id::${row.id}`);
-      const titleKey = normKey(row.title || row.raw_title || row.name || "");
-      if (titleKey) candidates.push(titleKey);
+      if (kPc) candidates.push(kPc);
+      if (kPlain) candidates.push(kPlain);
     }
 
     for (const k of candidates) {
@@ -7141,8 +7159,9 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
     const ep = parseEpNums(meta);
     const isEp = !!(ep.code || meta.media_type === "episode" || meta.media === "series" || meta.seriesTitle);
     const mainTitle = (isEp ? (meta.seriesTitle || meta.title) : meta.title) || "";
-    const mainKey = normKey(mainTitle);
-    const acc = meta.account || (document.getElementById("browseAccount")?.value || "");
+    const acc = meta.account || getAccount();
+    const kPc = pcKey(mainTitle, acc);
+    const kPlain = normTitle(mainTitle);
     const itemId = String((isEp ? (meta.seriesId || meta.item || meta.id) : (meta.item || meta.id)) || "");
 
     const epRow = isEp ? {
@@ -7165,24 +7184,29 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
       epRow,
       at: Date.now(),
       title: mainTitle,
-      poster: meta.poster || "",
-      backdrop: meta.backdrop || "",
+      poster: (window.USEngine && window.USEngine.extras && window.USEngine.extras(itemId)?.poster) || meta.poster || "",
+      backdrop: (window.USEngine && window.USEngine.extras && window.USEngine.extras(itemId)?.backdrop) || meta.backdrop || "",
       item: itemId,
       media: isEp ? "series" : "vod",
       account: acc,
     };
 
     if (p >= 0.96) {
-      if (isEp && mainKey && ep.code) delete map[`ep::${mainKey}::${ep.code}`];
+      if (isEp && ep.code) {
+        if (kPc) delete map[`ep::${kPc}::${ep.code}`];
+        if (kPlain) delete map[`ep::${kPlain}::${ep.code}`];
+      }
       if (!isEp) {
-        if (mainKey) delete map[mainKey];
+        if (kPc) delete map[kPc];
+        if (kPlain) delete map[kPlain];
         if (meta.id) delete map[`id::${meta.id}`];
       }
     } else {
-      if (mainKey) map[mainKey] = Object.assign({}, map[mainKey] || {}, baseEntry);
+      // Save under PC-native key (account|title) so Home Continue Watching & poster bars work identically to PC!
+      if (kPc) map[kPc] = Object.assign({}, map[kPc] || {}, baseEntry);
       if (meta.id) map[`id::${meta.id}`] = Object.assign({}, baseEntry, { item: String(meta.id) });
-      if (isEp && mainKey && ep.code) {
-        map[`ep::${mainKey}::${ep.code}`] = Object.assign({}, baseEntry, { item: String(meta.id || itemId) });
+      if (isEp && ep.code && kPc) {
+        map[`ep::${kPc}::${ep.code}`] = Object.assign({}, baseEntry, { item: String(meta.id || itemId) });
       }
     }
 
@@ -7192,26 +7216,44 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
     }
     writeWatchMap(map);
     document.dispatchEvent(new CustomEvent("us-history-changed"));
-    setTimeout(refreshResumeUi, 50);
+    scheduleRefreshUi();
   }
 
   window.usGetWatchProgress = getWatchProgress;
   window.usRecordWatchProgress = recordWatchProgress;
 
+  function readLivePlaybackState() {
+    try {
+      if (typeof window.usxState === "function") {
+        const s = window.usxState();
+        if (s && !s.live && s.d > 20 && s.t > 0) return s;
+      }
+    } catch (_) {}
+    try {
+      const v = window.USPlayer && typeof window.USPlayer.video === "function" ? window.USPlayer.video() : null;
+      if (v && Number.isFinite(v.duration) && v.duration > 20 && v.currentTime > 0) {
+        return { t: v.currentTime, d: v.duration, live: false };
+      }
+    } catch (_) {}
+    return null;
+  }
+
   let activeWebMeta = null;
   function flushWebProgressNow() {
-    if (window.US_ANDROID_APP || !activeWebMeta || typeof window.usxState !== "function") return;
-    const s = window.usxState();
-    if (!s || s.live || !(s.d > 20) || !(s.t > 5)) return;
+    if (window.US_ANDROID_APP || !activeWebMeta) return;
+    const s = readLivePlaybackState();
+    if (!s || s.live || !(s.d > 20) || !(s.t >= 5)) return;
     recordWatchProgress(activeWebMeta, s.t, s.d);
   }
 
   function wrapWebOpenPlayer() {
-    if (window.US_ANDROID_APP || window.__usWebResumeWrappedV48) return;
+    if (window.US_ANDROID_APP || window.__usWebResumeWrappedV50) return;
     if (typeof window.openPlayerSheet !== "function") return;
-    window.__usWebResumeWrappedV48 = true;
+    window.__usWebResumeWrappedV50 = true;
     const orig = window.openPlayerSheet;
     window.openPlayerSheet = function (row) {
+      // Save any previously playing item before switching!
+      flushWebProgressNow();
       activeWebMeta = null;
       if (row && row.media_type !== "itv" && !row.live) {
         const seriesObj = row.watchSeries || ((row.season || row.episode || row.media_type === "episode") ? getActiveSeries() : null);
@@ -7227,7 +7269,7 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
           seriesId: seriesObj ? String(seriesObj.id || "") : (row.seriesId || ""),
           seriesTitle: seriesObj ? String(seriesObj.title || seriesObj.raw_title || seriesObj.name || "") : (row.seriesTitle || ""),
           poster: (seriesObj && (seriesObj.poster || seriesObj.cover)) || row.poster || row.cover || row.screenshot_uri || "",
-          account: (document.getElementById("browseAccount") && document.getElementById("browseAccount").value) || "",
+          account: getAccount(),
         };
         if (!row.forceRestart && !(Number(row.resumeAt) > 0)) {
           const rec = getWatchProgress(row);
@@ -7238,17 +7280,6 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
       }
       return orig.call(this, row);
     };
-
-    if (window.USPlayer && typeof window.USPlayer.close === "function" && !window.USPlayer.__usCloseHooked) {
-      window.USPlayer.__usCloseHooked = true;
-      const origClose = window.USPlayer.close.bind(window.USPlayer);
-      window.USPlayer.close = function () {
-        flushWebProgressNow();
-        const r = origClose.apply(this, arguments);
-        setTimeout(refreshResumeUi, 120);
-        return r;
-      };
-    }
   }
 
   function injectStyles() {
@@ -7492,8 +7523,10 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
   function refreshEpisodeResumeUi() {
     const seriesObj = getActiveSeries();
     if (!seriesObj) return;
-    const sKey = normKey(seriesObj.title || seriesObj.raw_title || seriesObj.name || "");
-    if (!sKey) return;
+    const t = seriesObj.title || seriesObj.raw_title || seriesObj.name || "";
+    const kPc = pcKey(t, getAccount());
+    const kPlain = normTitle(t);
+    if (!kPc && !kPlain) return;
     const map = readWatchMap();
     const btns = document.querySelectorAll("button.inline-episode");
     btns.forEach((btn) => {
@@ -7501,7 +7534,7 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
       const eNum = Number(btn.dataset.ep || 0) || 0;
       if (!eNum) return;
       const epCode = (sNum ? "S" + String(sNum).padStart(2, "0") : "") + "E" + String(eNum).padStart(2, "0");
-      const rec = map[`ep::${sKey}::${epCode}`];
+      const rec = map[`ep::${kPc}::${epCode}`] || map[`ep::${kPlain}::${epCode}`];
       const oldBar = btn.querySelector(".us-ep-prog-wrap");
       const oldChip = btn.querySelector(".us-ep-time-chip");
       if (!rec || rec.seconds < 5 || rec.p >= 0.96) {
@@ -7545,17 +7578,17 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
     uiTimer = setTimeout(() => {
       uiTimer = 0;
       refreshResumeUi();
-    }, 100);
+    }, 80);
   }
 
   function boot() {
-    if (window.__usResumeBootedV49) return;
+    if (window.__usResumeBootedV50) return;
     if (!document.body) return;
-    window.__usResumeBootedV49 = true;
+    window.__usResumeBootedV50 = true;
     injectStyles();
     wrapWebOpenPlayer();
-    setTimeout(wrapWebOpenPlayer, 600);
-    setTimeout(wrapWebOpenPlayer, 1800);
+    setTimeout(wrapWebOpenPlayer, 500);
+    setTimeout(wrapWebOpenPlayer, 1500);
 
     const obs = new MutationObserver(scheduleRefreshUi);
     const ms = document.getElementById("movieStage");
@@ -7564,12 +7597,17 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
     if (ss) obs.observe(ss, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
     if (!ms && !ss) obs.observe(document.body, { childList: true, subtree: true });
 
+    document.addEventListener("us-player-closing", flushWebProgressNow);
+    document.addEventListener("us-player-closed", () => {
+      activeWebMeta = null;
+      setTimeout(refreshResumeUi, 80);
+    });
     document.addEventListener("us-history-changed", scheduleRefreshUi);
     document.addEventListener("seeked", flushWebProgressNow, true);
     document.addEventListener("pause", flushWebProgressNow, true);
     document.addEventListener("visibilitychange", () => { if (document.hidden) flushWebProgressNow(); });
     window.addEventListener("beforeunload", flushWebProgressNow);
-    setInterval(flushWebProgressNow, 2000);
+    setInterval(flushWebProgressNow, 2500);
     scheduleRefreshUi();
   }
 

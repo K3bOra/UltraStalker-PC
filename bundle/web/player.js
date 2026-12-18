@@ -16,7 +16,7 @@
   "use strict";
   const HERE = ((document.currentScript && document.currentScript.src) || location.href).replace(/[^/]*$/, "");
   const ENGINE_WASM = "https://cdn.jsdelivr.net/gh/zhaohappy/libmedia@1.3.1/dist";
-  const START_TIMEOUT = 12000; // ms without a picture before moving on
+  const START_TIMEOUT = 22000; // ms without a picture before moving on
   const STALL_LIMIT = 9000; // ms a live picture may freeze before reconnecting
   const MAX_RECONNECT = 4;
   // One language at a time (English, or Arabic when the program is set to Arabic).
@@ -1225,23 +1225,21 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
       const at = duration > 2 ? Math.min(saved, duration - 2) : saved;
       current._resumeProgress = 0;
       const my = alive;
-      let tries = 0;
-      const applyResume = () => {
+      current._resumeAt = 0;
+      const doSeek = () => {
         if (my !== alive) return;
-        tries++;
-        const curT = Number(A.time()) || 0;
-        if (tries > 1 && Math.abs(curT - at) <= 6) {
-          current._resumeAt = 0;
-          return;
-        }
-        A.seek(at);
-        if (tries < 5) {
-          setTimeout(applyResume, tries === 1 ? 650 : 900);
-        } else {
-          current._resumeAt = 0;
-        }
+        const dNow = A.duration();
+        const target = dNow > 2 ? Math.min(at, dNow - 2) : at;
+        if (Math.abs((Number(A.time()) || 0) - target) > 4) A.seek(target);
       };
-      setTimeout(applyResume, isVlc() ? 350 : 280);
+      setTimeout(() => {
+        doSeek();
+        // Single gentle check only if browser snapped back to 0 right after first frame
+        setTimeout(() => {
+          if (my !== alive) return;
+          if ((Number(A.time()) || 0) < 3 && at > 8) doSeek();
+        }, 1200);
+      }, isVlc() ? 350 : 150);
     }
     if (current._openTracks) {
       current._openTracks = false;
@@ -1459,8 +1457,25 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
         video.load();
       } catch (_) {}
     }
+    if (bar) {
+      try {
+        const sk = bar.querySelector(".usp-seek");
+        if (sk) {
+          sk.style.display = "none";
+          const inp = sk.querySelector("input");
+          if (inp) { inp.value = 0; paint(inp); }
+          const cEl = sk.querySelector(".c");
+          const dEl = sk.querySelector(".d");
+          if (cEl) cEl.textContent = "0:00";
+          if (dEl) dEl.textContent = "0:00";
+        }
+        const tm = bar.querySelector(".usp-time");
+        if (tm) tm.textContent = "";
+      } catch (_) {}
+    }
   }
   function close() {
+    try { document.dispatchEvent(new CustomEvent("us-player-closing")); } catch (_) {}
     usX.closed();
     if (stage && document.fullscreenElement === stage) document.exitFullscreen().catch(() => {});
     if (box) {
@@ -1483,6 +1498,7 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
     if (document.pictureInPictureElement) document.exitPictureInPicture().catch(() => {});
     if (box) box.classList.add("hidden");
     document.documentElement.style.overflow = "";
+    try { document.dispatchEvent(new CustomEvent("us-player-closed")); } catch (_) {}
   }
 
   function streamExt(ticket) {
@@ -1885,7 +1901,7 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
       if (my !== alive || started) return;
       if (how === "native" && video.readyState >= 2 && video.paused) return askTap(() => video.play());
       tryNativeHls() || escalate("timeout") || fail("timeout");
-    }, how === "native" ? START_TIMEOUT : how === "vlc" ? START_TIMEOUT + 35000 : START_TIMEOUT + 6000);
+    }, how === "native" ? START_TIMEOUT : how === "vlc" ? START_TIMEOUT + 35000 : START_TIMEOUT + 8000);
     let src = (ticket.ticket || (!ticket._viaRelay && /^https:/i.test(url) && !Object.keys(headers).length)) ? url : viaRelay(url, headers);
     // Retries ask the relay for a fresh portal link (live links usually work once).
     if ((ticket._step || ticket._reconnects || ticket._nativeHls) && /\/play\/[^?]+$/.test(src)) src += "?fresh=" + Date.now().toString(36);
