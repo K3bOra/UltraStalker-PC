@@ -5540,3 +5540,11 @@ html.us-app body.ph .series-cinematic .dk-person small {
     transform: none !important;
   }
 }
+
+/* === v45 / v1.0.4: Fix Portals Favorites & Group Tab Filtering === */
+#dkWelcome .dk-sources[data-show="portal"] .dk-src[data-g="xtream"]:not(#_):not(#__),
+#dkWelcome .dk-sources[data-show="xtream"] .dk-src[data-g="portal"]:not(#_):not(#__),
+#dkWelcome .dk-sources[data-show="favorites"] .dk-src:not([data-fav="1"]):not(#_):not(#__),
+html body #dkWelcome.dk-compact .dk-sources[data-show="favorites"] .dk-src[data-fav="0"]:not(#_):not(#__) {
+  display: none !important;
+}
