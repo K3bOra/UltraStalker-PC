@@ -5405,3 +5405,73 @@ html.us-app body.ph .series-cinematic .dk-person small {
     filter: brightness(0.95) !important;
   }
 }
+
+/* =====================================================================
+   v42-FINAL:
+   1. Favorites Segmented Bar (.favorites-tabs) — Match exact luminous
+      theme glass (var(--usm-glass)) instead of dark black box!
+   2. Fix Mobile Search Bar (.search-box) — Override @media(max-width:390px)
+      `.utility-btn { width: 100% }` using explicit 3-column CSS Grid
+      (20px icon | minmax(0, 1fr) input | auto compact gold Search pill)
+      with luminous theme frosted glass!
+   ===================================================================== */
+@layer cinema {
+  /* 1. Luminous Theme-Matched Frosted Glass on Favorites Tabs Bar */
+  html body.ph #favoritesStage #favoritesResults .favorites-tabs:not(#_):not(#__):not(#___):not(#____),
+  html.us-app body.ph #favoritesStage #favoritesResults .favorites-tabs:not(#_):not(#__):not(#___):not(#____) {
+    background: var(--usm-glass) !important;
+    border: 1px solid rgba(234, 207, 154, 0.24) !important;
+    box-shadow: 0 12px 26px -18px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 248, 224, 0.14) !important;
+  }
+
+  html body.ph #favoritesStage #favoritesResults .favorite-tab:not(.active):not(#_):not(#__):not(#___):not(#____),
+  html.us-app body.ph #favoritesStage #favoritesResults .favorite-tab:not(.active):not(#_):not(#__):not(#___):not(#____) {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border-color: rgba(255, 255, 255, 0.05) !important;
+  }
+
+  html body.ph #favoritesStage #favoritesResults .favorite-tab.active:not(#_):not(#__):not(#___):not(#____),
+  html.us-app body.ph #favoritesStage #favoritesResults .favorite-tab.active:not(#_):not(#__):not(#___):not(#____) {
+    background: linear-gradient(155deg, rgba(248, 228, 178, 0.26) 0%, rgba(212, 166, 76, 0.14) 100%) !important;
+    border: 1px solid rgba(246, 225, 174, 0.58) !important;
+    box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 252, 238, 0.26) !important;
+  }
+
+  /* 2. Rock-Solid 3-Column Grid Spotlight Search Pill (kills width:100% button bug!) */
+  html body.ph .dk-top .dk-search .search-box:not(#_):not(#__):not(#___):not(#____),
+  html.us-app body.ph .dk-top .dk-search .search-box:not(#_):not(#__):not(#___):not(#____) {
+    display: grid !important;
+    grid-template-columns: 20px minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    column-gap: 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 48px !important;
+    padding: 4px 5px 4px 14px !important;
+    overflow: hidden !important;
+    border-radius: 999px !important;
+    background: var(--usm-glass) !important;
+    border: 1px solid rgba(234, 207, 154, 0.38) !important;
+    box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 248, 224, 0.16) !important;
+  }
+
+  html body.ph .dk-top .dk-search .search-box :is(input, #browseSearch, .search-input):not(#_):not(#__):not(#___):not(#____),
+  html.us-app body.ph .dk-top .dk-search .search-box :is(input, #browseSearch, .search-input):not(#_):not(#__):not(#___):not(#____) {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 38px !important;
+    padding: 0 2px !important;
+  }
+
+  html body.ph .dk-top .dk-search .search-box :is(button, #searchBtn, .utility-btn):not(#_):not(#__):not(#___):not(#____),
+  html.us-app body.ph .dk-top .dk-search .search-box :is(button, #searchBtn, .utility-btn):not(#_):not(#__):not(#___):not(#____) {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: max-content !important;
+    height: 38px !important;
+    padding: 0 18px !important;
+    white-space: nowrap !important;
+    justify-self: end !important;
+  }
+}
