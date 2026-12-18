@@ -7043,3 +7043,316 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
     runAllPcModules();
   }
 })();
+
+
+/* === CONTINUE WATCHING & RESUME ENGINE (v46 — Web + Android Parity) === */
+(function () {
+  "use strict";
+  if (window.__usContinueWatchingV46) return;
+  window.__usContinueWatchingV46 = true;
+
+  const WATCH_KEY = "us-desk-watching";
+
+  function readWatchMap() {
+    try { return JSON.parse(localStorage.getItem(WATCH_KEY) || "{}") || {}; } catch (_) { return {}; }
+  }
+  function writeWatchMap(map) {
+    try { localStorage.setItem(WATCH_KEY, JSON.stringify(map)); } catch (_) {}
+  }
+  function normKey(s) {
+    return String(s || "")
+      .replace(/\b(?:19|20)\d{2}\b/g, " ")
+      .replace(/\[[^\]]*\]|\([^)]*\)/g, " ")
+      .replace(/[^\p{L}\p{N}]+/gu, " ")
+      .trim()
+      .toLowerCase();
+  }
+  function fmtClock(sec) {
+    const t = Math.max(0, Math.floor(Number(sec) || 0));
+    const h = Math.floor(t / 3600);
+    const m = Math.floor((t % 3600) / 60);
+    const s = t % 60;
+    const pad = (n) => String(n).padStart(2, "0");
+    return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+  }
+  function epCodeOf(row) {
+    if (!row) return "";
+    if (row.ep && /^S\d+E\d+$/i.test(String(row.ep))) return String(row.ep).toUpperCase();
+    const s = Number(row.season || row.season_num || 0) || 0;
+    const e = Number(row.episode || row.episode_num || row.number || 0) || 0;
+    if (!s && !e) return "";
+    return (s ? "S" + String(s).padStart(2, "0") : "") + (e ? "E" + String(e).padStart(2, "0") : "");
+  }
+  function isArabic() {
+    return !!(window.USLang && window.USLang.ar) || document.documentElement.dir === "rtl";
+  }
+
+  function getWatchProgress(row) {
+    if (!row) return null;
+    const map = readWatchMap();
+    const epCode = epCodeOf(row);
+    const seriesObj = row.watchSeries || (typeof window.activeSeries !== "undefined" ? window.activeSeries : null);
+    const isEp = !!(epCode || row.media_type === "episode" || (seriesObj && (row.season || row.episode)));
+
+    const candidates = [];
+    if (isEp) {
+      const sTitle = row.seriesTitle || (seriesObj && (seriesObj.title || seriesObj.raw_title || seriesObj.name)) || "";
+      const sKey = normKey(sTitle);
+      if (sKey && epCode) candidates.push(`ep::${sKey}::${epCode}`);
+      if (row.id) candidates.push(`id::${row.id}`);
+    } else {
+      if (row.id) candidates.push(`id::${row.id}`);
+      const titleKey = normKey(row.title || row.raw_title || row.name || "");
+      if (titleKey) candidates.push(titleKey);
+    }
+
+    for (const k of candidates) {
+      const rec = map[k];
+      if (rec && Number(rec.seconds) >= 10 && Number(rec.p) > 0 && Number(rec.p) < 0.95) {
+        return rec;
+      }
+    }
+    return null;
+  }
+
+  function recordWatchProgress(meta, timeSec, durSec) {
+    const sec = Math.floor(Number(timeSec) || 0);
+    const dur = Math.floor(Number(durSec) || 0);
+    if (!meta || dur < 30 || sec < 5) return;
+
+    const p = +(Math.min(1, Math.max(0, sec / dur))).toFixed(3);
+    const map = readWatchMap();
+    const epCode = epCodeOf(meta);
+    const isEp = !!(epCode || meta.media_type === "episode" || meta.media === "series" || meta.seriesTitle);
+    const mainTitle = (isEp ? (meta.seriesTitle || meta.title) : meta.title) || "";
+    const mainKey = normKey(mainTitle);
+    const acc = meta.account || (document.getElementById("browseAccount")?.value || "");
+    const itemId = String((isEp ? (meta.seriesId || meta.item || meta.id) : (meta.item || meta.id)) || "");
+    const baseEntry = {
+      p,
+      seconds: sec,
+      duration: dur,
+      ep: epCode,
+      at: Date.now(),
+      title: mainTitle,
+      poster: meta.poster || "",
+      backdrop: meta.backdrop || "",
+      item: itemId,
+      media: isEp ? "series" : "vod",
+      account: acc,
+    };
+
+    if (p >= 0.95) {
+      if (isEp && mainKey && epCode) delete map[`ep::${mainKey}::${epCode}`];
+      if (!isEp) {
+        if (mainKey) delete map[mainKey];
+        if (meta.id) delete map[`id::${meta.id}`];
+      }
+    } else {
+      if (mainKey) map[mainKey] = Object.assign({}, map[mainKey] || {}, baseEntry);
+      if (meta.id) map[`id::${meta.id}`] = Object.assign({}, baseEntry, { item: String(meta.id) });
+      if (isEp && mainKey && epCode) {
+        map[`ep::${mainKey}::${epCode}`] = Object.assign({}, baseEntry, { item: String(meta.id || itemId) });
+      }
+    }
+
+    const keys = Object.keys(map);
+    if (keys.length > 600) {
+      keys.sort((a, b) => (map[a]?.at || 0) - (map[b]?.at || 0)).slice(0, keys.length - 500).forEach((k) => delete map[k]);
+    }
+    writeWatchMap(map);
+    document.dispatchEvent(new CustomEvent("us-history-changed"));
+    setTimeout(refreshResumeUi, 80);
+  }
+
+  window.usGetWatchProgress = getWatchProgress;
+  window.usRecordWatchProgress = recordWatchProgress;
+
+  // Inject styles for Resume pill, Start Over pill, and progress bars
+  const st = document.createElement("style");
+  st.textContent = `
+    .us-restart-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 14px; border-radius: 999px;
+      border: 1px solid rgba(230,200,140,.42);
+      background: rgba(255,255,255,.08); color: #E6C88C;
+      font-weight: 700; font-size: 13px; cursor: pointer;
+      backdrop-filter: blur(10px);
+    }
+    .us-movie-resume-bar {
+      width: 100%; max-width: 340px; margin-top: 8px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .us-movie-resume-track {
+      height: 5px; border-radius: 999px;
+      background: rgba(255,255,255,.16); overflow: hidden;
+    }
+    .us-movie-resume-fill {
+      height: 100%; background: linear-gradient(90deg, #E6C88C, #f7e4b6);
+      border-radius: 999px;
+    }
+    .us-movie-resume-lbl {
+      font-size: 11.5px; color: rgba(230,200,140,.92); font-weight: 600;
+    }
+    .us-ep-prog-wrap {
+      position: absolute; left: 8px; right: 8px; bottom: 6px;
+      height: 4px; border-radius: 999px;
+      background: rgba(255,255,255,.18); overflow: hidden; pointer-events: none;
+    }
+    .us-ep-prog-fill {
+      height: 100%; background: linear-gradient(90deg, #E6C88C, #f7e4b6);
+    }
+    .us-ep-time-chip {
+      position: absolute; top: 6px; right: 8px;
+      padding: 2px 7px; border-radius: 999px;
+      background: rgba(12,28,22,.85); border: 1px solid rgba(230,200,140,.45);
+      color: #E6C88C; font-size: 10px; font-weight: 700; pointer-events: none;
+    }
+  `;
+  document.head.appendChild(st);
+
+  // Enhance Movie Detail Play button with Resume timestamp + Start Over pill + progress bar
+  function refreshMovieResumeUi() {
+    const actions = document.getElementById("movieHeroActions");
+    if (!actions) return;
+    const playBtn = actions.querySelector(".movie-play-btn");
+    if (!playBtn) return;
+
+    const titleEl = document.getElementById("movieTitle");
+    const movieObj = (typeof window.activeMovie !== "undefined" && window.activeMovie) || {
+      title: titleEl ? titleEl.textContent.trim() : "",
+      media_type: "vod",
+    };
+    const rec = getWatchProgress(movieObj);
+
+    const oldRestart = actions.querySelector(".us-restart-btn");
+    const oldBar = actions.parentElement && actions.parentElement.querySelector(".us-movie-resume-bar");
+
+    const labelSpan = playBtn.querySelector("span:last-child");
+    if (!rec) {
+      if (labelSpan && (labelSpan.textContent.includes("استكمال") || labelSpan.textContent.includes("Resume"))) {
+        labelSpan.textContent = isArabic() ? "تشغيل" : "Play";
+      }
+      if (oldRestart) oldRestart.remove();
+      if (oldBar) oldBar.remove();
+      return;
+    }
+
+    const clock = fmtClock(rec.seconds);
+    const pct = Math.min(99, Math.max(1, Math.round((rec.p || 0) * 100)));
+    if (labelSpan) {
+      labelSpan.textContent = isArabic() ? `استكمال (${clock})` : `Resume (${clock})`;
+    }
+
+    if (!oldRestart) {
+      const rb = document.createElement("button");
+      rb.type = "button";
+      rb.className = "us-restart-btn";
+      rb.textContent = isArabic() ? "↺ من البداية" : "↺ Start Over";
+      rb.onclick = (e) => {
+        e.stopPropagation();
+        const row = (typeof window.activeMovie !== "undefined" && window.activeMovie) || movieObj;
+        if (row && typeof window.openPlayerSheet === "function") {
+          window.openPlayerSheet(Object.assign({}, row, { resumeAt: 0, resumeProgress: 0, forceRestart: true }));
+        }
+      };
+      playBtn.insertAdjacentElement("afterend", rb);
+    }
+
+    if (actions.parentElement) {
+      let bar = oldBar;
+      if (!bar) {
+        bar = document.createElement("div");
+        bar.className = "us-movie-resume-bar";
+        actions.insertAdjacentElement("afterend", bar);
+      }
+      const durTxt = rec.duration ? ` / ${fmtClock(rec.duration)}` : "";
+      bar.innerHTML = `
+        <div class="us-movie-resume-track"><div class="us-movie-resume-fill" style="width:${pct}%"></div></div>
+        <div class="us-movie-resume-lbl">${isArabic() ? `توقفت عند ${clock}${durTxt} (${pct}%)` : `Stopped at ${clock}${durTxt} (${pct}%)`}</div>
+      `;
+    }
+  }
+
+  // Enhance Episode cards with gold progress bar + timestamp badge
+  function refreshEpisodeResumeUi() {
+    const seriesObj = (typeof window.activeSeries !== "undefined" && window.activeSeries) || null;
+    if (!seriesObj) return;
+    const sKey = normKey(seriesObj.title || seriesObj.raw_title || seriesObj.name || "");
+    if (!sKey) return;
+    const map = readWatchMap();
+    const btns = document.querySelectorAll("#browseSeasons button, #browseEpisodes button, .episode-card, .ep-card");
+    btns.forEach((btn) => {
+      const txt = (btn.textContent || "").trim();
+      const m = txt.match(/\bS(\d{1,2})\s*E(\d{1,3})\b/i) || txt.match(/(?:Episode|الحلقة|E)\s*(\d{1,3})\b/i);
+      if (!m) return;
+      let epCode = "";
+      if (m[2]) {
+        epCode = "S" + String(m[1]).padStart(2, "0") + "E" + String(m[2]).padStart(2, "0");
+      } else {
+        const activeSeasonNum = (typeof window.activeSeason !== "undefined" && window.activeSeason && (window.activeSeason.season_number || window.activeSeason.number || window.activeSeason.season)) || 1;
+        epCode = "S" + String(activeSeasonNum).padStart(2, "0") + "E" + String(m[1]).padStart(2, "0");
+      }
+      const rec = map[`ep::${sKey}::${epCode}`];
+      const oldBar = btn.querySelector(".us-ep-prog-wrap");
+      const oldChip = btn.querySelector(".us-ep-time-chip");
+      if (!rec || rec.seconds < 10 || rec.p >= 0.95) {
+        if (oldBar) oldBar.remove();
+        if (oldChip) oldChip.remove();
+        return;
+      }
+      if (getComputedStyle(btn).position === "static") btn.style.position = "relative";
+      const pct = Math.min(99, Math.max(2, Math.round(rec.p * 100)));
+      if (!oldBar) {
+        const w = document.createElement("div");
+        w.className = "us-ep-prog-wrap";
+        w.innerHTML = `<div class="us-ep-prog-fill" style="width:${pct}%"></div>`;
+        btn.appendChild(w);
+      } else {
+        const fill = oldBar.querySelector(".us-ep-prog-fill");
+        if (fill) fill.style.width = pct + "%";
+      }
+      if (!oldChip) {
+        const ch = document.createElement("span");
+        ch.className = "us-ep-time-chip";
+        ch.textContent = fmtClock(rec.seconds);
+        btn.appendChild(ch);
+      } else {
+        oldChip.textContent = fmtClock(rec.seconds);
+      }
+    });
+  }
+
+  function refreshResumeUi() {
+    refreshMovieResumeUi();
+    refreshEpisodeResumeUi();
+  }
+
+  // Wrap openPlayerSheet on Web (non-Android) so clicking Play automatically injects saved resumeAt
+  function wrapWebOpenPlayer() {
+    if (window.US_ANDROID_APP || window.__usWebResumeWrapped) return;
+    if (typeof window.openPlayerSheet !== "function") return;
+    window.__usWebResumeWrapped = true;
+    const orig = window.openPlayerSheet;
+    window.openPlayerSheet = function (row) {
+      if (row && !row.forceRestart && !(Number(row.resumeAt) > 0) && row.media_type !== "itv" && !row.live) {
+        const rec = getWatchProgress(row);
+        if (rec && rec.seconds >= 10) {
+          row = Object.assign({}, row, { resumeAt: rec.seconds, resumeProgress: rec.p });
+        }
+      }
+      return orig.call(this, row);
+    };
+  }
+
+  document.addEventListener("us-history-changed", refreshResumeUi);
+  const obs = new MutationObserver(() => {
+    refreshMovieResumeUi();
+    refreshEpisodeResumeUi();
+  });
+  if (document.body) obs.observe(document.body, { childList: true, subtree: true });
+  setTimeout(wrapWebOpenPlayer, 500);
+  setTimeout(wrapWebOpenPlayer, 1500);
+  setTimeout(refreshResumeUi, 800);
+})();
+
