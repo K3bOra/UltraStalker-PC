@@ -7498,7 +7498,7 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
   function refreshMovieResumeUi() {
     const actions = document.getElementById("movieHeroActions");
     if (!actions) return;
-    const playBtn = actions.querySelector(".movie-play-btn");
+    const playBtn = actions.querySelector(".movie-play-btn, .us-movie-resume-active");
     if (!playBtn) return;
 
     const titleEl = document.getElementById("movieTitle");
@@ -7519,7 +7519,7 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
         actions.prepend(playBtn);
         oldRow.remove();
       }
-      playBtn.classList.remove("us-is-resume");
+      playBtn.className = "movie-play-btn";
       if (playBtn.dataset.usResumeApplied) {
         delete playBtn.dataset.usResumeApplied;
         playBtn.innerHTML = `<span class="movie-play-icon">▶</span><span>${isArabic() ? "تشغيل" : "Play"}</span>`;
@@ -7542,7 +7542,7 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
     if (playBtn.parentElement !== row) {
       row.prepend(playBtn);
     }
-    playBtn.classList.add("us-is-resume");
+    playBtn.className = "us-series-resume-btn us-movie-resume-active";
     if (playBtn.dataset.usResumeApplied !== sig) {
       playBtn.dataset.usResumeApplied = sig;
       playBtn.innerHTML = `<span class="movie-play-icon">▶</span><span class="us-resume-lbl">${ar ? "استكمال" : "Resume"}</span><span class="us-resume-time-tag">${clock}</span>`;
