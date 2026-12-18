@@ -5475,3 +5475,22 @@ html.us-app body.ph .series-cinematic .dk-person small {
     justify-self: end !important;
   }
 }
+
+/* =====================================================================
+   v43-FINAL:
+   Optically center the Search icon inside .search-box so it aligns
+   dead-center with the placeholder text and gold Search pill button.
+   ===================================================================== */
+@layer cinema {
+  html body.ph .dk-top .dk-search .search-box:not(#_):not(#__):not(#___):not(#____)::before,
+  html.us-app body.ph .dk-top .dk-search .search-box:not(#_):not(#__):not(#___):not(#____)::before {
+    width: 21px !important;
+    height: 21px !important;
+    align-self: center !important;
+    justify-self: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: translateY(-2.5px) !important;
+    background-position: center center !important;
+  }
+}
