@@ -4950,3 +4950,65 @@ html.us-app body.ph .series-cinematic .dk-person small {
     border-radius: 10px !important;
   }
 }
+
+/* =====================================================================
+   v39-FINAL:
+   1. 100% Frameless Live TV Picons — ZERO box, ZERO background, ZERO border
+      behind channel logos while keeping the crisp 16px grid gap & overflow
+      containment so logos never touch channel names!
+   2. Crisp PC / Enigma2 Luxury Gold Vector Icons for Live TV, Movies, Series
+      (bottom dock, source sections, and tailored category folders).
+   ===================================================================== */
+@layer cinema {
+  /* 1. Pure Frameless Picon — ZERO background, border, or shadow box */
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) {
+    grid-template-columns: 58px minmax(0, 1fr) !important;
+    column-gap: 16px !important;
+  }
+  html body.ph :is(#browseItems, #favoritesResults, #searchResults, #localResults) .live-card:not(#_):not(#__):not(#___):not(#____) .live-picon-frame {
+    width: 58px !important;
+    min-width: 58px !important;
+    max-width: 58px !important;
+    height: 42px !important;
+    flex: 0 0 58px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+  }
+
+  /* 2. Crisp PC / Enigma2 Luxury Vector Icons on Category Folders, Dock & Section Cards */
+  html body.ph #browseCategories .category .dk-cat-mono:not(#_):not(#__):not(#___) svg,
+  html.us-app body.ph #browseCategories .category .dk-cat-mono:not(#_):not(#__):not(#___) svg {
+    width: 24px !important;
+    height: 24px !important;
+    fill: none !important;
+    stroke: #f3d896 !important;
+    stroke-width: 1.8 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+    color: #f3d896 !important;
+    filter: drop-shadow(0 2px 6px rgba(235, 198, 110, 0.28)) !important;
+  }
+
+  html body.ph .us-source-art svg.us-lux-svg,
+  html.us-app body.ph .us-source-art svg.us-lux-svg {
+    width: 28px !important;
+    height: 28px !important;
+    color: #f3d896 !important;
+    stroke: #f3d896 !important;
+    filter: drop-shadow(0 3px 10px rgba(235, 198, 110, 0.30)) !important;
+  }
+
+  html body.ph #dkNav button svg {
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.85 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+  }
+}

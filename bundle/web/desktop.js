@@ -582,11 +582,17 @@ function createPortalExpiry({ check, translate, getProfiles }) {
     backup: '<svg viewBox="0 0 24 24"><path d="M6.5 17.5a4.5 4.5 0 0 1 .6-9 6 6 0 0 1 11.6 1.6 3.7 3.7 0 0 1 .3 7.4"/><path d="M12 11v9"/><path d="m8.6 16.6 3.4 3.4 3.4-3.4"/></svg>',
     home: '<svg viewBox="0 0 24 24"><path d="M3 10.8 12 3l9 7.8"/><path d="M5.6 9.6V21h12.8V9.6"/></svg>',
   };
+  ICON.live = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="5.5" width="18.4" height="12.5" rx="2.6"/><path d="M8.5 21h7M9 2.5l3 3 3-3"/><path d="M10.4 9.2l4.6 2.6-4.6 2.6z" fill="currentColor" stroke="none"/></svg>';
+  ICON.movies = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8.5" width="18" height="12" rx="2.4"/><path d="m3.5 8.5-.7-3.2 16.5-3.4.7 3.2zM8 4.6l2.1 3.5M13.2 3.5l2.1 3.5"/><path d="M10.4 12.1l4.4 2.4-4.4 2.4z" fill="currentColor" stroke="none"/></svg>';
+  ICON.series = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12.5" rx="2.6"/><path d="M6 5h12M8.5 2.5h7"/><path d="M10.3 11.7l4.6 2.6-4.6 2.6z" fill="currentColor" stroke="none"/></svg>';
+  ICON.folderLive = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.2A2.2 2.2 0 0 1 5.2 5h4.2l2 2.2h7.4A2.2 2.2 0 0 1 21 9.4v8.4A2.2 2.2 0 0 1 18.8 20H5.2A2.2 2.2 0 0 1 3 17.8z"/><path d="M10.3 11.4l4.5 2.4-4.5 2.4z" fill="currentColor" stroke="none"/></svg>';
+  ICON.folderMovies = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.2A2.2 2.2 0 0 1 5.2 5h4.2l2 2.2h7.4A2.2 2.2 0 0 1 21 9.4v8.4A2.2 2.2 0 0 1 18.8 20H5.2A2.2 2.2 0 0 1 3 17.8z"/><rect x="7.8" y="11" width="8.4" height="5.8" rx="1.2"/><path d="M7.8 12.8h8.4M10.2 11l1 1.8M13.2 11l1 1.8"/></svg>';
+  ICON.folderSeries = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.2A2.2 2.2 0 0 1 5.2 5h4.2l2 2.2h7.4A2.2 2.2 0 0 1 21 9.4v8.4A2.2 2.2 0 0 1 18.8 20H5.2A2.2 2.2 0 0 1 3 17.8z"/><rect x="7.8" y="12.2" width="8.4" height="4.8" rx="1.1"/><path d="M9.5 10.3h5"/></svg>';
   const NAV = [
     ["portals", "Portals", "البورتالات", '<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>'],
-    ["itv", "Live TV", "البث المباشر", '<img src="ui/gold/live.png" alt="">'],
-    ["vod", "Movies", "الأفلام", '<img src="ui/gold/movies.png" alt="">'],
-    ["series", "Series", "المسلسلات", '<img src="ui/gold/series.png" alt="">'],
+    ["itv", "Live TV", "البث المباشر", ICON.live],
+    ["vod", "Movies", "الأفلام", ICON.movies],
+    ["series", "Series", "المسلسلات", ICON.series],
     ["search", "Search", "البحث", ICON.search],
     ["fav", "Favorites", "المفضلة", ICON.star],
   ];
@@ -668,8 +674,8 @@ function createPortalExpiry({ check, translate, getProfiles }) {
       t.setAttribute("dir", "auto");
       const mono = document.createElement("span");
       mono.className = "dk-cat-mono";
-      const sec = { itv: "live", vod: "movies", series: "series" }[(document.querySelector(".type.active") || {}).dataset?.media] || "live";
-      mono.innerHTML = `<img src="ui/gold/${sec}.png" alt="">`;
+      const mediaKey = (document.querySelector(".type.active") || {}).dataset?.media || "itv";
+      mono.innerHTML = mediaKey === "vod" ? ICON.folderMovies : mediaKey === "series" ? ICON.folderSeries : ICON.folderLive;
       el.prepend(mono);
       const row = document.createElement("span");
       row.className = "dk-cat-tags";
