@@ -7045,11 +7045,11 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
 })();
 
 
-/* === CONTINUE WATCHING & RESUME ENGINE (v46 — Web + Android Parity) === */
+/* === LUXURY CONTINUE WATCHING & RESUME ENGINE (v47 — Web + Android Parity) === */
 (function () {
   "use strict";
-  if (window.__usContinueWatchingV46) return;
-  window.__usContinueWatchingV46 = true;
+  if (window.__usContinueWatchingV47) return;
+  window.__usContinueWatchingV47 = true;
 
   const WATCH_KEY = "us-desk-watching";
 
@@ -7075,13 +7075,20 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
     const pad = (n) => String(n).padStart(2, "0");
     return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
   }
-  function epCodeOf(row) {
-    if (!row) return "";
-    if (row.ep && /^S\d+E\d+$/i.test(String(row.ep))) return String(row.ep).toUpperCase();
-    const s = Number(row.season || row.season_num || 0) || 0;
-    const e = Number(row.episode || row.episode_num || row.number || 0) || 0;
-    if (!s && !e) return "";
-    return (s ? "S" + String(s).padStart(2, "0") : "") + (e ? "E" + String(e).padStart(2, "0") : "");
+  function parseEpNums(row) {
+    if (!row) return { season: 0, episode: 0, code: "" };
+    let s = Number(row.season || row.season_num || 0) || 0;
+    let e = Number(row.episode || row.episode_num || row.number || 0) || 0;
+    if ((!s || !e) && row.ep) {
+      const m = String(row.ep).match(/S(\d+).*?E(\d+)/i) || String(row.ep).match(/E(\d+)/i);
+      if (m && m[2]) { s = s || Number(m[1]); e = e || Number(m[2]); }
+      else if (m && m[1]) { e = e || Number(m[1]); }
+    }
+    if (!s && typeof window.activeSeason !== "undefined" && window.activeSeason) {
+      s = Number(window.activeSeason.season_number || window.activeSeason.number || window.activeSeason.season || 0) || 0;
+    }
+    const code = (s ? "S" + String(s).padStart(2, "0") : "") + (e ? "E" + String(e).padStart(2, "0") : "");
+    return { season: s, episode: e, code };
   }
   function isArabic() {
     return !!(window.USLang && window.USLang.ar) || document.documentElement.dir === "rtl";
@@ -7090,15 +7097,19 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
   function getWatchProgress(row) {
     if (!row) return null;
     const map = readWatchMap();
-    const epCode = epCodeOf(row);
+    const ep = parseEpNums(row);
     const seriesObj = row.watchSeries || (typeof window.activeSeries !== "undefined" ? window.activeSeries : null);
-    const isEp = !!(epCode || row.media_type === "episode" || (seriesObj && (row.season || row.episode)));
+    const isEp = !!(ep.code || row.media_type === "episode" || (seriesObj && (row.season || row.episode)));
 
     const candidates = [];
     if (isEp) {
       const sTitle = row.seriesTitle || (seriesObj && (seriesObj.title || seriesObj.raw_title || seriesObj.name)) || "";
       const sKey = normKey(sTitle);
-      if (sKey && epCode) candidates.push(`ep::${sKey}::${epCode}`);
+      if (sKey && ep.code) candidates.push(`ep::${sKey}::${ep.code}`);
+      if (row.id) candidates.push(`id::${row.id}`);
+    } else if (row.media_type === "series") {
+      const sKey = normKey(row.title || row.raw_title || row.name || "");
+      if (sKey) candidates.push(sKey);
       if (row.id) candidates.push(`id::${row.id}`);
     } else {
       if (row.id) candidates.push(`id::${row.id}`);
@@ -7122,17 +7133,31 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
 
     const p = +(Math.min(1, Math.max(0, sec / dur))).toFixed(3);
     const map = readWatchMap();
-    const epCode = epCodeOf(meta);
-    const isEp = !!(epCode || meta.media_type === "episode" || meta.media === "series" || meta.seriesTitle);
+    const ep = parseEpNums(meta);
+    const isEp = !!(ep.code || meta.media_type === "episode" || meta.media === "series" || meta.seriesTitle);
     const mainTitle = (isEp ? (meta.seriesTitle || meta.title) : meta.title) || "";
     const mainKey = normKey(mainTitle);
     const acc = meta.account || (document.getElementById("browseAccount")?.value || "");
     const itemId = String((isEp ? (meta.seriesId || meta.item || meta.id) : (meta.item || meta.id)) || "");
+
+    const epRow = isEp ? {
+      id: String(meta.id || meta.epId || ""),
+      title: meta.epTitle || meta.title || ep.code,
+      media_type: "episode",
+      season: ep.season,
+      episode: ep.episode,
+      seriesId: String(meta.seriesId || ""),
+      seriesTitle: mainTitle,
+    } : null;
+
     const baseEntry = {
       p,
       seconds: sec,
       duration: dur,
-      ep: epCode,
+      ep: ep.code,
+      season: ep.season,
+      episode: ep.episode,
+      epRow,
       at: Date.now(),
       title: mainTitle,
       poster: meta.poster || "",
@@ -7143,7 +7168,7 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
     };
 
     if (p >= 0.95) {
-      if (isEp && mainKey && epCode) delete map[`ep::${mainKey}::${epCode}`];
+      if (isEp && mainKey && ep.code) delete map[`ep::${mainKey}::${ep.code}`];
       if (!isEp) {
         if (mainKey) delete map[mainKey];
         if (meta.id) delete map[`id::${meta.id}`];
@@ -7151,8 +7176,8 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
     } else {
       if (mainKey) map[mainKey] = Object.assign({}, map[mainKey] || {}, baseEntry);
       if (meta.id) map[`id::${meta.id}`] = Object.assign({}, baseEntry, { item: String(meta.id) });
-      if (isEp && mainKey && epCode) {
-        map[`ep::${mainKey}::${epCode}`] = Object.assign({}, baseEntry, { item: String(meta.id || itemId) });
+      if (isEp && mainKey && ep.code) {
+        map[`ep::${mainKey}::${ep.code}`] = Object.assign({}, baseEntry, { item: String(meta.id || itemId) });
       }
     }
 
@@ -7168,50 +7193,134 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
   window.usGetWatchProgress = getWatchProgress;
   window.usRecordWatchProgress = recordWatchProgress;
 
-  // Inject styles for Resume pill, Start Over pill, and progress bars
+  // Track active web playback cleanly so Web ALSO stores full duration + epRow + per-episode progress
+  let activeWebMeta = null;
+  function wrapWebOpenPlayer() {
+    if (window.US_ANDROID_APP || window.__usWebResumeWrappedV47) return;
+    if (typeof window.openPlayerSheet !== "function") return;
+    window.__usWebResumeWrappedV47 = true;
+    const orig = window.openPlayerSheet;
+    window.openPlayerSheet = function (row) {
+      activeWebMeta = null;
+      if (row && row.media_type !== "itv" && !row.live) {
+        const seriesObj = row.watchSeries || (typeof window.activeSeries !== "undefined" && (row.season || row.episode || row.media_type === "episode") ? window.activeSeries : null);
+        const ep = parseEpNums(row);
+        activeWebMeta = {
+          id: String(row.id || ""),
+          title: row.title || row.raw_title || "",
+          epTitle: row.title || row.raw_title || "",
+          media_type: seriesObj || ep.code ? "episode" : "vod",
+          season: ep.season,
+          episode: ep.episode,
+          ep: ep.code,
+          seriesId: seriesObj ? String(seriesObj.id || "") : (row.seriesId || ""),
+          seriesTitle: seriesObj ? String(seriesObj.title || seriesObj.raw_title || seriesObj.name || "") : (row.seriesTitle || ""),
+          poster: (seriesObj && (seriesObj.poster || seriesObj.cover)) || row.poster || row.cover || row.screenshot_uri || "",
+          account: (document.getElementById("browseAccount") && document.getElementById("browseAccount").value) || "",
+        };
+        if (!row.forceRestart && !(Number(row.resumeAt) > 0)) {
+          const rec = getWatchProgress(row);
+          if (rec && rec.seconds >= 10) {
+            row = Object.assign({}, row, { resumeAt: rec.seconds, resumeProgress: rec.p });
+          }
+        }
+      }
+      return orig.call(this, row);
+    };
+  }
+  setInterval(() => {
+    if (window.US_ANDROID_APP || !activeWebMeta || typeof window.usxState !== "function") return;
+    const s = window.usxState();
+    if (!s || s.live || !(s.d > 30) || !(s.t > 5)) return;
+    recordWatchProgress(activeWebMeta, s.t, s.d);
+  }, 4000);
+
+  // Luxury Royal Styles (Apple TV / Netflix / Champagne Gold Glass)
   const st = document.createElement("style");
   st.textContent = `
-    .us-restart-btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 10px 14px; border-radius: 999px;
-      border: 1px solid rgba(230,200,140,.42);
-      background: rgba(255,255,255,.08); color: #E6C88C;
-      font-weight: 700; font-size: 13px; cursor: pointer;
-      backdrop-filter: blur(10px);
-    }
-    .us-movie-resume-bar {
-      width: 100%; max-width: 340px; margin-top: 8px;
-      display: flex; flex-direction: column; gap: 4px;
-    }
-    .us-movie-resume-track {
-      height: 5px; border-radius: 999px;
-      background: rgba(255,255,255,.16); overflow: hidden;
-    }
-    .us-movie-resume-fill {
-      height: 100%; background: linear-gradient(90deg, #E6C88C, #f7e4b6);
+    .movie-play-btn .us-resume-time-tag,
+    .us-series-resume-btn .us-resume-time-tag {
+      display: inline-flex; align-items: center;
+      margin-inline-start: 6px; padding: 2px 8px;
       border-radius: 999px;
+      background: rgba(16, 22, 18, 0.24);
+      border: 1px solid rgba(16, 22, 18, 0.22);
+      font-size: 0.82em; font-weight: 800; letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
     }
-    .us-movie-resume-lbl {
-      font-size: 11.5px; color: rgba(230,200,140,.92); font-weight: 600;
+    .us-series-resume-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0;
+      background: linear-gradient(135deg, #f3dc9f 0%, #dfc07b 55%, #c8a258 100%);
+      color: #161209; font-family: inherit; font-weight: 800; font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 10px 26px -10px rgba(230, 200, 140, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform .16s ease, box-shadow .16s ease;
+    }
+    .us-series-resume-btn:active { transform: scale(0.97); }
+    .us-series-resume-btn .us-play-tri { font-size: 13px; line-height: 1; }
+    .us-restart-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 44px; padding: 0 16px; border-radius: 999px;
+      border: 1px solid rgba(230, 200, 140, 0.36);
+      background: rgba(16, 36, 30, 0.56);
+      color: #f3dc9f; font-family: inherit; font-weight: 700; font-size: 13px;
+      cursor: pointer; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      transition: background .16s ease, border-color .16s ease;
+    }
+    .us-restart-btn:hover { background: rgba(230, 200, 140, 0.16); border-color: rgba(230, 200, 140, 0.6); }
+    .us-hero-resume-strip {
+      width: 100%; max-width: 380px; margin-top: 10px;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .us-hero-resume-track {
+      height: 4px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16); overflow: hidden;
+    }
+    .us-hero-resume-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #c8a258, #f4dfaa);
+      box-shadow: 0 0 10px rgba(230, 200, 140, 0.55);
+      transition: width .3s ease;
+    }
+    .us-hero-resume-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 11.5px; color: rgba(243, 220, 159, 0.9); font-weight: 600;
+      font-variant-numeric: tabular-nums;
     }
     .us-ep-prog-wrap {
       position: absolute; left: 8px; right: 8px; bottom: 6px;
       height: 4px; border-radius: 999px;
-      background: rgba(255,255,255,.18); overflow: hidden; pointer-events: none;
+      background: rgba(255, 255, 255, 0.18); overflow: hidden; pointer-events: none;
     }
     .us-ep-prog-fill {
-      height: 100%; background: linear-gradient(90deg, #E6C88C, #f7e4b6);
+      height: 100%; background: linear-gradient(90deg, #c8a258, #f6e2b3);
     }
     .us-ep-time-chip {
-      position: absolute; top: 6px; right: 8px;
-      padding: 2px 7px; border-radius: 999px;
-      background: rgba(12,28,22,.85); border: 1px solid rgba(230,200,140,.45);
-      color: #E6C88C; font-size: 10px; font-weight: 700; pointer-events: none;
+      position: absolute; top: 6px; inset-inline-end: 8px;
+      padding: 2px 8px; border-radius: 999px;
+      background: rgba(10, 26, 20, 0.88);
+      border: 1px solid rgba(230, 200, 140, 0.45);
+      color: #f3dc9f; font-size: 10.5px; font-weight: 700;
+      font-variant-numeric: tabular-nums; pointer-events: none;
     }
   `;
   document.head.appendChild(st);
 
-  // Enhance Movie Detail Play button with Resume timestamp + Start Over pill + progress bar
+  function buildStripHtml(rec) {
+    const ar = isArabic();
+    const clock = fmtClock(rec.seconds);
+    const pct = Math.min(99, Math.max(1, Math.round((rec.p || 0) * 100)));
+    const rem = rec.duration && rec.duration > rec.seconds ? fmtClock(rec.duration - rec.seconds) : "";
+    const leftTxt = ar ? `توقفت عند ${clock}` : `Stopped at ${clock}`;
+    const rightTxt = rem ? (ar ? `متبقي ${rem}` : `${rem} left`) : `${pct}%`;
+    return `
+      <div class="us-hero-resume-track"><div class="us-hero-resume-fill" style="width:${pct}%"></div></div>
+      <div class="us-hero-resume-meta"><span>${leftTxt}</span><span>${rightTxt}</span></div>
+    `;
+  }
+
+  // 1. Luxury Movie Detail Resume (replaces Play text cleanly inside the EXACT same .movie-play-btn)
   function refreshMovieResumeUi() {
     const actions = document.getElementById("movieHeroActions");
     if (!actions) return;
@@ -7226,29 +7335,31 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
     const rec = getWatchProgress(movieObj);
 
     const oldRestart = actions.querySelector(".us-restart-btn");
-    const oldBar = actions.parentElement && actions.parentElement.querySelector(".us-movie-resume-bar");
+    const oldStrip = actions.parentElement && actions.parentElement.querySelector(".us-hero-resume-strip[data-kind='movie']");
 
-    const labelSpan = playBtn.querySelector("span:last-child");
     if (!rec) {
-      if (labelSpan && (labelSpan.textContent.includes("استكمال") || labelSpan.textContent.includes("Resume"))) {
-        labelSpan.textContent = isArabic() ? "تشغيل" : "Play";
+      if (playBtn.dataset.usResumeApplied) {
+        delete playBtn.dataset.usResumeApplied;
+        playBtn.innerHTML = `<span class="movie-play-icon">▶</span><span>${isArabic() ? "تشغيل" : "Play"}</span>`;
       }
       if (oldRestart) oldRestart.remove();
-      if (oldBar) oldBar.remove();
+      if (oldStrip) oldStrip.remove();
       return;
     }
 
+    const ar = isArabic();
     const clock = fmtClock(rec.seconds);
-    const pct = Math.min(99, Math.max(1, Math.round((rec.p || 0) * 100)));
-    if (labelSpan) {
-      labelSpan.textContent = isArabic() ? `استكمال (${clock})` : `Resume (${clock})`;
+    const sig = `${clock}:${ar ? "ar" : "en"}`;
+    if (playBtn.dataset.usResumeApplied !== sig) {
+      playBtn.dataset.usResumeApplied = sig;
+      playBtn.innerHTML = `<span class="movie-play-icon">▶</span><span>${ar ? "استكمال" : "Resume"}</span><span class="us-resume-time-tag">${clock}</span>`;
     }
 
     if (!oldRestart) {
       const rb = document.createElement("button");
       rb.type = "button";
       rb.className = "us-restart-btn";
-      rb.textContent = isArabic() ? "↺ من البداية" : "↺ Start Over";
+      rb.textContent = ar ? "↺ من البداية" : "↺ Start Over";
       rb.onclick = (e) => {
         e.stopPropagation();
         const row = (typeof window.activeMovie !== "undefined" && window.activeMovie) || movieObj;
@@ -7260,21 +7371,102 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
     }
 
     if (actions.parentElement) {
-      let bar = oldBar;
-      if (!bar) {
-        bar = document.createElement("div");
-        bar.className = "us-movie-resume-bar";
-        actions.insertAdjacentElement("afterend", bar);
+      let strip = oldStrip;
+      if (!strip) {
+        strip = document.createElement("div");
+        strip.className = "us-hero-resume-strip";
+        strip.dataset.kind = "movie";
+        actions.insertAdjacentElement("afterend", strip);
       }
-      const durTxt = rec.duration ? ` / ${fmtClock(rec.duration)}` : "";
-      bar.innerHTML = `
-        <div class="us-movie-resume-track"><div class="us-movie-resume-fill" style="width:${pct}%"></div></div>
-        <div class="us-movie-resume-lbl">${isArabic() ? `توقفت عند ${clock}${durTxt} (${pct}%)` : `Stopped at ${clock}${durTxt} (${pct}%)`}</div>
-      `;
+      strip.innerHTML = buildStripHtml(rec);
     }
   }
 
-  // Enhance Episode cards with gold progress bar + timestamp badge
+  // 2. Luxury Series Detail Resume Capsule (in #seriesHeroActions — Season + Episode + Time + 1-Tap Direct Resume!)
+  function refreshSeriesResumeUi() {
+    const actions = document.getElementById("seriesHeroActions");
+    if (!actions) return;
+    const titleEl = document.getElementById("seriesTitle");
+    const seriesObj = (typeof window.activeSeries !== "undefined" && window.activeSeries) || {
+      title: titleEl ? titleEl.textContent.trim() : "",
+      media_type: "series",
+    };
+    const rec = getWatchProgress(Object.assign({}, seriesObj, { media_type: "series" }));
+
+    const oldBtn = actions.querySelector(".us-series-resume-btn");
+    const oldRestart = actions.querySelector(".us-restart-btn");
+    const oldStrip = actions.parentElement && actions.parentElement.querySelector(".us-hero-resume-strip[data-kind='series']");
+
+    if (!rec || !rec.seconds) {
+      if (oldBtn) oldBtn.remove();
+      if (oldRestart) oldRestart.remove();
+      if (oldStrip) oldStrip.remove();
+      return;
+    }
+
+    const ar = isArabic();
+    const ep = parseEpNums(rec);
+    const clock = fmtClock(rec.seconds);
+    const epLabel = ar
+      ? (ep.season && ep.episode ? `الموسم ${ep.season} · الحلقة ${ep.episode}` : (ep.episode ? `الحلقة ${ep.episode}` : (rec.ep || "")))
+      : (ep.code || (ep.episode ? `Ep ${ep.episode}` : ""));
+    const labelText = ar
+      ? `استكمال ${epLabel}`.trim()
+      : `Resume ${epLabel}`.trim();
+
+    let btn = oldBtn;
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "us-series-resume-btn";
+      actions.prepend(btn);
+    }
+    btn.innerHTML = `<span class="us-play-tri">▶</span><span>${labelText}</span><span class="us-resume-time-tag">${clock}</span>`;
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      const targetRow = rec.epRow && rec.epRow.id
+        ? Object.assign({}, rec.epRow, { watchSeries: seriesObj, resumeAt: rec.seconds, resumeProgress: rec.p })
+        : null;
+      if (targetRow && typeof window.openPlayerSheet === "function") {
+        window.openPlayerSheet(targetRow);
+      } else {
+        const panel = document.querySelector(".seasons-panel");
+        if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
+
+    if (rec.epRow && rec.epRow.id) {
+      let rb = oldRestart;
+      if (!rb) {
+        rb = document.createElement("button");
+        rb.type = "button";
+        rb.className = "us-restart-btn";
+        btn.insertAdjacentElement("afterend", rb);
+      }
+      rb.textContent = ar ? "↺ من البداية" : "↺ Restart Ep";
+      rb.onclick = (e) => {
+        e.stopPropagation();
+        if (typeof window.openPlayerSheet === "function") {
+          window.openPlayerSheet(Object.assign({}, rec.epRow, { watchSeries: seriesObj, resumeAt: 0, resumeProgress: 0, forceRestart: true }));
+        }
+      };
+    } else if (oldRestart) {
+      oldRestart.remove();
+    }
+
+    if (actions.parentElement) {
+      let strip = oldStrip;
+      if (!strip) {
+        strip = document.createElement("div");
+        strip.className = "us-hero-resume-strip";
+        strip.dataset.kind = "series";
+        actions.insertAdjacentElement("afterend", strip);
+      }
+      strip.innerHTML = buildStripHtml(rec);
+    }
+  }
+
+  // 3. Episode Grid Progress Bars + Timestamp Pills
   function refreshEpisodeResumeUi() {
     const seriesObj = (typeof window.activeSeries !== "undefined" && window.activeSeries) || null;
     if (!seriesObj) return;
@@ -7325,34 +7517,19 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
 
   function refreshResumeUi() {
     refreshMovieResumeUi();
+    refreshSeriesResumeUi();
     refreshEpisodeResumeUi();
-  }
-
-  // Wrap openPlayerSheet on Web (non-Android) so clicking Play automatically injects saved resumeAt
-  function wrapWebOpenPlayer() {
-    if (window.US_ANDROID_APP || window.__usWebResumeWrapped) return;
-    if (typeof window.openPlayerSheet !== "function") return;
-    window.__usWebResumeWrapped = true;
-    const orig = window.openPlayerSheet;
-    window.openPlayerSheet = function (row) {
-      if (row && !row.forceRestart && !(Number(row.resumeAt) > 0) && row.media_type !== "itv" && !row.live) {
-        const rec = getWatchProgress(row);
-        if (rec && rec.seconds >= 10) {
-          row = Object.assign({}, row, { resumeAt: rec.seconds, resumeProgress: rec.p });
-        }
-      }
-      return orig.call(this, row);
-    };
   }
 
   document.addEventListener("us-history-changed", refreshResumeUi);
   const obs = new MutationObserver(() => {
     refreshMovieResumeUi();
+    refreshSeriesResumeUi();
     refreshEpisodeResumeUi();
   });
   if (document.body) obs.observe(document.body, { childList: true, subtree: true });
-  setTimeout(wrapWebOpenPlayer, 500);
-  setTimeout(wrapWebOpenPlayer, 1500);
-  setTimeout(refreshResumeUi, 800);
+  setTimeout(wrapWebOpenPlayer, 400);
+  setTimeout(wrapWebOpenPlayer, 1400);
+  setTimeout(refreshResumeUi, 700);
 })();
 

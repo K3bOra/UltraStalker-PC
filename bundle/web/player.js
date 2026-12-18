@@ -1225,11 +1225,23 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
       const at = duration > 2 ? Math.min(saved, duration - 2) : saved;
       current._resumeProgress = 0;
       const my = alive;
-      setTimeout(() => {
+      let tries = 0;
+      const applyResume = () => {
         if (my !== alive) return;
+        tries++;
+        const curT = Number(A.time()) || 0;
+        if (tries > 1 && Math.abs(curT - at) <= 6) {
+          current._resumeAt = 0;
+          return;
+        }
         A.seek(at);
-        current._resumeAt = 0;
-      }, isVlc() ? 300 : 0);
+        if (tries < 5) {
+          setTimeout(applyResume, tries === 1 ? 650 : 900);
+        } else {
+          current._resumeAt = 0;
+        }
+      };
+      setTimeout(applyResume, isVlc() ? 350 : 280);
     }
     if (current._openTracks) {
       current._openTracks = false;
