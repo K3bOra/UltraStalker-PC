@@ -1529,7 +1529,7 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
     // The engine decodes everything itself (WebCodecs hardware, else WebAssembly) and never
     // hands the stream back to the browser's own player: that path is what already failed
     // (e.g. 4K HEVC/HDR with MP2 sound -> "the element has no supported sources").
-    eng = new AV({ container: engBox, wasmBaseUrl: ENGINE_WASM, isLive: !!ticket.live, enableHardware: !soft, enableWebCodecs: !soft, enableWorker: true, enableAudioWorklet: !isIOSDevice(), lowLatency: false, preLoadTime: ticket.live ? 2 : 3, enableJitterBuffer: false, checkUseMSE: () => false });
+    eng = new AV({ container: engBox, wasmBaseUrl: ENGINE_WASM, isLive: !!ticket.live, enableHardware: !soft, enableWebCodecs: !soft, enableWorker: true, enableAudioWorklet: !isIOSDevice(), lowLatency: false, preLoadTime: ticket.live ? 1.5 : 1, enableJitterBuffer: false, checkUseMSE: () => false });
     const me = eng;
     const onErr = (e) => {
       if (my !== alive || eng !== me) return;
@@ -1754,7 +1754,22 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
         ts.attachMediaElement(video);
         ts.load();
       }
-    } else video.src = src;
+    } else {
+      video.preload = "auto";
+      const wantAt = !ticket.live && Number(ticket._resumeAt) > 2 ? Number(ticket._resumeAt) : 0;
+      if (wantAt > 2) {
+        const onMeta = () => {
+          if (my !== alive) return;
+          try {
+            if (Number.isFinite(video.duration) && video.duration > wantAt + 2) {
+              video.currentTime = wantAt;
+            }
+          } catch (_) {}
+        };
+        video.addEventListener("loadedmetadata", onMeta, { once: true });
+      }
+      video.src = src;
+    }
     if (ticket.live && ts) {
       // let a few seconds build up before the first frame
       await new Promise((r) => setTimeout(r, 120));

@@ -7287,57 +7287,145 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
     const st = document.createElement("style");
     st.id = "usLuxuryResumeStyles";
     st.textContent = `
-      .movie-play-btn .us-resume-time-tag,
-      .us-series-resume-btn .us-resume-time-tag {
-        display: inline-flex; align-items: center;
-        margin-inline-start: 6px; padding: 2px 9px;
-        border-radius: 999px;
-        background: rgba(230, 200, 140, 0.18);
-        border: 1px solid rgba(230, 200, 140, 0.45);
-        color: #f6e2b3;
-        font-size: 0.85em; font-weight: 800; letter-spacing: 0.02em;
-        font-variant-numeric: tabular-nums;
+      .us-resume-row {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) !important;
+        gap: 10px !important;
+        width: 100% !important;
+        flex: 1 0 100% !important;
+        align-items: stretch !important;
+        margin: 0 !important;
       }
-      .us-series-resume-btn {
-        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-        min-height: 46px; padding: 7px 16px 7px 8px;
-        border-radius: 999px;
-        border: 1.5px solid rgba(230, 200, 140, 0.55);
-        background: linear-gradient(155deg, rgba(28, 24, 15, 0.96), rgba(14, 12, 8, 0.98) 70%, rgba(72, 54, 24, 0.55));
-        color: #fff; font-family: inherit; font-weight: 800; font-size: 13px;
-        cursor: pointer;
-        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34), 0 0 18px rgba(230, 200, 140, 0.14);
-        transition: transform .16s ease, filter .16s ease;
+      .us-resume-row > button {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 44px !important;
+        height: 44px !important;
+        padding: 0 12px !important;
+        border-radius: 14px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 7px !important;
+        font-family: inherit !important;
+        font-size: 13px !important;
+        font-weight: 800 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        cursor: pointer !important;
+        transition: transform .16s ease, filter .16s ease, background .16s ease !important;
       }
-      .us-series-resume-btn:hover { filter: brightness(1.08); }
-      .us-series-resume-btn:active { transform: scale(0.97); }
-      .us-restart-btn {
-        display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-        min-height: 44px; padding: 0 15px; border-radius: 999px;
-        border: 1px solid rgba(230, 200, 140, 0.38);
-        background: rgba(16, 36, 30, 0.62);
-        color: #f3dc9f; font-family: inherit; font-weight: 700; font-size: 12.5px;
-        cursor: pointer; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-        transition: background .16s ease, border-color .16s ease;
+      .us-resume-row > button:active { transform: scale(0.97) !important; }
+
+      /* Movie Resume button: compact Champagne Gold capsule with crisp high-contrast dark text & time badge */
+      .us-resume-row .movie-play-btn.us-is-resume {
+        background: linear-gradient(135deg, #f3dc9f 0%, #d8ae5e 100%) !important;
+        border: 1px solid rgba(255, 240, 200, 0.55) !important;
+        color: #161108 !important;
+        -webkit-text-fill-color: #161108 !important;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28), inset 0 1px rgba(255, 255, 255, 0.35) !important;
       }
-      .us-restart-btn:hover { background: rgba(230, 200, 140, 0.18); border-color: rgba(230, 200, 140, 0.65); }
+      .us-resume-row .movie-play-btn.us-is-resume .movie-play-icon {
+        width: 24px !important;
+        height: 24px !important;
+        min-width: 24px !important;
+        border-radius: 50% !important;
+        background: #161108 !important;
+        color: #f3dc9f !important;
+        -webkit-text-fill-color: #f3dc9f !important;
+        font-size: 10px !important;
+        box-shadow: none !important;
+        padding-left: 2px !important;
+      }
+      .us-resume-row .movie-play-btn.us-is-resume .us-resume-time-tag {
+        display: inline-flex !important;
+        align-items: center !important;
+        padding: 2px 8px !important;
+        border-radius: 999px !important;
+        background: rgba(22, 17, 8, 0.16) !important;
+        border: 1px solid rgba(22, 17, 8, 0.26) !important;
+        color: #161108 !important;
+        -webkit-text-fill-color: #161108 !important;
+        font-size: 11.5px !important;
+        font-weight: 800 !important;
+        font-variant-numeric: tabular-nums !important;
+      }
+
+      /* Series Resume button: matching frosted-gold glass capsule */
+      .us-resume-row .us-series-resume-btn {
+        background: rgba(232, 201, 134, 0.18) !important;
+        border: 1px solid rgba(238, 210, 148, 0.48) !important;
+        color: #f7e4b4 !important;
+        -webkit-text-fill-color: #f7e4b4 !important;
+        backdrop-filter: blur(18px) saturate(145%) !important;
+        -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22), inset 0 1px rgba(255, 248, 224, 0.18) !important;
+      }
+      .us-resume-row .us-series-resume-btn .movie-play-icon {
+        width: 22px !important;
+        height: 22px !important;
+        min-width: 22px !important;
+        border-radius: 50% !important;
+        background: linear-gradient(135deg, #f3dc9f, #c89d49) !important;
+        color: #161108 !important;
+        -webkit-text-fill-color: #161108 !important;
+        font-size: 9.5px !important;
+        box-shadow: none !important;
+        padding-left: 2px !important;
+      }
+      .us-resume-row .us-series-resume-btn .us-resume-time-tag {
+        display: inline-flex !important;
+        align-items: center !important;
+        padding: 2px 7px !important;
+        border-radius: 999px !important;
+        background: rgba(232, 201, 134, 0.22) !important;
+        border: 1px solid rgba(238, 210, 148, 0.42) !important;
+        color: #fff2cc !important;
+        -webkit-text-fill-color: #fff2cc !important;
+        font-size: 11px !important;
+        font-weight: 800 !important;
+        font-variant-numeric: tabular-nums !important;
+      }
+
+      /* Start Over / Restart Ep button: EXACT same translucent frosted glass as Favorite / Trailer / Info */
+      .us-resume-row .us-restart-btn {
+        background: rgba(255, 255, 255, 0.10) !important;
+        border: 1px solid rgba(232, 207, 148, 0.30) !important;
+        color: #f6efe2 !important;
+        -webkit-text-fill-color: #f6efe2 !important;
+        backdrop-filter: blur(18px) saturate(145%) !important;
+        -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18), inset 0 1px rgba(255, 255, 255, 0.12) !important;
+      }
+      .us-resume-row .us-restart-btn:hover {
+        background: rgba(255, 255, 255, 0.16) !important;
+        border-color: rgba(238, 210, 148, 0.50) !important;
+      }
+
+      /* Sleek progress strip tucked directly under the Resume row inside #movieHeroActions / #seriesHeroActions */
       .us-hero-resume-strip {
-        width: 100%; max-width: 390px; margin-top: 10px;
-        display: flex; flex-direction: column; gap: 5px;
+        width: 100% !important;
+        flex: 1 0 100% !important;
+        margin: 2px 0 4px !important;
+        padding: 0 2px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 5px !important;
       }
       .us-hero-resume-track {
-        height: 4px; border-radius: 999px;
+        height: 3.5px; border-radius: 999px;
         background: rgba(255, 255, 255, 0.16); overflow: hidden;
       }
       .us-hero-resume-fill {
         height: 100%; border-radius: 999px;
         background: linear-gradient(90deg, #c8a258, #f7e4b6);
-        box-shadow: 0 0 10px rgba(230, 200, 140, 0.55);
+        box-shadow: 0 0 8px rgba(230, 200, 140, 0.5);
         transition: width .3s ease;
       }
       .us-hero-resume-meta {
         display: flex; align-items: center; justify-content: space-between; gap: 8px;
-        font-size: 11.5px; color: rgba(243, 220, 159, 0.92); font-weight: 600;
+        font-size: 11px; color: rgba(243, 220, 159, 0.88); font-weight: 700;
         font-variant-numeric: tabular-nums;
       }
       button.inline-episode { position: relative; overflow: hidden; }
@@ -7387,15 +7475,22 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
     };
     const rec = getWatchProgress(movieObj);
 
-    const oldRestart = actions.querySelector(".us-restart-btn");
-    const oldStrip = actions.parentElement && actions.parentElement.querySelector(".us-hero-resume-strip[data-kind='movie']");
+    const oldRow = actions.querySelector(".us-resume-row[data-kind='movie']");
+    const oldStrip = actions.querySelector(".us-hero-resume-strip[data-kind='movie']");
+    // Clean up any legacy sibling strip outside actions
+    const strayStrip = actions.parentElement && actions.parentElement.querySelector(":scope > .us-hero-resume-strip[data-kind='movie']");
+    if (strayStrip) strayStrip.remove();
 
     if (!rec) {
+      if (oldRow && playBtn.parentElement === oldRow) {
+        actions.prepend(playBtn);
+        oldRow.remove();
+      }
+      playBtn.classList.remove("us-is-resume");
       if (playBtn.dataset.usResumeApplied) {
         delete playBtn.dataset.usResumeApplied;
         playBtn.innerHTML = `<span class="movie-play-icon">▶</span><span>${isArabic() ? "تشغيل" : "Play"}</span>`;
       }
-      if (oldRestart) oldRestart.remove();
       if (oldStrip) oldStrip.remove();
       return;
     }
@@ -7403,36 +7498,47 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
     const ar = isArabic();
     const clock = fmtClock(rec.seconds);
     const sig = `${clock}:${ar ? "ar" : "en"}`;
+
+    let row = oldRow;
+    if (!row) {
+      row = document.createElement("div");
+      row.className = "us-resume-row";
+      row.dataset.kind = "movie";
+      actions.prepend(row);
+    }
+    if (playBtn.parentElement !== row) {
+      row.prepend(playBtn);
+    }
+    playBtn.classList.add("us-is-resume");
     if (playBtn.dataset.usResumeApplied !== sig) {
       playBtn.dataset.usResumeApplied = sig;
       playBtn.innerHTML = `<span class="movie-play-icon">▶</span><span>${ar ? "استكمال" : "Resume"}</span><span class="us-resume-time-tag">${clock}</span>`;
     }
 
-    if (!oldRestart) {
-      const rb = document.createElement("button");
+    let rb = row.querySelector(".us-restart-btn");
+    if (!rb) {
+      rb = document.createElement("button");
       rb.type = "button";
       rb.className = "us-restart-btn";
-      rb.textContent = ar ? "↺ من البداية" : "↺ Start Over";
-      rb.onclick = (e) => {
-        e.stopPropagation();
-        const row = getActiveMovie() || movieObj;
-        if (row && typeof window.openPlayerSheet === "function") {
-          window.openPlayerSheet(Object.assign({}, row, { resumeAt: 0, resumeProgress: 0, forceRestart: true }));
-        }
-      };
-      playBtn.insertAdjacentElement("afterend", rb);
+      row.appendChild(rb);
     }
-
-    if (actions.parentElement) {
-      let strip = oldStrip;
-      if (!strip) {
-        strip = document.createElement("div");
-        strip.className = "us-hero-resume-strip";
-        strip.dataset.kind = "movie";
-        actions.insertAdjacentElement("afterend", strip);
+    rb.textContent = ar ? "↺ من البداية" : "↺ Start Over";
+    rb.onclick = (e) => {
+      e.stopPropagation();
+      const target = getActiveMovie() || movieObj;
+      if (target && typeof window.openPlayerSheet === "function") {
+        window.openPlayerSheet(Object.assign({}, target, { resumeAt: 0, resumeProgress: 0, forceRestart: true }));
       }
-      strip.innerHTML = buildStripHtml(rec);
+    };
+
+    let strip = oldStrip;
+    if (!strip) {
+      strip = document.createElement("div");
+      strip.className = "us-hero-resume-strip";
+      strip.dataset.kind = "movie";
+      row.insertAdjacentElement("afterend", strip);
     }
+    strip.innerHTML = buildStripHtml(rec);
   }
 
   function refreshSeriesResumeUi() {
@@ -7445,13 +7551,13 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
     };
     const rec = getWatchProgress(Object.assign({}, seriesObj, { media_type: "series" }));
 
-    const oldBtn = actions.querySelector(".us-series-resume-btn");
-    const oldRestart = actions.querySelector(".us-restart-btn");
-    const oldStrip = actions.parentElement && actions.parentElement.querySelector(".us-hero-resume-strip[data-kind='series']");
+    const oldRow = actions.querySelector(".us-resume-row[data-kind='series']");
+    const oldStrip = actions.querySelector(".us-hero-resume-strip[data-kind='series']");
+    const strayStrip = actions.parentElement && actions.parentElement.querySelector(":scope > .us-hero-resume-strip[data-kind='series']");
+    if (strayStrip) strayStrip.remove();
 
     if (!rec || !rec.seconds) {
-      if (oldBtn) oldBtn.remove();
-      if (oldRestart) oldRestart.remove();
+      if (oldRow) oldRow.remove();
       if (oldStrip) oldStrip.remove();
       return;
     }
@@ -7460,16 +7566,27 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
     const ep = parseEpNums(rec);
     const clock = fmtClock(rec.seconds);
     const epLabel = ar
-      ? (ep.season && ep.episode ? `الموسم ${ep.season} · الحلقة ${ep.episode}` : (ep.episode ? `الحلقة ${ep.episode}` : (rec.ep || "")))
+      ? (ep.season && ep.episode ? `م${ep.season} · ح${ep.episode}` : (ep.episode ? `ح${ep.episode}` : (rec.ep || "")))
       : (ep.code || (ep.episode ? `Ep ${ep.episode}` : ""));
     const labelText = ar ? `استكمال ${epLabel}`.trim() : `Resume ${epLabel}`.trim();
 
-    let btn = oldBtn;
+    let row = oldRow;
+    if (!row) {
+      row = document.createElement("div");
+      row.className = "us-resume-row";
+      row.dataset.kind = "series";
+      // Place neatly right below View episodes button if present, otherwise at top
+      const viewBtn = actions.querySelector(".movie-play-btn, .series-view-btn");
+      if (viewBtn) viewBtn.insertAdjacentElement("afterend", row);
+      else actions.prepend(row);
+    }
+
+    let btn = row.querySelector(".us-series-resume-btn");
     if (!btn) {
       btn = document.createElement("button");
       btn.type = "button";
       btn.className = "us-series-resume-btn";
-      actions.prepend(btn);
+      row.prepend(btn);
     }
     const sig = `${labelText}:${clock}`;
     if (btn.dataset.usResumeSig !== sig) {
@@ -7489,13 +7606,13 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
       }
     };
 
+    let rb = row.querySelector(".us-restart-btn");
     if (rec.epRow && rec.epRow.id) {
-      let rb = oldRestart;
       if (!rb) {
         rb = document.createElement("button");
         rb.type = "button";
         rb.className = "us-restart-btn";
-        btn.insertAdjacentElement("afterend", rb);
+        row.appendChild(rb);
       }
       rb.textContent = ar ? "↺ من البداية" : "↺ Restart Ep";
       rb.onclick = (e) => {
@@ -7504,20 +7621,18 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
           window.openPlayerSheet(Object.assign({}, rec.epRow, { watchSeries: seriesObj, resumeAt: 0, resumeProgress: 0, forceRestart: true }));
         }
       };
-    } else if (oldRestart) {
-      oldRestart.remove();
+    } else if (rb) {
+      rb.remove();
     }
 
-    if (actions.parentElement) {
-      let strip = oldStrip;
-      if (!strip) {
-        strip = document.createElement("div");
-        strip.className = "us-hero-resume-strip";
-        strip.dataset.kind = "series";
-        actions.insertAdjacentElement("afterend", strip);
-      }
-      strip.innerHTML = buildStripHtml(rec);
+    let strip = oldStrip;
+    if (!strip) {
+      strip = document.createElement("div");
+      strip.className = "us-hero-resume-strip";
+      strip.dataset.kind = "series";
+      row.insertAdjacentElement("afterend", strip);
     }
+    strip.innerHTML = buildStripHtml(rec);
   }
 
   function refreshEpisodeResumeUi() {
