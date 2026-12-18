@@ -4692,3 +4692,71 @@ html.us-app body.ph .series-cinematic .dk-person small {
     pointer-events: none !important;
   }
 }
+
+
+/* =====================================================================
+   v36-FINAL:
+   Player Stream Info OSD (.usp-osd) — Ultra-slim single-row frosted-glass
+   top micro-ribbon (~24px tall) instead of a giant black box blocking video!
+   ===================================================================== */
+@layer cinema {
+  html body.ph .usp:not(#_):not(#__):not(#___):not(#____) .usp-osd,
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___):not(#____) .usp-osd {
+    top: 7px !important;
+    left: 8px !important;
+    right: 8px !important;
+    width: fit-content !important;
+    max-width: calc(100% - 16px) !important;
+    margin: 0 auto !important;
+    padding: 3px 7px !important;
+    gap: 4px !important;
+    border-radius: 999px !important;
+    background: rgba(8, 13, 12, 0.62) !important;
+    border: 1px solid rgba(246, 225, 174, 0.24) !important;
+    backdrop-filter: blur(10px) saturate(1.25) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(1.25) !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 248, 225, 0.12) !important;
+    pointer-events: none !important;
+  }
+
+  /* Hide redundant title & ULTRA ENGINE pill (already shown in player header right above) */
+  html body.ph .usp:not(#_):not(#__):not(#___):not(#____) .usp-osd > b,
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___):not(#____) .usp-osd > b,
+  html body.ph .usp:not(#_):not(#__):not(#___):not(#____) .usp-osd > i,
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___):not(#____) .usp-osd > i {
+    display: none !important;
+  }
+
+  /* Single compact horizontal row of crisp micro-badges */
+  html body.ph .usp:not(#_):not(#__):not(#___):not(#____) .usp-osd .usp-facts,
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___):not(#____) .usp-osd .usp-facts {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    overflow: hidden !important;
+  }
+
+  html body.ph .usp:not(#_):not(#__):not(#___):not(#____) .usp-osd .usp-facts em,
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___):not(#____) .usp-osd .usp-facts em {
+    padding: 1.5px 6px !important;
+    border-radius: 999px !important;
+    font-size: 9.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    letter-spacing: 0.02em !important;
+    white-space: nowrap !important;
+    color: rgba(255, 250, 238, 0.92) !important;
+    background: rgba(255, 255, 255, 0.09) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  }
+
+  /* Highlight Resolution badge (FHD 1080p / 4K / HD) in gleaming Champagne Gold */
+  html body.ph .usp:not(#_):not(#__):not(#___):not(#____) .usp-osd .usp-facts em:first-child,
+  html.us-app body.ph .usp:not(#_):not(#__):not(#___):not(#____) .usp-osd .usp-facts em:first-child {
+    background: linear-gradient(135deg, rgba(250, 230, 172, 0.26) 0%, rgba(212, 166, 76, 0.18) 100%) !important;
+    border-color: rgba(246, 222, 152, 0.46) !important;
+    color: #fce7b0 !important;
+  }
+}
