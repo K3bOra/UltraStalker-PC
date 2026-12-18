@@ -7287,73 +7287,97 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
     const st = document.createElement("style");
     st.id = "usLuxuryResumeStyles";
     st.textContent = `
-      .us-resume-row {
+      html body .us-resume-row {
         display: grid !important;
-        grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) !important;
-        gap: 10px !important;
+        grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr) !important;
+        grid-column: 1 / -1 !important;
+        gap: 9px !important;
         width: 100% !important;
         flex: 1 0 100% !important;
         align-items: stretch !important;
+        box-sizing: border-box !important;
         margin: 0 !important;
+        padding: 0 !important;
       }
-      .us-resume-row > button {
+      html body .us-resume-row > button:not(#_):not(#__) {
         width: 100% !important;
         min-width: 0 !important;
+        max-width: 100% !important;
         min-height: 44px !important;
         height: 44px !important;
-        padding: 0 12px !important;
+        padding: 0 10px !important;
+        margin: 0 !important;
         border-radius: 14px !important;
+        box-sizing: border-box !important;
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
-        gap: 7px !important;
+        gap: 6px !important;
         font-family: inherit !important;
-        font-size: 13px !important;
+        font-size: 12.5px !important;
         font-weight: 800 !important;
+        line-height: 1 !important;
         white-space: nowrap !important;
         overflow: hidden !important;
-        text-overflow: ellipsis !important;
         cursor: pointer !important;
         transition: transform .16s ease, filter .16s ease, background .16s ease !important;
       }
-      .us-resume-row > button:active { transform: scale(0.97) !important; }
+      html body .us-resume-row > button:active { transform: scale(0.97) !important; }
+      html body .us-resume-row .us-resume-lbl {
+        flex: 0 1 auto !important;
+        min-width: 0 !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+      }
 
-      /* Movie Resume button: compact Champagne Gold capsule with crisp high-contrast dark text & time badge */
-      .us-resume-row .movie-play-btn.us-is-resume {
-        background: linear-gradient(135deg, #f3dc9f 0%, #d8ae5e 100%) !important;
-        border: 1px solid rgba(255, 240, 200, 0.55) !important;
+      /* Unified Luxury Frosted-Gold Glass Capsule for Movies (100% identical to Series Resume) */
+      html body .us-resume-row .movie-play-btn.us-is-resume:not(#_):not(#__) {
+        background: rgba(232, 201, 134, 0.18) !important;
+        background-color: rgba(232, 201, 134, 0.18) !important;
+        background-image: none !important;
+        border: 1px solid rgba(238, 210, 148, 0.48) !important;
+        color: #f7e4b4 !important;
+        -webkit-text-fill-color: #f7e4b4 !important;
+        backdrop-filter: blur(18px) saturate(145%) !important;
+        -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22), inset 0 1px rgba(255, 248, 224, 0.18) !important;
+      }
+      html body .us-resume-row .movie-play-btn.us-is-resume .movie-play-icon:not(#_):not(#__) {
+        width: 20px !important;
+        height: 20px !important;
+        min-width: 20px !important;
+        flex: 0 0 20px !important;
+        border-radius: 50% !important;
+        background: linear-gradient(135deg, #f3dc9f, #c89d49) !important;
         color: #161108 !important;
         -webkit-text-fill-color: #161108 !important;
-        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28), inset 0 1px rgba(255, 255, 255, 0.35) !important;
-      }
-      .us-resume-row .movie-play-btn.us-is-resume .movie-play-icon {
-        width: 24px !important;
-        height: 24px !important;
-        min-width: 24px !important;
-        border-radius: 50% !important;
-        background: #161108 !important;
-        color: #f3dc9f !important;
-        -webkit-text-fill-color: #f3dc9f !important;
-        font-size: 10px !important;
+        font-size: 9px !important;
+        line-height: 1 !important;
+        display: grid !important;
+        place-items: center !important;
         box-shadow: none !important;
-        padding-left: 2px !important;
+        margin: 0 !important;
+        padding: 0 0 0 1px !important;
       }
-      .us-resume-row .movie-play-btn.us-is-resume .us-resume-time-tag {
+      html body .us-resume-row .movie-play-btn.us-is-resume .us-resume-time-tag:not(#_):not(#__) {
         display: inline-flex !important;
         align-items: center !important;
-        padding: 2px 8px !important;
+        flex: 0 0 auto !important;
+        margin: 0 !important;
+        padding: 2px 6px !important;
         border-radius: 999px !important;
-        background: rgba(22, 17, 8, 0.16) !important;
-        border: 1px solid rgba(22, 17, 8, 0.26) !important;
-        color: #161108 !important;
-        -webkit-text-fill-color: #161108 !important;
-        font-size: 11.5px !important;
+        background: rgba(232, 201, 134, 0.22) !important;
+        border: 1px solid rgba(238, 210, 148, 0.42) !important;
+        color: #fff2cc !important;
+        -webkit-text-fill-color: #fff2cc !important;
+        font-size: 10.5px !important;
         font-weight: 800 !important;
         font-variant-numeric: tabular-nums !important;
       }
 
       /* Series Resume button: matching frosted-gold glass capsule */
-      .us-resume-row .us-series-resume-btn {
+      html body .us-resume-row .us-series-resume-btn:not(#_):not(#__) {
         background: rgba(232, 201, 134, 0.18) !important;
         border: 1px solid rgba(238, 210, 148, 0.48) !important;
         color: #f7e4b4 !important;
@@ -7362,34 +7386,41 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
         -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
         box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22), inset 0 1px rgba(255, 248, 224, 0.18) !important;
       }
-      .us-resume-row .us-series-resume-btn .movie-play-icon {
-        width: 22px !important;
-        height: 22px !important;
-        min-width: 22px !important;
+      html body .us-resume-row .us-series-resume-btn .movie-play-icon:not(#_):not(#__) {
+        width: 20px !important;
+        height: 20px !important;
+        min-width: 20px !important;
+        flex: 0 0 20px !important;
         border-radius: 50% !important;
         background: linear-gradient(135deg, #f3dc9f, #c89d49) !important;
         color: #161108 !important;
         -webkit-text-fill-color: #161108 !important;
-        font-size: 9.5px !important;
+        font-size: 9px !important;
+        line-height: 1 !important;
+        display: grid !important;
+        place-items: center !important;
         box-shadow: none !important;
-        padding-left: 2px !important;
+        margin: 0 !important;
+        padding: 0 0 0 1px !important;
       }
-      .us-resume-row .us-series-resume-btn .us-resume-time-tag {
+      html body .us-resume-row .us-series-resume-btn .us-resume-time-tag:not(#_):not(#__) {
         display: inline-flex !important;
         align-items: center !important;
-        padding: 2px 7px !important;
+        flex: 0 0 auto !important;
+        margin: 0 !important;
+        padding: 2px 6px !important;
         border-radius: 999px !important;
         background: rgba(232, 201, 134, 0.22) !important;
         border: 1px solid rgba(238, 210, 148, 0.42) !important;
         color: #fff2cc !important;
         -webkit-text-fill-color: #fff2cc !important;
-        font-size: 11px !important;
+        font-size: 10.5px !important;
         font-weight: 800 !important;
         font-variant-numeric: tabular-nums !important;
       }
 
-      /* Start Over / Restart Ep button: EXACT same translucent frosted glass as Favorite / Trailer / Info */
-      .us-resume-row .us-restart-btn {
+      /* Start Over / Restart button: EXACT same frosted glass as Favorite / Trailer / Info */
+      html body .us-resume-row .us-restart-btn:not(#_):not(#__) {
         background: rgba(255, 255, 255, 0.10) !important;
         border: 1px solid rgba(232, 207, 148, 0.30) !important;
         color: #f6efe2 !important;
@@ -7398,17 +7429,19 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
         -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
         box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18), inset 0 1px rgba(255, 255, 255, 0.12) !important;
       }
-      .us-resume-row .us-restart-btn:hover {
+      html body .us-resume-row .us-restart-btn:hover {
         background: rgba(255, 255, 255, 0.16) !important;
         border-color: rgba(238, 210, 148, 0.50) !important;
       }
 
-      /* Sleek progress strip tucked directly under the Resume row inside #movieHeroActions / #seriesHeroActions */
-      .us-hero-resume-strip {
+      /* Progress strip right below the Resume row */
+      html body .us-hero-resume-strip {
+        grid-column: 1 / -1 !important;
         width: 100% !important;
         flex: 1 0 100% !important;
         margin: 2px 0 4px !important;
         padding: 0 2px !important;
+        box-sizing: border-box !important;
         display: flex !important;
         flex-direction: column !important;
         gap: 5px !important;
@@ -7512,7 +7545,7 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
     playBtn.classList.add("us-is-resume");
     if (playBtn.dataset.usResumeApplied !== sig) {
       playBtn.dataset.usResumeApplied = sig;
-      playBtn.innerHTML = `<span class="movie-play-icon">▶</span><span>${ar ? "استكمال" : "Resume"}</span><span class="us-resume-time-tag">${clock}</span>`;
+      playBtn.innerHTML = `<span class="movie-play-icon">▶</span><span class="us-resume-lbl">${ar ? "استكمال" : "Resume"}</span><span class="us-resume-time-tag">${clock}</span>`;
     }
 
     let rb = row.querySelector(".us-restart-btn");
@@ -7591,7 +7624,7 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
     const sig = `${labelText}:${clock}`;
     if (btn.dataset.usResumeSig !== sig) {
       btn.dataset.usResumeSig = sig;
-      btn.innerHTML = `<span class="movie-play-icon">▶</span><span>${labelText}</span><span class="us-resume-time-tag">${clock}</span>`;
+      btn.innerHTML = `<span class="movie-play-icon">▶</span><span class="us-resume-lbl">${labelText}</span><span class="us-resume-time-tag">${clock}</span>`;
     }
     btn.onclick = (e) => {
       e.stopPropagation();
@@ -7614,7 +7647,7 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
         rb.className = "us-restart-btn";
         row.appendChild(rb);
       }
-      rb.textContent = ar ? "↺ من البداية" : "↺ Restart Ep";
+      rb.textContent = ar ? "↺ من البداية" : "↺ Restart";
       rb.onclick = (e) => {
         e.stopPropagation();
         if (typeof window.openPlayerSheet === "function") {
