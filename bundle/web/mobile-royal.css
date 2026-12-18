@@ -5012,3 +5012,62 @@ html.us-app body.ph .series-cinematic .dk-person small {
     stroke-linejoin: round !important;
   }
 }
+
+/* =====================================================================
+   v40-FINAL:
+   Unified Enigma2 Luxury 3D Frosted-Silver Icon Pack (ui/enigma/*.png)
+   — Bottom Dock (Portals, Live TV, Movies, Series, Search, Favorites)
+   — Category Folders (Live, Movies, Series + Catchup for Recent/History)
+   — Top Bar Quick Settings & Theme Switcher
+   ===================================================================== */
+@layer cinema {
+  /* Bottom Dock Icons */
+  html body.ph #dkNav button:not(#_):not(#__):not(#___) img.us-enigma-ic,
+  html.us-app body.ph #dkNav button:not(#_):not(#__):not(#___) img.us-enigma-ic {
+    width: 26px !important;
+    height: 20px !important;
+    object-fit: contain !important;
+    display: block !important;
+    margin: 0 auto !important;
+    opacity: 0.78 !important;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45)) !important;
+    transition: transform 0.18s ease, opacity 0.18s ease, filter 0.18s ease !important;
+  }
+
+  /* Active Bottom Dock Tab — Gleaming Champagne Gold Glow */
+  html body.ph #dkNav button.on:not(#_):not(#__):not(#___) img.us-enigma-ic,
+  html.us-app body.ph #dkNav button.on:not(#_):not(#__):not(#___) img.us-enigma-ic {
+    opacity: 1 !important;
+    transform: scale(1.08) !important;
+    filter: sepia(0.55) saturate(2.15) hue-rotate(4deg) brightness(1.08) drop-shadow(0 0 8px rgba(242, 206, 122, 0.55)) !important;
+  }
+
+  /* Category Folder Icons (Live / Movies / Series / Catchup Recent) */
+  html body.ph #browseCategories .category .dk-cat-mono:not(#_):not(#__):not(#___) img.us-enigma-ic,
+  html.us-app body.ph #browseCategories .category .dk-cat-mono:not(#_):not(#__):not(#___) img.us-enigma-ic {
+    width: 30px !important;
+    height: 23px !important;
+    object-fit: contain !important;
+    display: block !important;
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.45)) !important;
+  }
+
+  /* Top Bar Settings Gear & Theme Switcher Icons */
+  html body.ph .dk-top :is(.us-mob-gear-btn, .us-mob-theme-btn):not(#_):not(#__):not(#___) img.us-enigma-ic,
+  html.us-app body.ph .dk-top :is(.us-mob-gear-btn, .us-mob-theme-btn):not(#_):not(#__):not(#___) img.us-enigma-ic {
+    width: 22px !important;
+    height: 18px !important;
+    object-fit: contain !important;
+    display: block !important;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45)) !important;
+  }
+
+  /* Source Section Cards & Content Switcher */
+  html body.ph .us-source-art:not(#_):not(#__):not(#___) img.us-enigma-ic,
+  html.us-app body.ph .us-source-art:not(#_):not(#__):not(#___) img.us-enigma-ic {
+    width: 34px !important;
+    height: 26px !important;
+    object-fit: contain !important;
+    display: block !important;
+  }
+}

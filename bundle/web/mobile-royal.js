@@ -2498,7 +2498,7 @@
   setTimeout(ensureLastV19, 800);
 
   // Upgrade theme switcher button icon to a crystal-clear Artist Palette icon
-  const PALETTE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.3a2.2 2.2 0 0 0 1.6-3.7 2.2 2.2 0 0 1 1.6-3.7H18a3 3 0 0 0 3-3A7.6 7.6 0 0 0 12 3Z"/><circle cx="7.5" cy="11.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="10.2" cy="7.8" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="7.8" r="1.1" fill="currentColor" stroke="none"/><circle cx="16.8" cy="11" r="1.1" fill="currentColor" stroke="none"/></svg>';
+  const PALETTE_ICON = '<img class="us-enigma-ic" src="ui/enigma/themes.png" alt="">';
   function upgradeThemeIcon() {
     document.querySelectorAll(".us-mob-theme-btn").forEach((btn) => {
       if (btn.dataset.v19Icon === "1") return;
@@ -3297,7 +3297,7 @@
     gearBtn.setAttribute("aria-haspopup", "menu");
     gearBtn.setAttribute("aria-expanded", "false");
     gearBtn.title = isAr() ? "الإعدادات والاختصارات" : "Quick settings";
-    gearBtn.innerHTML = GEAR_SVG;
+    gearBtn.innerHTML = '<img class="us-enigma-ic" src="ui/enigma/settings.png" alt="">';
 
     gearBtn.addEventListener("click", (e) => {
       e.preventDefault();
