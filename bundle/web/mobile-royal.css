@@ -5494,3 +5494,49 @@ html.us-app body.ph .series-cinematic .dk-person small {
     background-position: center center !important;
   }
 }
+
+/* =====================================================================
+   v44-FINAL:
+   Kill base index.html `.search-input { min-height: 48px !important }`
+   which forced the grid row inside the 48px .search-box pill to overflow
+   downward by 4px, pushing the search icon, text, and gold button down!
+   Now all 3 sit dead-center vertically with exact 5px top & bottom symmetry.
+   ===================================================================== */
+@layer cinema {
+  html body.ph .dk-top .dk-search .search-box:not(#_):not(#__):not(#___):not(#____),
+  html.us-app body.ph .dk-top .dk-search .search-box:not(#_):not(#__):not(#___):not(#____) {
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 0 5px 0 14px !important;
+    align-items: center !important;
+    align-content: center !important;
+  }
+
+  html body.ph .dk-top .dk-search .search-box :is(input, #browseSearch, .search-input):not(#_):not(#__):not(#___):not(#____),
+  html.us-app body.ph .dk-top .dk-search .search-box :is(input, #browseSearch, .search-input):not(#_):not(#__):not(#___):not(#____) {
+    min-height: 0 !important;
+    height: 38px !important;
+    line-height: 38px !important;
+    margin: 0 !important;
+    padding: 0 2px !important;
+  }
+
+  html body.ph .dk-top .dk-search .search-box :is(button, #searchBtn, .utility-btn):not(#_):not(#__):not(#___):not(#____),
+  html.us-app body.ph .dk-top .dk-search .search-box :is(button, #searchBtn, .utility-btn):not(#_):not(#__):not(#___):not(#____) {
+    min-height: 0 !important;
+    height: 38px !important;
+    margin: 0 !important;
+    align-self: center !important;
+  }
+
+  html body.ph .dk-top .dk-search .search-box:not(#_):not(#__):not(#___):not(#____)::before,
+  html.us-app body.ph .dk-top .dk-search .search-box:not(#_):not(#__):not(#___):not(#____)::before {
+    width: 20px !important;
+    height: 20px !important;
+    align-self: center !important;
+    justify-self: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+  }
+}
