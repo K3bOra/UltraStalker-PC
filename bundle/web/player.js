@@ -16,7 +16,7 @@
   "use strict";
   const HERE = ((document.currentScript && document.currentScript.src) || location.href).replace(/[^/]*$/, "");
   const ENGINE_WASM = "https://cdn.jsdelivr.net/gh/zhaohappy/libmedia@1.3.1/dist";
-  const START_TIMEOUT = 22000; // ms without a picture before moving on
+  const START_TIMEOUT = 12000; // ms without a picture before moving on
   const STALL_LIMIT = 9000; // ms a live picture may freeze before reconnecting
   const MAX_RECONNECT = 4;
   // One language at a time (English, or Arabic when the program is set to Arabic).
@@ -1885,7 +1885,7 @@ function createSeekController({ read, duration, apply, changed = () => {}, delay
       if (my !== alive || started) return;
       if (how === "native" && video.readyState >= 2 && video.paused) return askTap(() => video.play());
       tryNativeHls() || escalate("timeout") || fail("timeout");
-    }, how === "native" ? START_TIMEOUT : how === "vlc" ? START_TIMEOUT + 35000 : START_TIMEOUT + 8000);
+    }, how === "native" ? START_TIMEOUT : how === "vlc" ? START_TIMEOUT + 35000 : START_TIMEOUT + 6000);
     let src = (ticket.ticket || (!ticket._viaRelay && /^https:/i.test(url) && !Object.keys(headers).length)) ? url : viaRelay(url, headers);
     // Retries ask the relay for a fresh portal link (live links usually work once).
     if ((ticket._step || ticket._reconnects || ticket._nativeHls) && /\/play\/[^?]+$/.test(src)) src += "?fresh=" + Date.now().toString(36);

@@ -7045,13 +7045,17 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
 })();
 
 
-/* === LUXURY CONTINUE WATCHING & RESUME ENGINE (v47 — Web + Android Parity) === */
+/* === LUXURY CONTINUE WATCHING & RESUME ENGINE (v48 — Web + Android Parity) === */
 (function () {
   "use strict";
-  if (window.__usContinueWatchingV47) return;
-  window.__usContinueWatchingV47 = true;
+  if (window.__usContinueWatchingV48) return;
+  window.__usContinueWatchingV48 = true;
 
   const WATCH_KEY = "us-desk-watching";
+
+  function getActiveMovie() { try { return typeof activeMovie !== "undefined" ? activeMovie : null; } catch (_) { return null; } }
+  function getActiveSeries() { try { return typeof activeSeries !== "undefined" ? activeSeries : null; } catch (_) { return null; } }
+  function getActiveSeason() { try { return typeof activeSeason !== "undefined" ? activeSeason : null; } catch (_) { return null; } }
 
   function readWatchMap() {
     try { return JSON.parse(localStorage.getItem(WATCH_KEY) || "{}") || {}; } catch (_) { return {}; }
@@ -7084,8 +7088,9 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
       if (m && m[2]) { s = s || Number(m[1]); e = e || Number(m[2]); }
       else if (m && m[1]) { e = e || Number(m[1]); }
     }
-    if (!s && typeof window.activeSeason !== "undefined" && window.activeSeason) {
-      s = Number(window.activeSeason.season_number || window.activeSeason.number || window.activeSeason.season || 0) || 0;
+    const actSeason = getActiveSeason();
+    if (!s && actSeason) {
+      s = Number(actSeason.season_number || actSeason.number || actSeason.season || 0) || 0;
     }
     const code = (s ? "S" + String(s).padStart(2, "0") : "") + (e ? "E" + String(e).padStart(2, "0") : "");
     return { season: s, episode: e, code };
@@ -7098,7 +7103,7 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
     if (!row) return null;
     const map = readWatchMap();
     const ep = parseEpNums(row);
-    const seriesObj = row.watchSeries || (typeof window.activeSeries !== "undefined" ? window.activeSeries : null);
+    const seriesObj = row.watchSeries || getActiveSeries();
     const isEp = !!(ep.code || row.media_type === "episode" || (seriesObj && (row.season || row.episode)));
 
     const candidates = [];
@@ -7119,7 +7124,7 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
 
     for (const k of candidates) {
       const rec = map[k];
-      if (rec && Number(rec.seconds) >= 10 && Number(rec.p) > 0 && Number(rec.p) < 0.95) {
+      if (rec && Number(rec.seconds) >= 5 && Number(rec.p) > 0 && Number(rec.p) < 0.96) {
         return rec;
       }
     }
@@ -7129,7 +7134,7 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
   function recordWatchProgress(meta, timeSec, durSec) {
     const sec = Math.floor(Number(timeSec) || 0);
     const dur = Math.floor(Number(durSec) || 0);
-    if (!meta || dur < 30 || sec < 5) return;
+    if (!meta || dur < 20 || sec < 5) return;
 
     const p = +(Math.min(1, Math.max(0, sec / dur))).toFixed(3);
     const map = readWatchMap();
@@ -7167,7 +7172,7 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
       account: acc,
     };
 
-    if (p >= 0.95) {
+    if (p >= 0.96) {
       if (isEp && mainKey && ep.code) delete map[`ep::${mainKey}::${ep.code}`];
       if (!isEp) {
         if (mainKey) delete map[mainKey];
@@ -7187,23 +7192,29 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
     }
     writeWatchMap(map);
     document.dispatchEvent(new CustomEvent("us-history-changed"));
-    setTimeout(refreshResumeUi, 80);
+    setTimeout(refreshResumeUi, 50);
   }
 
   window.usGetWatchProgress = getWatchProgress;
   window.usRecordWatchProgress = recordWatchProgress;
 
-  // Track active web playback cleanly so Web ALSO stores full duration + epRow + per-episode progress
   let activeWebMeta = null;
+  function flushWebProgressNow() {
+    if (window.US_ANDROID_APP || !activeWebMeta || typeof window.usxState !== "function") return;
+    const s = window.usxState();
+    if (!s || s.live || !(s.d > 20) || !(s.t > 5)) return;
+    recordWatchProgress(activeWebMeta, s.t, s.d);
+  }
+
   function wrapWebOpenPlayer() {
-    if (window.US_ANDROID_APP || window.__usWebResumeWrappedV47) return;
+    if (window.US_ANDROID_APP || window.__usWebResumeWrappedV48) return;
     if (typeof window.openPlayerSheet !== "function") return;
-    window.__usWebResumeWrappedV47 = true;
+    window.__usWebResumeWrappedV48 = true;
     const orig = window.openPlayerSheet;
     window.openPlayerSheet = function (row) {
       activeWebMeta = null;
       if (row && row.media_type !== "itv" && !row.live) {
-        const seriesObj = row.watchSeries || (typeof window.activeSeries !== "undefined" && (row.season || row.episode || row.media_type === "episode") ? window.activeSeries : null);
+        const seriesObj = row.watchSeries || ((row.season || row.episode || row.media_type === "episode") ? getActiveSeries() : null);
         const ep = parseEpNums(row);
         activeWebMeta = {
           id: String(row.id || ""),
@@ -7220,92 +7231,104 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
         };
         if (!row.forceRestart && !(Number(row.resumeAt) > 0)) {
           const rec = getWatchProgress(row);
-          if (rec && rec.seconds >= 10) {
+          if (rec && rec.seconds >= 5) {
             row = Object.assign({}, row, { resumeAt: rec.seconds, resumeProgress: rec.p });
           }
         }
       }
       return orig.call(this, row);
     };
-  }
-  setInterval(() => {
-    if (window.US_ANDROID_APP || !activeWebMeta || typeof window.usxState !== "function") return;
-    const s = window.usxState();
-    if (!s || s.live || !(s.d > 30) || !(s.t > 5)) return;
-    recordWatchProgress(activeWebMeta, s.t, s.d);
-  }, 4000);
 
-  // Luxury Royal Styles (Apple TV / Netflix / Champagne Gold Glass)
-  const st = document.createElement("style");
-  st.textContent = `
-    .movie-play-btn .us-resume-time-tag,
-    .us-series-resume-btn .us-resume-time-tag {
-      display: inline-flex; align-items: center;
-      margin-inline-start: 6px; padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(16, 22, 18, 0.24);
-      border: 1px solid rgba(16, 22, 18, 0.22);
-      font-size: 0.82em; font-weight: 800; letter-spacing: 0.02em;
-      font-variant-numeric: tabular-nums;
+    if (window.USPlayer && typeof window.USPlayer.close === "function" && !window.USPlayer.__usCloseHooked) {
+      window.USPlayer.__usCloseHooked = true;
+      const origClose = window.USPlayer.close.bind(window.USPlayer);
+      window.USPlayer.close = function () {
+        flushWebProgressNow();
+        const r = origClose.apply(this, arguments);
+        setTimeout(refreshResumeUi, 120);
+        return r;
+      };
     }
-    .us-series-resume-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0;
-      background: linear-gradient(135deg, #f3dc9f 0%, #dfc07b 55%, #c8a258 100%);
-      color: #161209; font-family: inherit; font-weight: 800; font-size: 14px;
-      cursor: pointer;
-      box-shadow: 0 10px 26px -10px rgba(230, 200, 140, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.55);
-      transition: transform .16s ease, box-shadow .16s ease;
-    }
-    .us-series-resume-btn:active { transform: scale(0.97); }
-    .us-series-resume-btn .us-play-tri { font-size: 13px; line-height: 1; }
-    .us-restart-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      min-height: 44px; padding: 0 16px; border-radius: 999px;
-      border: 1px solid rgba(230, 200, 140, 0.36);
-      background: rgba(16, 36, 30, 0.56);
-      color: #f3dc9f; font-family: inherit; font-weight: 700; font-size: 13px;
-      cursor: pointer; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      transition: background .16s ease, border-color .16s ease;
-    }
-    .us-restart-btn:hover { background: rgba(230, 200, 140, 0.16); border-color: rgba(230, 200, 140, 0.6); }
-    .us-hero-resume-strip {
-      width: 100%; max-width: 380px; margin-top: 10px;
-      display: flex; flex-direction: column; gap: 5px;
-    }
-    .us-hero-resume-track {
-      height: 4px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16); overflow: hidden;
-    }
-    .us-hero-resume-fill {
-      height: 100%; border-radius: 999px;
-      background: linear-gradient(90deg, #c8a258, #f4dfaa);
-      box-shadow: 0 0 10px rgba(230, 200, 140, 0.55);
-      transition: width .3s ease;
-    }
-    .us-hero-resume-meta {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      font-size: 11.5px; color: rgba(243, 220, 159, 0.9); font-weight: 600;
-      font-variant-numeric: tabular-nums;
-    }
-    .us-ep-prog-wrap {
-      position: absolute; left: 8px; right: 8px; bottom: 6px;
-      height: 4px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18); overflow: hidden; pointer-events: none;
-    }
-    .us-ep-prog-fill {
-      height: 100%; background: linear-gradient(90deg, #c8a258, #f6e2b3);
-    }
-    .us-ep-time-chip {
-      position: absolute; top: 6px; inset-inline-end: 8px;
-      padding: 2px 8px; border-radius: 999px;
-      background: rgba(10, 26, 20, 0.88);
-      border: 1px solid rgba(230, 200, 140, 0.45);
-      color: #f3dc9f; font-size: 10.5px; font-weight: 700;
-      font-variant-numeric: tabular-nums; pointer-events: none;
-    }
-  `;
-  document.head.appendChild(st);
+  }
+
+  function injectStyles() {
+    if (document.getElementById("usLuxuryResumeStyles")) return;
+    const st = document.createElement("style");
+    st.id = "usLuxuryResumeStyles";
+    st.textContent = `
+      .movie-play-btn .us-resume-time-tag,
+      .us-series-resume-btn .us-resume-time-tag {
+        display: inline-flex; align-items: center;
+        margin-inline-start: 6px; padding: 2px 9px;
+        border-radius: 999px;
+        background: rgba(230, 200, 140, 0.18);
+        border: 1px solid rgba(230, 200, 140, 0.45);
+        color: #f6e2b3;
+        font-size: 0.85em; font-weight: 800; letter-spacing: 0.02em;
+        font-variant-numeric: tabular-nums;
+      }
+      .us-series-resume-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 46px; padding: 7px 16px 7px 8px;
+        border-radius: 999px;
+        border: 1.5px solid rgba(230, 200, 140, 0.55);
+        background: linear-gradient(155deg, rgba(28, 24, 15, 0.96), rgba(14, 12, 8, 0.98) 70%, rgba(72, 54, 24, 0.55));
+        color: #fff; font-family: inherit; font-weight: 800; font-size: 13px;
+        cursor: pointer;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34), 0 0 18px rgba(230, 200, 140, 0.14);
+        transition: transform .16s ease, filter .16s ease;
+      }
+      .us-series-resume-btn:hover { filter: brightness(1.08); }
+      .us-series-resume-btn:active { transform: scale(0.97); }
+      .us-restart-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        min-height: 44px; padding: 0 15px; border-radius: 999px;
+        border: 1px solid rgba(230, 200, 140, 0.38);
+        background: rgba(16, 36, 30, 0.62);
+        color: #f3dc9f; font-family: inherit; font-weight: 700; font-size: 12.5px;
+        cursor: pointer; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        transition: background .16s ease, border-color .16s ease;
+      }
+      .us-restart-btn:hover { background: rgba(230, 200, 140, 0.18); border-color: rgba(230, 200, 140, 0.65); }
+      .us-hero-resume-strip {
+        width: 100%; max-width: 390px; margin-top: 10px;
+        display: flex; flex-direction: column; gap: 5px;
+      }
+      .us-hero-resume-track {
+        height: 4px; border-radius: 999px;
+        background: rgba(255, 255, 255, 0.16); overflow: hidden;
+      }
+      .us-hero-resume-fill {
+        height: 100%; border-radius: 999px;
+        background: linear-gradient(90deg, #c8a258, #f7e4b6);
+        box-shadow: 0 0 10px rgba(230, 200, 140, 0.55);
+        transition: width .3s ease;
+      }
+      .us-hero-resume-meta {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        font-size: 11.5px; color: rgba(243, 220, 159, 0.92); font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      button.inline-episode { position: relative; overflow: hidden; }
+      .us-ep-prog-wrap {
+        position: absolute; left: 8px; right: 8px; bottom: 5px;
+        height: 3.5px; border-radius: 999px;
+        background: rgba(255, 255, 255, 0.18); overflow: hidden; pointer-events: none;
+      }
+      .us-ep-prog-fill {
+        height: 100%; background: linear-gradient(90deg, #c8a258, #f7e4b6);
+      }
+      .us-ep-time-chip {
+        position: absolute; top: 6px; inset-inline-end: 8px;
+        padding: 2px 7px; border-radius: 999px;
+        background: rgba(10, 26, 20, 0.9);
+        border: 1px solid rgba(230, 200, 140, 0.48);
+        color: #f3dc9f; font-size: 10px; font-weight: 700;
+        font-variant-numeric: tabular-nums; pointer-events: none;
+      }
+    `;
+    (document.head || document.documentElement).appendChild(st);
+  }
 
   function buildStripHtml(rec) {
     const ar = isArabic();
@@ -7320,7 +7343,6 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
     `;
   }
 
-  // 1. Luxury Movie Detail Resume (replaces Play text cleanly inside the EXACT same .movie-play-btn)
   function refreshMovieResumeUi() {
     const actions = document.getElementById("movieHeroActions");
     if (!actions) return;
@@ -7328,7 +7350,7 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
     if (!playBtn) return;
 
     const titleEl = document.getElementById("movieTitle");
-    const movieObj = (typeof window.activeMovie !== "undefined" && window.activeMovie) || {
+    const movieObj = getActiveMovie() || {
       title: titleEl ? titleEl.textContent.trim() : "",
       media_type: "vod",
     };
@@ -7362,7 +7384,7 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
       rb.textContent = ar ? "↺ من البداية" : "↺ Start Over";
       rb.onclick = (e) => {
         e.stopPropagation();
-        const row = (typeof window.activeMovie !== "undefined" && window.activeMovie) || movieObj;
+        const row = getActiveMovie() || movieObj;
         if (row && typeof window.openPlayerSheet === "function") {
           window.openPlayerSheet(Object.assign({}, row, { resumeAt: 0, resumeProgress: 0, forceRestart: true }));
         }
@@ -7382,12 +7404,11 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
     }
   }
 
-  // 2. Luxury Series Detail Resume Capsule (in #seriesHeroActions — Season + Episode + Time + 1-Tap Direct Resume!)
   function refreshSeriesResumeUi() {
     const actions = document.getElementById("seriesHeroActions");
     if (!actions) return;
     const titleEl = document.getElementById("seriesTitle");
-    const seriesObj = (typeof window.activeSeries !== "undefined" && window.activeSeries) || {
+    const seriesObj = getActiveSeries() || {
       title: titleEl ? titleEl.textContent.trim() : "",
       media_type: "series",
     };
@@ -7410,9 +7431,7 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
     const epLabel = ar
       ? (ep.season && ep.episode ? `الموسم ${ep.season} · الحلقة ${ep.episode}` : (ep.episode ? `الحلقة ${ep.episode}` : (rec.ep || "")))
       : (ep.code || (ep.episode ? `Ep ${ep.episode}` : ""));
-    const labelText = ar
-      ? `استكمال ${epLabel}`.trim()
-      : `Resume ${epLabel}`.trim();
+    const labelText = ar ? `استكمال ${epLabel}`.trim() : `Resume ${epLabel}`.trim();
 
     let btn = oldBtn;
     if (!btn) {
@@ -7421,7 +7440,11 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
       btn.className = "us-series-resume-btn";
       actions.prepend(btn);
     }
-    btn.innerHTML = `<span class="us-play-tri">▶</span><span>${labelText}</span><span class="us-resume-time-tag">${clock}</span>`;
+    const sig = `${labelText}:${clock}`;
+    if (btn.dataset.usResumeSig !== sig) {
+      btn.dataset.usResumeSig = sig;
+      btn.innerHTML = `<span class="movie-play-icon">▶</span><span>${labelText}</span><span class="us-resume-time-tag">${clock}</span>`;
+    }
     btn.onclick = (e) => {
       e.stopPropagation();
       const targetRow = rec.epRow && rec.epRow.id
@@ -7466,34 +7489,26 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
     }
   }
 
-  // 3. Episode Grid Progress Bars + Timestamp Pills
   function refreshEpisodeResumeUi() {
-    const seriesObj = (typeof window.activeSeries !== "undefined" && window.activeSeries) || null;
+    const seriesObj = getActiveSeries();
     if (!seriesObj) return;
     const sKey = normKey(seriesObj.title || seriesObj.raw_title || seriesObj.name || "");
     if (!sKey) return;
     const map = readWatchMap();
-    const btns = document.querySelectorAll("#browseSeasons button, #browseEpisodes button, .episode-card, .ep-card");
+    const btns = document.querySelectorAll("button.inline-episode");
     btns.forEach((btn) => {
-      const txt = (btn.textContent || "").trim();
-      const m = txt.match(/\bS(\d{1,2})\s*E(\d{1,3})\b/i) || txt.match(/(?:Episode|الحلقة|E)\s*(\d{1,3})\b/i);
-      if (!m) return;
-      let epCode = "";
-      if (m[2]) {
-        epCode = "S" + String(m[1]).padStart(2, "0") + "E" + String(m[2]).padStart(2, "0");
-      } else {
-        const activeSeasonNum = (typeof window.activeSeason !== "undefined" && window.activeSeason && (window.activeSeason.season_number || window.activeSeason.number || window.activeSeason.season)) || 1;
-        epCode = "S" + String(activeSeasonNum).padStart(2, "0") + "E" + String(m[1]).padStart(2, "0");
-      }
+      const sNum = Number(btn.dataset.season || 0) || (getActiveSeason() ? Number(getActiveSeason().number || 1) : 1);
+      const eNum = Number(btn.dataset.ep || 0) || 0;
+      if (!eNum) return;
+      const epCode = (sNum ? "S" + String(sNum).padStart(2, "0") : "") + "E" + String(eNum).padStart(2, "0");
       const rec = map[`ep::${sKey}::${epCode}`];
       const oldBar = btn.querySelector(".us-ep-prog-wrap");
       const oldChip = btn.querySelector(".us-ep-time-chip");
-      if (!rec || rec.seconds < 10 || rec.p >= 0.95) {
+      if (!rec || rec.seconds < 5 || rec.p >= 0.96) {
         if (oldBar) oldBar.remove();
         if (oldChip) oldChip.remove();
         return;
       }
-      if (getComputedStyle(btn).position === "static") btn.style.position = "relative";
       const pct = Math.min(99, Math.max(2, Math.round(rec.p * 100)));
       if (!oldBar) {
         const w = document.createElement("div");
@@ -7515,21 +7530,54 @@ body.us-mini .usp-menu{max-height:calc(100% - 80px)}
     });
   }
 
+  let uiTimer = 0;
   function refreshResumeUi() {
-    refreshMovieResumeUi();
-    refreshSeriesResumeUi();
-    refreshEpisodeResumeUi();
+    const ms = document.getElementById("movieStage");
+    if (ms && !ms.classList.contains("hidden")) refreshMovieResumeUi();
+    const ss = document.getElementById("seasonsStage");
+    if (ss && !ss.classList.contains("hidden")) {
+      refreshSeriesResumeUi();
+      refreshEpisodeResumeUi();
+    }
+  }
+  function scheduleRefreshUi() {
+    if (uiTimer) return;
+    uiTimer = setTimeout(() => {
+      uiTimer = 0;
+      refreshResumeUi();
+    }, 100);
   }
 
-  document.addEventListener("us-history-changed", refreshResumeUi);
-  const obs = new MutationObserver(() => {
-    refreshMovieResumeUi();
-    refreshSeriesResumeUi();
-    refreshEpisodeResumeUi();
-  });
-  if (document.body) obs.observe(document.body, { childList: true, subtree: true });
-  setTimeout(wrapWebOpenPlayer, 400);
-  setTimeout(wrapWebOpenPlayer, 1400);
-  setTimeout(refreshResumeUi, 700);
+  function boot() {
+    if (window.__usResumeBootedV49) return;
+    if (!document.body) return;
+    window.__usResumeBootedV49 = true;
+    injectStyles();
+    wrapWebOpenPlayer();
+    setTimeout(wrapWebOpenPlayer, 600);
+    setTimeout(wrapWebOpenPlayer, 1800);
+
+    const obs = new MutationObserver(scheduleRefreshUi);
+    const ms = document.getElementById("movieStage");
+    const ss = document.getElementById("seasonsStage");
+    if (ms) obs.observe(ms, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    if (ss) obs.observe(ss, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    if (!ms && !ss) obs.observe(document.body, { childList: true, subtree: true });
+
+    document.addEventListener("us-history-changed", scheduleRefreshUi);
+    document.addEventListener("seeked", flushWebProgressNow, true);
+    document.addEventListener("pause", flushWebProgressNow, true);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) flushWebProgressNow(); });
+    window.addEventListener("beforeunload", flushWebProgressNow);
+    setInterval(flushWebProgressNow, 2000);
+    scheduleRefreshUi();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot, { once: true });
+  } else {
+    boot();
+  }
+  window.addEventListener("load", boot, { once: true });
 })();
 
